@@ -53,6 +53,9 @@ export type Product = {
   // Снят с продажи: нет в витринах, карте сайта и llms.txt, страница отдаёт
   // редирект на /products (next.config.ts). Данные живут ради старых покупок.
   hidden?: boolean;
+  // Вторая кнопка оплаты для зарубежных карт. Цена в этой валюте должна быть
+  // заведена у оффера в lava (у гайда: €6.2, $6.9).
+  foreignPrice?: { currency: "EUR" | "USD"; label: string };
 };
 
 export const TELEGRAM_URL = "https://telegram.me/lyaminvl";
@@ -134,6 +137,7 @@ export const products: Product[] = [
       url: "https://app.lava.top/products/95eb7e70-41b7-48b7-8730-dcd991fc1f0b/a4309e6f-119a-47d9-ad3a-a82efc9ff94c?currency=RUB&domainId=2b8044d9-fd3c-47ce-ad84-1cb65c1e0fc8&domainName=vladlyamin.ru",
     },
     cover: { src: "/claude-guide-cover.webp", width: 1440, height: 810 },
+    foreignPrice: { currency: "EUR", label: "€6.2" },
     cta: { buy: "Получить гайд", fallback: "Получить через Telegram" },
     nextStep: {
       slug: "consultation",

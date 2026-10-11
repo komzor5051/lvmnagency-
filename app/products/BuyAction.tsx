@@ -8,6 +8,8 @@ import Link from "next/link";
 import { TELEGRAM_URL, telegramHref, type Product } from "@/lib/products";
 import { WaitlistForm } from "@/components/products/WaitlistForm";
 import { track } from "@/lib/analytics";
+import { CheckoutButton } from "@/components/checkout/CheckoutButton";
+import { LAVA_OFFERS } from "@/lib/lava-offers";
 
 export function BuyAction({ product }: { product: Product }) {
   const { buy } = product;
@@ -21,6 +23,40 @@ export function BuyAction({ product }: { product: Product }) {
         className="block w-full"
         style={{ border: "none", height: 54 }}
       />
+    );
+  }
+
+  if (buy.kind === "lava" && buy.url && product.foreignPrice && LAVA_OFFERS[product.id]) {
+    // Две валюты — два счёта через API: lava принимает одну валюту на счёт.
+    // Рубли идут через российские карты, евро — через зарубежные.
+    const foreign = product.foreignPrice;
+    return (
+      <>
+        <CheckoutButton
+          productId={product.id}
+          fallbackUrl={buy.url}
+          section="product_page"
+          currency="RUB"
+          label={`Картой РФ · ${product.priceLabel}`}
+        />
+        <CheckoutButton
+          productId={product.id}
+          fallbackUrl={buy.url.replace(/currency=[A-Z]+/, `currency=${foreign.currency}`)}
+          section="product_page"
+          currency={foreign.currency}
+          className="rz-btn"
+          label={`Зарубежной картой · ${foreign.label}`}
+        />
+        <a
+          href={telegramHref(product)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rz-link"
+          onClick={() => track("telegram_click", { product: product.id })}
+        >
+          Написать мне в Telegram
+        </a>
+      </>
     );
   }
 

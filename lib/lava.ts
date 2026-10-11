@@ -21,6 +21,12 @@ export interface ClientUtm {
   utm_content?: string;
 }
 
+// Валюта счёта. Провайдера не передаём: lava сама выбирает SMART_GLOCAL для
+// RUB и UNLIMINT для EUR/USD (ответ поддержки lava, 2026-10). Цена в валюте
+// должна быть заведена у оффера, иначе счёт не создастся.
+export type LavaCurrency = "RUB" | "EUR" | "USD";
+export const LAVA_CURRENCIES: LavaCurrency[] = ["RUB", "EUR", "USD"];
+
 export interface CreatedInvoice {
   id: string;
   paymentUrl: string | null;
@@ -39,6 +45,7 @@ export async function createInvoice(params: {
   clientUtm?: ClientUtm;
   successUrl: string;
   failureUrl: string;
+  currency?: LavaCurrency;
 }): Promise<CreatedInvoice> {
   const key = process.env.LAVA_API_KEY;
   if (!key) throw new Error("LAVA_API_KEY is not set");
@@ -55,7 +62,7 @@ export async function createInvoice(params: {
     body: JSON.stringify({
       email: params.email,
       offerId: params.offerId,
-      currency: "RUB",
+      currency: params.currency ?? "RUB",
       buyerLanguage: "RU",
       ...(Object.keys(utm).length ? { clientUtm: utm } : {}),
       // Адреса возврата: только https и не длиннее 512 символов, иначе счёт

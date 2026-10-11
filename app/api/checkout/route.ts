@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createInvoice, lavaOfferId, type ClientUtm } from "@/lib/lava";
+import { createInvoice, lavaOfferId, LAVA_CURRENCIES, type ClientUtm, type LavaCurrency } from "@/lib/lava";
 import { getProduct } from "@/lib/products";
 
 export const runtime = "nodejs";
@@ -30,6 +30,10 @@ export async function POST(request: Request) {
   const b = body as Record<string, unknown>;
   const productId = str(b.product, 64);
   const email = str(b.email, 200).toLowerCase();
+  const rawCurrency = str(b.currency, 8).toUpperCase();
+  const currency: LavaCurrency = (LAVA_CURRENCIES as string[]).includes(rawCurrency)
+    ? (rawCurrency as LavaCurrency)
+    : "RUB";
   const product = getProduct(productId);
 
   if (!product) {
@@ -39,8 +43,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "invalid_email" }, { status: 400 });
   }
 
+  // Прямая ссылка lava в нужной валюте: на неё уводим, если счёт не создался.
   const fallbackUrl =
-    product.buy.kind === "lava" && product.buy.url ? product.buy.url : "";
+    product.buy.kind === "lava" && product.buy.url
+      ? product.buy.url.replace(/currency=[A-Z]+/, `currency=${currency}`)
+      : "";
   const offerId = lavaOfferId(productId);
   if (!offerId) {
     return NextResponse.json({ ok: true, paymentUrl: null, fallbackUrl });
@@ -67,6 +74,7 @@ export async function POST(request: Request) {
       clientUtm,
       successUrl,
       failureUrl: `${SITE}/products/${productId}?pay=failed`,
+      currency,
     });
     if (!invoice.paymentUrl) throw new Error("empty paymentUrl");
     return NextResponse.json({

@@ -27,12 +27,14 @@ export function CheckoutButton({
   section,
   label,
   className = "rz-btn rz-btn--solid",
+  currency = "RUB",
 }: {
   productId: string;
   fallbackUrl: string;
   section: string;
   label: string;
   className?: string;
+  currency?: "RUB" | "EUR" | "USD";
 }) {
   const [clickId, setClickId] = useState("");
   const [email, setEmail] = useState("");
@@ -66,7 +68,7 @@ export function CheckoutButton({
     const id = newClickId();
     setClickId(id);
     setOpen(true);
-    track("checkout_click", { product: productId, section, click_id: id, mode: "api" });
+    track("checkout_click", { product: productId, section, click_id: id, mode: "api", currency });
   }
 
   async function submit(e: FormEvent) {
@@ -88,7 +90,7 @@ export function CheckoutButton({
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ product: productId, email: value, utm }),
+        body: JSON.stringify({ product: productId, email: value, utm, currency }),
       });
       const data = (await res.json()) as { paymentUrl?: string | null; fallbackUrl?: string };
       if (data.paymentUrl) {
@@ -101,7 +103,7 @@ export function CheckoutButton({
       // Сеть отвалилась — уводим на прямую ссылку, продажа важнее метки.
     }
 
-    track("checkout_redirect", { product: productId, section, click_id: id, mode });
+    track("checkout_redirect", { product: productId, section, click_id: id, mode, currency });
 
     if (!url) {
       setBusy(false);
