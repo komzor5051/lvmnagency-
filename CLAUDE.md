@@ -151,14 +151,14 @@ RPC function: `increment_lvmn_views(post_slug TEXT)`
 ## Design System — White + Lime (Brand DS)
 
 Defined in `app/globals.css` (the `@theme` block near the bottom + scoped
-overrides). No purple, no AI slop, no shadows, sharp corners.
+overrides). No purple, no AI slop, no shadows, soft corners (16/10/6).
 
 - **Background**: white `#FFFFFF` (`paper`); text ink `#111111` (`ink`),
   muted `#666666` (`ink-muted`); hairline borders `#E8E8E8` (`line`)
 - **Accent**: lime `#C8F04C` (`lime`), dark `#A8D030` (`lime-dark`) — a FILL/
   highlight only (lime-mark, buttons, tags, rules, dots). Never a text colour
   (unreadable on white). Links/emphasis use an ink underline (`link-ul`).
-- **Radius**: 0px everywhere. **Shadows**: none.
+- **Radius**: soft corners since 2026-10-11 — tokens `--k-r-lg` 16px (cards, sheets, frames), `--k-r-md` 10px (buttons, inputs, nodes), `--k-r-sm` 6px (chips, tags); circles 50% and pills stay. **Shadows**: none.
 - **Fonts** (`app/layout.tsx`, next/font, cyrillic subset): Inter Tight
   (`font-heading` display), Onest (`font-body`), Caveat (`font-hand`
   annotations), system mono (`font-mono`). The brand's Fontshare fonts

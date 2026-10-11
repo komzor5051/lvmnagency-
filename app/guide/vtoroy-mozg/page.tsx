@@ -162,7 +162,7 @@ const steps: Step[] = [
 function CodeBlock({ text, wrap }: { text: string; wrap?: boolean }) {
   return (
     <pre
-      className={`mt-5 overflow-x-auto border border-[#15161a] bg-[#15161a] px-5 py-4 font-mono text-[13px] leading-relaxed text-white ${
+      className={`mt-5 overflow-x-auto rounded-[var(--k-r-md)] border border-[#15161a] bg-[#15161a] px-5 py-4 font-mono text-[13px] leading-relaxed text-white ${
         wrap ? "whitespace-pre-wrap" : ""
       }`}
     >

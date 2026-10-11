@@ -88,14 +88,15 @@
 }
 
 /* ===== Листы на кальке ===== */
-.k-sheet { background: #fff; border: 1px solid var(--k-ink); position: relative; }
-/* Метки обреза по углам: появляются при наведении */
+.k-sheet { background: #fff; border: 1px solid var(--k-ink); position: relative; border-radius: var(--k-r-lg); }
+/* Метки обреза по углам отключены: на скруглённых карточках они выглядят криво. */
 .k-sheet::before, .k-sheet::after {
   content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
   opacity: 0; transition: opacity .3s, transform .3s var(--rz-ease, ease);
 }
 .k-sheet::before { top: -8px; left: -8px; border-top: 1px solid var(--k-ink); border-left: 1px solid var(--k-ink); transform: translate(4px, 4px); }
 .k-sheet::after { bottom: -8px; right: -8px; border-bottom: 1px solid var(--k-ink); border-right: 1px solid var(--k-ink); transform: translate(-4px, -4px); }
+.k-sheet::before, .k-sheet::after { display: none; }
 .k-sheet:hover::before, .k-sheet:hover::after { opacity: 1; transform: none; }
 
 .k-sheet-index {
@@ -114,8 +115,9 @@
 .k-dim::after { border-left: 0; border-right: 1px solid var(--k-ink); }
 
 /* ===== Аккордеон ===== */
-.k-acc { border-top: 1px solid var(--k-ink); }
+.k-acc { border: 1px solid var(--k-ink); border-radius: var(--k-r-lg); overflow: hidden; }
 .k-acc-item { border-bottom: 1px solid var(--k-ink); background: #fff; }
+.k-acc-item:last-child { border-bottom: 0; }
 .k-acc-btn {
   width: 100%; display: grid; grid-template-columns: 56px 1fr 32px; align-items: center; gap: 16px;
   padding: 22px 20px; text-align: left; cursor: pointer; background: none; border: 0; color: inherit;
@@ -136,7 +138,7 @@
 .k-acc-body { padding: 0 20px 24px 92px; max-width: 760px; color: var(--k-mute); font-size: 16px; line-height: 1.6; }
 .k-acc-item.is-open .k-acc-btn { background: #f6f7f2; }
 .k-acc-item.is-open .k-acc-num { background: var(--rz-lime, #c8f04c); }
-.k-acc-num { font-family: var(--k-mono); font-size: 11px; padding: 3px 6px; justify-self: start; transition: background-color .3s; }
+.k-acc-num { font-family: var(--k-mono); font-size: 11px; padding: 3px 6px; border-radius: var(--k-r-sm); justify-self: start; transition: background-color .3s; }
 
 @media (max-width: 767px) {
   .k-page { --k-u: 32px; }
@@ -156,7 +158,7 @@
 
 /* ===== Базовые элементы для всех страниц =====
    Шрифт: Geologica (var(--font-heading)), подписи: JetBrains Mono (.k-mono).
-   Углы прямые, теней нет, кнопки не двигаются при наведении. Лайм — только заливка. */
+   Углы мягкие (токены --k-r-*), теней нет, кнопки не двигаются при наведении. Лайм — только заливка. */
 .k-wrap { max-width: 80rem; margin: 0 auto; padding: 0 56px; }
 .k-section { border-bottom: 1px solid var(--k-ink, #15161a); padding: 112px 0; }
 .k-eyebrow { display: inline-block; background: #fff; padding-right: 8px; }
@@ -181,6 +183,7 @@
   border: 1px solid #15161a; background: #fff; color: #15161a;
   font-family: var(--font-body), sans-serif; font-size: 15px; font-weight: 600; line-height: 1;
   text-decoration: none; cursor: pointer; transition: background-color .25s, color .25s, border-color .25s;
+  border-radius: var(--k-r-md);
 }
 .k-btn:hover { background: #15161a; color: #fff; }
 .k-btn--solid { background: #15161a; color: #fff; }
@@ -216,3 +219,7 @@
 /* Упрощение: без клетки, линеек, перекрестия курсора и декоративных индексов.
    Внимание на тексте и кнопках покупки. Разметка Rulers/Crosshair остаётся в страницах, но не рисуется. */
 .k-ruler, .k-ruler-corner, .k-cross, .k-sheet-index, .k-cross-tag { display: none !important; }
+
+/* Портрет на главной: рамка без своего css-класса, скругляем здесь. */
+.hk-portrait { border-radius: var(--k-r-lg); overflow: hidden; }
+.hk-portrait img { display: block; }

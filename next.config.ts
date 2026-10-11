@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
       { source: "/products/ai-os", destination: "/products/audit", permanent: true },
       { source: "/ai-audit", destination: "/audit", permanent: true },
       { source: "/employees", destination: "/", permanent: true },
+      // «Лаборатория» renamed to «СИСТЕМА» 2026-10-11; old links live in ChatPlace, Threads and bios.
+      { source: "/lab", destination: "/system", permanent: true },
       {
         // www served a full 200 copy of the site — a duplicate of every URL.
         // Collapse it onto the bare domain so link equity lands in one place.

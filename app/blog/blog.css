@@ -61,7 +61,7 @@
 }
 
 .prose.blog-prose img {
-  border-radius: 0;
+  border-radius: var(--k-r-md);
   border: 1px solid #15161a;
   margin-top: 1.75rem;
   margin-bottom: 1.75rem;
@@ -91,7 +91,7 @@
   background: #f6f7f2;
   color: #15161a;
   border: 1px solid #15161a;
-  border-radius: 0;
+  border-radius: var(--k-r-sm);
   padding: 0.125rem 0.375rem;
 }
 
@@ -103,7 +103,7 @@
 .prose.blog-prose pre {
   background: #15161a;
   color: #ededed;
-  border-radius: 0;
+  border-radius: var(--k-r-md);
   border: 1px solid #15161a;
   font-family: var(--font-mono), ui-monospace, monospace;
 }

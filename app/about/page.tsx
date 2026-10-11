@@ -166,7 +166,7 @@ export default function AboutPage() {
             <div className="k-sheet mx-auto w-full max-w-[320px] p-2 md:max-w-none">
               <span className="k-sheet-index">портрет</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/portrait-editorial.jpg" alt="Влад Лямин" width="1012" height="1350" className="block h-auto w-full" />
+              <img src="/portrait-editorial.jpg" alt="Влад Лямин" width="1012" height="1350" className="block h-auto w-full rounded-[var(--k-r-md)]" />
             </div>
           </div>
         </section>
@@ -174,7 +174,7 @@ export default function AboutPage() {
         {/* Факты */}
         <section className="border-b border-[#15161a]">
           <div className="mx-auto max-w-7xl px-5 py-16 md:px-14 md:py-20">
-            <div data-m="stagger" className="grid grid-cols-1 border border-[#15161a] bg-white sm:grid-cols-4">
+            <div data-m="stagger" className="grid grid-cols-1 overflow-hidden border border-[#15161a] bg-white sm:grid-cols-4 rounded-[var(--k-r-lg)]">
               {facts.map((f, i) => (
                 <div
                   key={f.n}

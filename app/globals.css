@@ -37,10 +37,14 @@
   --sh-lg: 0 12px 32px rgba(28,25,23,0.07), 0 4px 8px rgba(28,25,23,0.03);
   --sh-xl: 0 24px 56px rgba(28,25,23,0.09), 0 8px 16px rgba(28,25,23,0.03);
 
-  /* Radii */
-  --r-sm: 8px;
-  --r-md: 14px;
-  --r-lg: 20px;
+  /* Radii. Мягкие углы на всём сайте с 2026-10-11 (решение Влада). Было 0px.
+     Одна шкала: lg 16 (карточки, листы, рамки), md 10 (кнопки, поля, узлы), sm 6 (чипы, метки). */
+  --k-r-lg: 16px;
+  --k-r-md: 10px;
+  --k-r-sm: 6px;
+  --r-sm: var(--k-r-sm);
+  --r-md: var(--k-r-md);
+  --r-lg: var(--k-r-lg);
   --r-pill: 999px;
 
   /* shadcn compatibility */
@@ -187,9 +191,9 @@ body {
   --accent-hover: var(--color-lime-dark);
   --accent-subtle: rgba(200, 240, 76, 0.28);
   --accent-muted: var(--color-lime);
-  --r-sm: 0px;
-  --r-md: 0px;
-  --r-lg: 0px;
+  --r-sm: var(--k-r-sm);
+  --r-md: var(--k-r-md);
+  --r-lg: var(--k-r-lg);
   --r-pill: 0px;
 }
 

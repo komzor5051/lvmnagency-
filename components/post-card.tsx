@@ -20,7 +20,7 @@ export function PostCard({ slug, title, publishedAt, coverImage, index }: PostCa
     <a href={`/blog/${slug}`} className="k-sheet group flex flex-col" data-m="reveal">
       {index != null && <span className="k-sheet-index">{String(index).padStart(2, "0")}</span>}
       {coverImage && (
-        <span className="block overflow-hidden border-b border-[#15161a]">
+        <span className="block overflow-hidden rounded-t-[calc(var(--k-r-lg)-1px)] border-b border-[#15161a]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={coverImage}

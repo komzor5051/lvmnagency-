@@ -38,6 +38,7 @@
   font-family: var(--rz-sans); font-size: 15px; font-weight: 500; line-height: 1;
   color: var(--rz-ink); background: var(--rz-paper); text-decoration: none;
   transition: background .3s, color .3s, border-color .3s;
+  border-radius: var(--k-r-md);
 }
 .rz-btn:hover { background: var(--rz-ink); color: #fff; }
 .rz-btn--solid { background: var(--rz-ink); color: #fff; }
@@ -213,7 +214,7 @@ body.rz-menu-open { overflow: hidden; }
 .rz-pr h3 { font-family: var(--rz-serif); font-weight: 400; font-size: 30px; line-height: 1.08; margin: 0 0 10px; }
 .rz-pr p { margin: 0; color: var(--rz-mute); font-size: 16px; max-width: 460px; }
 .rz-stack { display: flex; flex-wrap: wrap; gap: 10px; }
-.rz-stack span { font-family: var(--rz-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--rz-ink); padding: 8px 12px; transition: background .3s; }
+.rz-stack span { font-family: var(--rz-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--rz-ink); border-radius: var(--k-r-sm); padding: 8px 12px; transition: background .3s; }
 .rz-stack span:hover { background: var(--rz-lime); }
 @media (max-width: 900px) {
   .rz-about-hero-grid, .rz-story, .rz-pr { grid-template-columns: 1fr; gap: 32px; }
@@ -237,7 +238,7 @@ body.rz-menu-open { overflow: hidden; }
 
 /* ===== Лист ожидания ===== */
 .rz-wait { display: flex; flex-direction: column; gap: 8px; }
-.rz-wait-row { display: flex; border: 1px solid var(--rz-ink); }
+.rz-wait-row { display: flex; border: 1px solid var(--rz-ink); border-radius: var(--k-r-md); overflow: hidden; }
 .rz-wait-input { flex: 1; min-width: 0; border: 0; padding: 14px 16px; font: inherit; font-size: 15px; background: var(--rz-paper); color: var(--rz-ink); outline: none; }
 .rz-wait-input.is-invalid { background: #fff3f0; }
 .rz-wait-btn { border: 0; background: var(--rz-ink); color: #fff; padding: 14px 22px; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: background .3s, color .3s; }
@@ -284,7 +285,7 @@ body.rz-menu-open { overflow: hidden; }
 .rz-spread:hover > * { transform: translateX(24px); }
 .rz-spread:hover::before { transform: scaleY(1); }
 .rz-spread:focus-visible { outline: 2px solid var(--rz-ink); outline-offset: -2px; }
-.rz-spread-cover { aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--rz-line); width: 100%; display: block; background: #eee; }
+.rz-spread-cover { aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--rz-line); border-radius: var(--k-r-md); width: 100%; display: block; background: #eee; }
 .rz-spread-cover--typo { display: grid; place-items: center; font-family: var(--rz-serif); font-size: 44px; font-style: italic; color: var(--rz-mute); background: #f4f4f6; }
 .rz-spread h3 { font-family: var(--rz-serif); font-weight: 400; font-size: 38px; line-height: 1.05; margin: 0 0 12px; }
 .rz-spread-tag { color: var(--rz-mute); font-size: 16px; margin: 0 0 20px; max-width: 520px; }
@@ -295,14 +296,14 @@ body.rz-menu-open { overflow: hidden; }
 
 /* Сетка каталога: продукты блоками, а не одним вертикальным списком.
    Линии рисуют сами карточки, поэтому зазора между ними нет — сетка читается
-   как таблица, без теней и скруглений. */
+   как таблица, без теней. Внешний контур скруглён, края ячеек уходят под overflow. */
 .rz-grid {
   display: grid; grid-template-columns: repeat(2, 1fr);
-  border-top: 1px solid var(--rz-line); border-left: 1px solid var(--rz-line);
+  border: 1px solid var(--rz-line); border-radius: var(--k-r-lg); overflow: hidden;
 }
 .rz-card {
   position: relative; display: flex; flex-direction: column; gap: 18px;
-  padding: 28px; border-right: 1px solid var(--rz-line); border-bottom: 1px solid var(--rz-line);
+  padding: 28px; border-right: 1px solid var(--rz-line); border-bottom: 1px solid var(--rz-line); margin: 0 -1px -1px 0;
   color: var(--rz-ink); text-decoration: none; background: transparent;
   transition: background .35s var(--rz-ease);
 }
@@ -314,7 +315,7 @@ body.rz-menu-open { overflow: hidden; }
 .rz-card:hover { background: #fafafa; }
 .rz-card:hover::before { transform: scaleX(1); }
 .rz-card:focus-visible { outline: 2px solid var(--rz-ink); outline-offset: -2px; }
-.rz-card-cover { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; display: block; background: #eee; border: 1px solid var(--rz-line); }
+.rz-card-cover { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; display: block; background: #eee; border: 1px solid var(--rz-line); border-radius: var(--k-r-md); }
 .rz-card-cover--typo { display: grid; place-items: center; font-family: var(--rz-serif); font-size: 36px; font-style: italic; color: var(--rz-mute); background: #f4f4f6; }
 .rz-card-body { display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .rz-card h3 { font-family: var(--rz-serif); font-weight: 400; font-size: 30px; line-height: 1.05; margin: 0; }
@@ -338,8 +339,7 @@ body.rz-menu-open { overflow: hidden; }
   .rz-products-aside { border: 0; padding: 0; }
   .rz-spread { grid-template-columns: 1fr; gap: 20px; }
   .rz-grid { grid-template-columns: 1fr; }
-  .rz-card { padding: 24px 0; border-right: 0; border-left: 0; }
-  .rz-grid { border-left: 0; }
+  .rz-card { padding: 24px; border-right: 0; }
   .rz-pick { grid-template-columns: 1fr; }
   .rz-pick > div { border-right: 0; border-bottom: 1px solid var(--rz-line); padding: 28px 0; }
   .rz-pick > div:last-child { border-bottom: 0; }
@@ -353,32 +353,32 @@ body.rz-menu-open { overflow: hidden; }
 /* ===== Страница продукта ===== */
 .rz-product-hero { padding: 48px 0 80px; }
 .rz-crumb { margin-bottom: 40px; font-family: var(--rz-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-.rz-locked { margin: 0 0 32px; padding: 16px 20px; border: 1px solid var(--rz-ink); color: var(--rz-ink); max-width: 640px; }
+.rz-locked { margin: 0 0 32px; padding: 16px 20px; border: 1px solid var(--rz-ink); border-radius: var(--k-r-md); color: var(--rz-ink); max-width: 640px; }
 .rz-product-grid { display: grid; grid-template-columns: 1fr 340px; gap: 64px; align-items: end; margin-bottom: 56px; }
 .rz-product-title { font-size: clamp(44px, 5.6vw, 84px); margin-bottom: 28px; }
 .rz-product-buy { display: flex; flex-direction: column; gap: 14px; border-left: 1px solid var(--rz-line); padding-left: 32px; }
 .rz-product-buy small { color: var(--rz-mute); font-size: 13px; }
 .rz-product-price { font-family: var(--rz-serif); font-size: 44px; font-weight: 500; line-height: 1; margin: 0; font-variant-numeric: tabular-nums; }
-.rz-product-cover { display: block; width: 100%; height: auto; border: 1px solid var(--rz-line); }
+.rz-product-cover { display: block; width: 100%; height: auto; border: 1px solid var(--rz-line); border-radius: var(--k-r-lg); }
 /* Обложка двигается параллаксом внутри рамки, края прячет масштаб. */
-.rz-product-cover-wrap { overflow: hidden; border: 1px solid var(--rz-line); }
+.rz-product-cover-wrap { overflow: hidden; border: 1px solid var(--rz-line); border-radius: var(--k-r-lg); }
 .rz-product-cover-wrap .rz-product-cover { border: 0; }
 
 /* Стартовое положение параллакса до гидратации, иначе обложка дёргается при старте GSAP. */
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html.js .rz-product-cover-wrap [data-m="parallax"] { transform: translateY(-6%) scale(1.12); }
 }
-.rz-product .bento-vsl { border: 1px solid var(--rz-line); }
+.rz-product .bento-vsl { border: 1px solid var(--rz-line); border-radius: var(--k-r-lg); overflow: hidden; }
 /* Карта системы: майндкарта из HTML-узлов и SVG-связей (components/products/SystemMap.tsx) */
 .mm { --mm-layout: wide; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 44px; align-items: center; }
 .mm-links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--rz-ink); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
-.mm-center { position: relative; z-index: 1; padding: 14px 24px; background: var(--rz-lime); color: var(--rz-ink); font-family: var(--rz-serif); font-size: 32px; line-height: 1; white-space: nowrap; }
+.mm-center { position: relative; z-index: 1; padding: 14px 24px; background: var(--rz-lime); color: var(--rz-ink); font-family: var(--rz-serif); font-size: 32px; line-height: 1; white-space: nowrap; border-radius: var(--k-r-md); }
 .mm-side { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 .mm-branch { display: flex; align-items: center; gap: 30px; }
 .mm-side--l .mm-branch { flex-direction: row-reverse; }
 .mm-side--l .mm-kids { align-items: flex-end; text-align: right; }
 .mm-kids { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; flex: 1; min-width: 0; }
-.mm-node { position: relative; z-index: 1; background: var(--rz-paper); border: 1px solid var(--rz-line); color: var(--rz-ink); }
+.mm-node { position: relative; z-index: 1; background: var(--rz-paper); border: 1px solid var(--rz-line); color: var(--rz-ink); border-radius: var(--k-r-md); }
 .mm-node--branch { flex: none; width: 168px; padding: 9px 12px; font-size: 14px; font-weight: 600; line-height: 1.25; display: flex; gap: 8px; align-items: baseline; border-color: var(--rz-ink); }
 .mm-num { font-family: var(--rz-mono); font-size: 11px; color: var(--rz-mute); }
 .mm-node--kid { padding: 5px 10px; font-size: 13px; line-height: 1.35; max-width: 100%; }

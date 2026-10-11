@@ -1,0 +1,179 @@
+/* /system: первый экран со сборкой слова (components/system/AssembleHero.tsx)
+   и шрифт заголовков. Шрифт — Unbounded (--font-sys из page.tsx): широкий
+   жирный гротеск с кириллицей, ближайший к референсу Black&Wood. */
+
+/* Заголовки страницы — Unbounded. Он шире прежнего, поэтому кегли ниже. */
+.sys .font-heading { font-family: var(--font-sys), sans-serif; letter-spacing: -0.03em; }
+.sys h2.font-heading { font-size: clamp(26px, 3.4vw, 44px); line-height: 1.12; }
+.sys h3.font-heading { font-size: clamp(20px, 2vw, 26px); }
+/* Крупные цифры (статистика, цена, таймер) в Unbounded шире — ужимаем, чтобы не налезали. */
+.sys p.font-heading.text-6xl { font-size: clamp(40px, 4.6vw, 60px); }
+.sys p.font-heading.text-7xl { font-size: clamp(48px, 6vw, 80px); }
+.sys p.font-heading.text-5xl { font-size: clamp(36px, 4vw, 52px); }
+
+/* ===== Сборка слова ===== */
+.sa-track { position: relative; border-bottom: 1px solid #15161a; }
+.sa-scroll { height: 260vh; }
+.sa-stage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 16px 64px;
+  overflow: hidden;
+}
+
+/* Слово: белая заливка, чёрный контур, серая тень со сдвигом. */
+.sa-word {
+  font-family: var(--font-sys), sans-serif;
+  font-weight: 900;
+  font-size: clamp(46px, 12.5vw, 200px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #fff;
+  -webkit-text-stroke: 0.035em #15161a;
+  paint-order: stroke fill;
+  text-shadow: 0.045em 0.045em 0 #a9aaad;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+  user-select: none;
+  margin: 0;
+}
+.sa-word span { display: inline-block; will-change: transform; }
+/* До первого кадра JS слово скрыто, иначе мелькнёт собранным. */
+.sa-pending .sa-word { visibility: hidden; }
+
+.sa-eyebrow { position: absolute; top: 88px; left: 0; right: 0; text-align: center; }
+
+.sa-hint {
+  position: absolute;
+  bottom: 40px;
+  font-family: var(--k-mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b6e78;
+  transition: opacity 0.4s;
+  opacity: 0;
+}
+.sa-scroll .sa-hint { opacity: 1; }
+.sa-scroll.is-done .sa-hint { opacity: 0; }
+
+.sa-copy {
+  margin-top: 40px;
+  max-width: 640px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s, transform 0.6s;
+  pointer-events: none;
+}
+.is-done .sa-copy { opacity: 1; transform: none; pointer-events: auto; }
+
+.sa-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(21, 22, 26, 0.08); }
+.sa-bar > span { display: block; height: 100%; background: #15161a; transform-origin: left; transform: scaleX(0); }
+.sa-still .sa-bar { display: none; }
+
+@media (max-width: 767px) {
+  .sa-stage { padding: 88px 16px 48px; }
+  .sa-eyebrow { top: 76px; }
+  .sa-copy { margin-top: 32px; }
+}
+
+/* Счётчик мест: 20 клеток, занятые залиты лаймом. */
+.sb-seats { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; max-width: 360px; }
+.sb-seat { aspect-ratio: 1; border: 1px solid #15161a; background: #fff; border-radius: var(--k-r-sm); }
+.sb-seat.is-taken { background: #c8f04c; }
+
+/* ===== Карта системы (components/system/BlocksDiagram.tsx) =====
+   Mobile first: схема во всю ширину, карточка под ней. С lg — две колонки. */
+.bd { display: grid; gap: 28px; }
+.bd-map { position: relative; width: 100%; max-width: 460px; aspect-ratio: 1; margin: 0 auto; }
+.bd-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bd-ring { fill: none; stroke: #15161a; stroke-width: 0.4; stroke-dasharray: 1.2 1.2; }
+.bd-spoke { stroke: rgba(21, 22, 26, 0.25); stroke-width: 0.35; transition: stroke 0.3s, stroke-width 0.3s; }
+.bd-spoke.is-sel { stroke: #15161a; stroke-width: 0.8; }
+.bd-pulse { fill: #c8f04c; stroke: #15161a; stroke-width: 0.4; }
+
+.bd-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #15161a;
+  color: #fff;
+  font-family: var(--font-sys), sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  border-radius: var(--k-r-md);
+}
+
+.bd-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 96px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: #fff;
+  border: 1px solid #15161a;
+  color: #15161a;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: var(--k-r-md);
+}
+.bd-node-n { font-family: var(--k-mono, ui-monospace, monospace); font-size: 10px; letter-spacing: 0.08em; opacity: 0.6; }
+.bd-node-name { font-family: var(--font-sys), sans-serif; font-weight: 700; font-size: 12px; letter-spacing: -0.01em; white-space: nowrap; }
+.bd-node.is-current { background: #c8f04c; }
+.bd-node.is-current::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid #15161a;
+  border-radius: 16px;
+  opacity: 0;
+  animation: bd-ping 2.4s ease-out infinite;
+  pointer-events: none;
+}
+.bd-node.is-sel { background: #15161a; color: #fff; box-shadow: 4px 4px 0 #a9aaad; }
+/* Текущий блок остаётся лаймовым и выбранным: лайм = «идёт сейчас». */
+.bd-node.is-current.is-sel { background: #c8f04c; color: #15161a; border-width: 2px; }
+.bd-node:focus-visible { outline: 2px solid #15161a; outline-offset: 3px; }
+@keyframes bd-ping {
+  0% { opacity: 0.8; transform: scale(0.9); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+
+.bd-card { border: 1px solid #15161a; background: #fff; padding: 24px 20px; border-radius: var(--k-r-lg); }
+.bd-dot { width: 28px; height: 28px; border: 1px solid #15161a; background: #fff; cursor: pointer; border-radius: var(--k-r-sm); }
+.bd-dot.is-current { background: #c8f04c; }
+.bd-dot.is-sel { background: #15161a; }
+
+@media (min-width: 640px) {
+  .bd-node { min-width: 118px; padding: 10px 14px; }
+  .bd-node-name { font-size: 14px; }
+  .bd-core { width: 76px; height: 76px; font-size: 22px; }
+  .bd-card { padding: 32px; }
+}
+@media (min-width: 1024px) {
+  .bd { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 56px; }
+  .bd-map { max-width: 520px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-pulse { display: none; }
+  .bd-node.is-current::after { animation: none; }
+  .bd-node, .bd-spoke { transition: none; }
+}

@@ -59,7 +59,7 @@ export function TableOfContents({ html }: { html: string }) {
         <button
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
-          className="k-mono flex min-h-11 w-full items-center gap-2 border border-[#15161a] px-3 py-2.5 !text-[#15161a]"
+          className="k-mono flex min-h-11 w-full items-center gap-2 border border-[#15161a] rounded-[var(--k-r-md)] px-3 py-2.5 !text-[#15161a]"
         >
           <svg className={`w-3.5 h-3.5 transition-transform ${isOpen ? "rotate-90" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -67,7 +67,7 @@ export function TableOfContents({ html }: { html: string }) {
           Оглавление
         </button>
         {isOpen && (
-          <ul className="space-y-0.5 border border-t-0 border-[#15161a] px-3 py-2">
+          <ul className="mt-1 space-y-0.5 border border-[#15161a] rounded-[var(--k-r-md)] px-3 py-2">
             {items.map((item) => (
               <li key={item.id}>
                 <a

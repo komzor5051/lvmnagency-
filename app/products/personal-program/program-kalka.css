@@ -42,7 +42,7 @@
   display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px;
   border: 1px solid var(--k-ink, #15161a); background: #fff; color: var(--k-ink, #15161a);
   font-family: var(--font-body), sans-serif; font-size: 15px; font-weight: 600; line-height: 1;
-  text-decoration: none; border-radius: 0; transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  text-decoration: none; border-radius: var(--k-r-md); transition: background-color 0.25s, color 0.25s, border-color 0.25s;
 }
 .program-page .rz-btn--solid { background: var(--k-ink, #15161a); color: #fff; }
 .program-page .rz-btn--solid:hover { background: #c8f04c; border-color: #c8f04c; color: var(--k-ink, #15161a); }

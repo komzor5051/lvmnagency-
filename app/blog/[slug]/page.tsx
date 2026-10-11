@@ -207,7 +207,7 @@ export default async function ArticlePage({ params }: Props) {
 
         {/* Статья — лист на кальке: заголовок, текст и CTA лежат на белой
             подложке, TOC — на полях листа, как заметки на распечатке. */}
-        <div className="relative mx-auto max-w-[1200px] border border-[#15161a] bg-white px-12 pb-12 pt-14 max-md:px-5 max-md:pt-10">
+        <div className="relative mx-auto max-w-[1200px] rounded-[var(--k-r-lg)] border border-[#15161a] bg-white px-12 pb-12 pt-14 max-md:px-5 max-md:pt-10">
           {/* Header — заголовок Geologica на белом листе, обложка под ним
               (обложки сохраняют свой кинематографичный стиль), моно-подпись/теги. */}
           {/* Header column matches the centered 68ch text column, so the cover
@@ -247,7 +247,7 @@ export default async function ArticlePage({ params }: Props) {
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="mt-8 aspect-[16/9] w-full border border-[#15161a] object-cover sm:aspect-[2/1]"
+                className="mt-8 aspect-[16/9] w-full rounded-[var(--k-r-md)] border border-[#15161a] object-cover sm:aspect-[2/1]"
               />
             )}
           </header>
@@ -270,7 +270,7 @@ export default async function ArticlePage({ params }: Props) {
                   {prev ? (
                     <a
                       href={`/blog/${prev.slug}`}
-                      className="group relative overflow-hidden border border-[#15161a] bg-white p-4 transition-colors duration-200 hover:bg-[#f6f7f2]"
+                      className="group relative overflow-hidden rounded-[var(--k-r-md)] border border-[#15161a] bg-white p-4 transition-colors duration-200 hover:bg-[#f6f7f2]"
                     >
                       <span className="k-mono">&larr; Предыдущая</span>
                       <p className="mt-1 line-clamp-2 font-medium text-[#15161a] group-hover:underline">
@@ -283,7 +283,7 @@ export default async function ArticlePage({ params }: Props) {
                   {next ? (
                     <a
                       href={`/blog/${next.slug}`}
-                      className="group relative overflow-hidden border border-[#15161a] bg-white p-4 text-right transition-colors duration-200 hover:bg-[#f6f7f2]"
+                      className="group relative overflow-hidden rounded-[var(--k-r-md)] border border-[#15161a] bg-white p-4 text-right transition-colors duration-200 hover:bg-[#f6f7f2]"
                     >
                       <span className="k-mono">Следующая &rarr;</span>
                       <p className="mt-1 line-clamp-2 font-medium text-[#15161a] group-hover:underline">
@@ -298,7 +298,7 @@ export default async function ArticlePage({ params }: Props) {
 
               {/* CTA. Copy follows the destination: posts that tease a product
                   point at it, everything else keeps the default audit offer. */}
-              <div className="relative mt-10 overflow-hidden border border-[#15161a] bg-white p-6 text-center sm:p-8">
+              <div className="relative mt-10 overflow-hidden rounded-[var(--k-r-lg)] border border-[#15161a] bg-white p-6 text-center sm:p-8">
                 <span aria-hidden className="absolute left-0 right-0 top-0 h-[3px] bg-[#c8f04c]" />
                 <p className="k-mono mb-3">{cta.eyebrow}</p>
                 <p className="font-heading mb-2 text-xl font-extrabold tracking-[-0.02em] text-[#15161a]">

@@ -20,8 +20,8 @@
 
 /* Карточка маршрута: 3D, блик, стопка листов */
 .program-card-wrap { perspective: 1200px; }
-.program-hero-note { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; --sheen: 0; position: relative; background: #f0f1ea; border: 1px solid #dddfd4; padding: 26px 30px 24px; color: #151613; transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; will-change: transform; }
-.program-hero-note::before { content: ""; position: absolute; inset: 0; border: 1px solid #d3d6ca; background: #e6e8df; transform: translate3d(18px, 18px, -40px); z-index: -1; }
+.program-hero-note { border-radius: var(--k-r-lg); --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; --sheen: 0; position: relative; background: #f0f1ea; border: 1px solid #dddfd4; padding: 26px 30px 24px; color: #151613; transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; will-change: transform; }
+.program-hero-note::before { content: ""; position: absolute; inset: 0; border-radius: var(--k-r-lg); border: 1px solid #d3d6ca; background: #e6e8df; transform: translate3d(18px, 18px, -40px); z-index: -1; }
 .program-hero-note::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--sheen); background: radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.55), rgba(200,240,76,.12) 35%, transparent 65%); transition: opacity .3s; transform: translateZ(1px); }
 .program-hero-note > * { transform-style: preserve-3d; }
 .program-note-top { display: flex; justify-content: space-between; gap: 12px; font-family: var(--rz-mono); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #666960; border-bottom: 1px solid #d6d9ce; padding-bottom: 20px; }
@@ -52,7 +52,7 @@
 
 /* Видео */
 .program-video-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; }
-.program-video-placeholder { aspect-ratio: 16 / 10; background: var(--rz-ink); color: #fff; padding: 34px; display: flex; flex-direction: column; justify-content: space-between; }
+.program-video-placeholder { border-radius: var(--k-r-lg); aspect-ratio: 16 / 10; background: var(--rz-ink); color: #fff; padding: 34px; display: flex; flex-direction: column; justify-content: space-between; }
 .program-video-placeholder .rz-mono, .program-video-placeholder .program-caption { color: #b9bdb0; }
 .program-video-placeholder > p { font-family: var(--rz-serif); font-size: 40px; line-height: 1.1; margin: 0; }
 .program-copy-plain { margin-top: 20px; }
@@ -63,7 +63,7 @@
 .program-timeline .rz-tl-row { grid-template-columns: 90px 360px 1fr; }
 
 /* Портрет и цитата */
-.program-portrait { max-width: 560px; }
+.program-portrait { max-width: 560px; border-radius: var(--k-r-lg); overflow: hidden; }
 .program-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
 .program-cite { font-family: var(--rz-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--rz-mute); margin: 0 0 8px; }
 

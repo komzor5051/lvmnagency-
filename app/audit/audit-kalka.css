@@ -3,7 +3,7 @@
    load order: it's imported from app/audit/page.tsx, which loads after the
    global layout stylesheets). Step logic, validation, copy: untouched — this
    file only repaints existing audit-* selectors.
-   Radius 0 everywhere, no shadows/gradients, lime as a fill only, ink borders
+   Soft radius (--k-r-*), no shadows/gradients, lime as a fill only, ink borders
    1px, Geologica headings + JetBrains Mono labels via the k- custom props. */
 
 .audit-page {
@@ -19,9 +19,9 @@
   --accent-hover: #15161a !important;
   --accent-subtle: rgba(200, 240, 76, 0.28) !important;
   --accent-muted: #15161a !important;
-  --r-sm: 0px !important;
-  --r-md: 0px !important;
-  --r-lg: 0px !important;
+  --r-sm: var(--k-r-sm) !important;
+  --r-md: var(--k-r-md) !important;
+  --r-lg: var(--k-r-lg) !important;
   --r-pill: 0px !important;
 }
 
@@ -39,7 +39,7 @@
 .audit-container--stage,
 .audit-result {
   border: 1px solid #15161a !important;
-  border-radius: 0 !important;
+  border-radius: var(--k-r-lg) !important;
   background: #fff !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
@@ -80,10 +80,10 @@
   text-transform: uppercase !important;
 }
 
-/* Options: .k-btn look — border 1px ink, no radius, fill-only accent. */
+/* Options: .k-btn look — border 1px ink, soft radius, fill-only accent. */
 .audit-option {
   border: 1px solid #15161a !important;
-  border-radius: 0 !important;
+  border-radius: var(--k-r-md) !important;
   background: #fff !important;
   color: #15161a !important;
   transition: background-color 0.25s, color 0.25s !important;
@@ -102,7 +102,7 @@
 .audit-input,
 .audit-textarea {
   border: 1px solid #15161a !important;
-  border-radius: 0 !important;
+  border-radius: var(--k-r-md) !important;
   background: #fff !important;
   color: #15161a !important;
 }
@@ -126,10 +126,10 @@
   outline-offset: 2px !important;
 }
 
-/* Buttons: same grammar as .k-btn / .k-btn--lime, no radius, colour-only hover. */
+/* Buttons: same grammar as .k-btn / .k-btn--lime, soft radius, colour-only hover. */
 .audit-btn-back {
   border: 1px solid #15161a !important;
-  border-radius: 0 !important;
+  border-radius: var(--k-r-md) !important;
   background: #fff !important;
   color: #6b6e78 !important;
 }
@@ -140,7 +140,7 @@
 .audit-btn-next,
 .audit-cta-btn {
   border: 1px solid #15161a !important;
-  border-radius: 0 !important;
+  border-radius: var(--k-r-md) !important;
   background: #c8f04c !important;
   color: #15161a !important;
 }
@@ -164,7 +164,7 @@
 
 .audit-error {
   border: 1px solid #b91c1c !important;
-  border-radius: 0 !important;
+  border-radius: var(--k-r-md) !important;
   background: rgba(185, 28, 28, 0.06) !important;
   color: #b91c1c !important;
 }
@@ -180,7 +180,7 @@
 .audit-label {
   display: inline-block;
   border: 1px solid #15161a !important;
-  border-radius: 0 !important;
+  border-radius: var(--k-r-sm) !important;
   background: #c8f04c !important;
   color: #15161a !important;
 }
@@ -193,7 +193,7 @@
 .audit-first-step,
 .audit-cta-block {
   border: 1px solid #15161a !important;
-  border-radius: 0 !important;
+  border-radius: var(--k-r-lg) !important;
   background: #fff !important;
   box-shadow: none !important;
 }
