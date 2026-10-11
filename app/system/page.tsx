@@ -11,7 +11,7 @@ import "./system.css";
 export const metadata: Metadata = {
   title: "СИСТЕМА — клуб специалистов и предпринимателей, которые собирают свою работу с нейросетями",
   description:
-    "Каждый месяц собираем один блок твоей работы: внимание, заявки, время, деньги, голова. Одна цель с цифрой, задание каждую неделю, созвон по воскресеньям, тройки поддержки. Первый блок — Внимание: твоя следующая тысяча подписчиков. Старт 26 октября, 3500 ₽ в месяц.",
+    "Каждый месяц собираем один блок твоей работы: внимание, заявки, время, деньги, голова. Одна цель с цифрой, задание каждую неделю, созвон по воскресеньям, тройки поддержки. Первый блок — Внимание: твоя следующая тысяча подписчиков. Старт 26 октября, 2000 ₽ в месяц для первых десяти участников.",
 };
 
 // Landing for the paid club «СИСТЕМА» (renamed from «Лаборатория» 2026-10-11,
@@ -88,8 +88,15 @@ const VSL_SRC = "";
 const VSL_POSTER = "";
 const VSL_RATIO: "16/9" | "9/16" = "16/9";
 
-// Места по 3500 ₽. По мере оплат увеличивай SEATS_TAKEN и выкладывай.
-const SEATS_TOTAL = 20;
+// Цена (решение Влада 11.10): первые 10 мест по 2000 ₽/мес, цена остаётся за
+// ними; с 11-го места 3500 ₽. Цены в lava у оффера «Вход в лабораторию»:
+// 2000 ₽ / €21 / $23.4. Когда 10 мест закончатся — поменять цену в lava и тут.
+const PRICE = "2000 ₽";
+const PRICE_FOREIGN = "€21";
+const PRICE_NEXT = "3500 ₽";
+
+// По мере оплат увеличивай SEATS_TAKEN и выкладывай.
+const SEATS_TOTAL = 10;
 const SEATS_TAKEN = 0;
 
 const month = [
@@ -144,7 +151,7 @@ const stack = [
   { item: "ContentOS — гайд по контент-конвейеру", value: "2490 ₽", why: "цена отдельно" },
   { item: "Гайд по Claude", value: "590 ₽", why: "цена отдельно" },
   { item: "Разбор 1:1, 30 минут — первым десяти", value: "1925 ₽", why: "полчаса консультации" },
-  { item: "Месяц бесплатно тройке лидеров", value: "3500 ₽", why: "цена месяца" },
+  { item: "Месяц бесплатно тройке лидеров", value: "3500 ₽", why: "обычная цена месяца" },
   { item: "План по неделям, таблица, тройки, чат", value: "входит", why: "" },
 ];
 
@@ -192,7 +199,7 @@ const faq = [
   },
   {
     title: "Как оплатить?",
-    body: "Картой через lava.top по кнопке «Занять место», подходят карты российских и иностранных банков. После оплаты напиши мне в Telegram, и я пришлю доступ в канал и чат.",
+    body: "Картой через lava.top. Кнопка «Картой РФ» — оплата в рублях, «Зарубежной картой» — в евро, там же Apple Pay и PayPal. После оплаты напиши мне в Telegram, и я пришлю доступ в канал и чат.",
   },
 ];
 
@@ -200,8 +207,11 @@ const H2 =
   "font-heading mt-5 max-w-3xl text-balance text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] md:text-5xl";
 
 // Оплата подписки на lava.top. domainName держит атрибуцию платежа за сайтом, как у гайда.
+// Две валюты — две ссылки: ?currency= сразу открывает lava в нужной валюте
+// (рубли — карты РФ, евро — зарубежные карты, Apple Pay, PayPal, SEPA).
 const PAY_URL =
   "https://app.lava.top/products/9f03530c-8cb3-4304-91bc-ce29f75a0280/1e32c571-d7db-46aa-a331-243d771eb66d?currency=RUB&domainId=2b8044d9-fd3c-47ce-ad84-1cb65c1e0fc8&domainName=vladlyamin.ru";
+const PAY_URL_EUR = PAY_URL.replace("currency=RUB", "currency=EUR");
 
 function Cta({ label, href = PAY_URL, ghost = false }: { label: string; href?: string; ghost?: boolean }) {
   return (
@@ -209,6 +219,16 @@ function Cta({ label, href = PAY_URL, ghost = false }: { label: string; href?: s
       {label}
       <span aria-hidden="true">&rarr;</span>
     </a>
+  );
+}
+
+// Пара кнопок оплаты: рубли основной, евро второй.
+function PayButtons({ center = false }: { center?: boolean }) {
+  return (
+    <div className={`flex flex-wrap gap-3 ${center ? "justify-center" : ""}`}>
+      <Cta label={`Картой РФ · ${PRICE}`} />
+      <Cta label={`Зарубежной картой · ${PRICE_FOREIGN}`} href={PAY_URL_EUR} ghost />
+    </div>
   );
 }
 
@@ -245,10 +265,12 @@ export default function SystemPage() {
               Сейчас блок «Внимание»: твоя следующая тысяча подписчиков, цель месяца {MONTH_GOAL}.
             </strong>
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            <Cta label="Занять место" />
-            <span className="k-mono !text-[#15161a]">3500 ₽ / месяц · набор до {ENROLL_UNTIL}</span>
+          <div className="mt-8">
+            <PayButtons center />
           </div>
+          <p className="k-mono mt-5 !text-[#15161a]">
+            {PRICE} / месяц для первых {SEATS_TOTAL} · дальше {PRICE_NEXT} · набор до {ENROLL_UNTIL}
+          </p>
           <p className="k-mono mt-4">Не вырос на 10%, хотя сделал всё — следующий месяц бесплатно</p>
         </AssembleHero>
 
@@ -266,7 +288,7 @@ export default function SystemPage() {
                   дойдёшь до конца.
                 </p>
                 <div data-m="reveal" className="mt-8">
-                  <Cta label="Занять место" />
+                  <PayButtons />
                 </div>
               </div>
 
@@ -453,7 +475,7 @@ export default function SystemPage() {
               ))}
               <div className="grid gap-1 border-t border-[#15161a] bg-[#c8f04c] px-6 py-5 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8 md:px-10">
                 <p className="font-heading text-xl font-bold">Месяц в СИСТЕМЕ</p>
-                <p className="font-heading text-xl font-bold">3500 ₽</p>
+                <p className="font-heading text-xl font-bold">{PRICE}</p>
               </div>
             </div>
           </div>
@@ -465,17 +487,19 @@ export default function SystemPage() {
             <div data-m="reveal" className="k-sheet grid gap-10 p-8 md:grid-cols-[1fr_1fr] md:gap-16 md:p-14">
               <span className="k-sheet-index">цена</span>
               <div>
-                <p className="font-heading text-7xl font-extrabold tracking-[-0.04em] md:text-8xl">3500 ₽</p>
-                <p className="k-dim mt-5 max-w-xs">в месяц · первые 20 мест</p>
+                <p className="font-heading text-7xl font-extrabold tracking-[-0.04em] md:text-8xl">{PRICE}</p>
+                <p className="k-dim mt-5 max-w-xs">в месяц · первые {SEATS_TOTAL} мест</p>
                 <div className="mt-10">
-                  <Cta label="Занять место" />
+                  <PayButtons />
                 </div>
               </div>
               <div className="space-y-4 text-[16px] leading-relaxed text-[#6b6e78] md:pt-4">
                 <p>
-                  Час консультации со мной стоит 3850 ₽. Месяц в СИСТЕМЕ дешевле одного часа, а внутри четыре созвона.
+                  Час консультации со мной стоит 3850 ₽. Месяц в СИСТЕМЕ почти вдвое дешевле одного часа, а внутри четыре созвона.
                 </p>
-                <p>Первые 20 участников платят 3500 ₽, и цена остаётся за ними. С двадцать первого места — 4900 ₽.</p>
+                <p>
+                  Первые {SEATS_TOTAL} участников платят {PRICE}, и цена остаётся за ними. С одиннадцатого места — {PRICE_NEXT}.
+                </p>
                 <p>Первые 10 получают разбор своей системы со мной один на один, 30 минут.</p>
                 <p className="text-[#15161a]">
                   Гарантия: сделал все четыре задания, отметился четыре пятницы подряд и не вырос на десять процентов —
@@ -529,22 +553,26 @@ export default function SystemPage() {
                   <Countdown until={ENROLL_DEADLINE} />
                 </div>
                 <h2 className="font-heading mt-10 max-w-xl text-balance text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] md:text-5xl">
-                  23 905 ₽ внутри. Месяц стоит <span className="rz-mark">3500 ₽</span>
+                  23 905 ₽ внутри. Месяц стоит <span className="rz-mark">{PRICE}</span>
                 </h2>
                 <p className="mt-6 max-w-lg text-[16px] leading-relaxed text-[#6b6e78]">
                   Оплачиваешь картой, пишешь мне в Telegram и получаешь доступ в канал и чат. {START} пишешь в чат свою
                   цифру старта, и в таблице появляется твоя полоса до следующей тысячи. Сделал всё и не вырос на 10% —
                   следующий месяц бесплатно.
                 </p>
-                <div className="mt-10 flex flex-wrap gap-4">
-                  <Cta label="Занять место" />
-                  <Cta label="Написать в Telegram" href={TELEGRAM_URL} ghost />
+                <div className="mt-10">
+                  <PayButtons />
                 </div>
+                <p className="mt-4">
+                  <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="k-mono !text-[#15161a] underline underline-offset-4">
+                    Сначала спросить в Telegram &rarr;
+                  </a>
+                </p>
               </div>
 
               <div className="md:border-l md:border-[#15161a] md:pl-12">
                 <p className="k-mono !text-[#15161a]">
-                  Свободно мест по 3500 ₽: {SEATS_TOTAL - SEATS_TAKEN} из {SEATS_TOTAL}
+                  Свободно мест по {PRICE}: {SEATS_TOTAL - SEATS_TAKEN} из {SEATS_TOTAL}
                 </p>
                 <div className="sb-seats mt-5" role="img" aria-label={`Свободно ${SEATS_TOTAL - SEATS_TAKEN} мест из ${SEATS_TOTAL}`}>
                   {Array.from({ length: SEATS_TOTAL }, (_, i) => (
@@ -552,7 +580,7 @@ export default function SystemPage() {
                   ))}
                 </div>
                 <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-[#6b6e78]">
-                  Цена остаётся за тобой, пока ты в клубе. С двадцать первого места — 4900 ₽.
+                  Цена остаётся за тобой, пока ты в клубе. С одиннадцатого места — {PRICE_NEXT}.
                 </p>
                 <ul className="mt-10 space-y-3 border-t border-[#15161a] pt-6">
                   {weeks.map((w) => (
