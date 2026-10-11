@@ -26,27 +26,55 @@ export function BuyAction({ product }: { product: Product }) {
     );
   }
 
-  if (buy.kind === "lava" && buy.url && product.foreignPrice && LAVA_OFFERS[product.id]) {
-    // Две валюты — два счёта через API: lava принимает одну валюту на счёт.
+  if (buy.kind === "lava" && buy.url && product.foreignPrice) {
+    // Две валюты — две кнопки: lava принимает одну валюту на счёт.
     // Рубли идут через российские карты, евро — через зарубежные.
     const foreign = product.foreignPrice;
+    // CHECKOUT_VIA_API: счёт через POST /api/v3/invoice (почта на сайте, UTM в
+    // вебхуке). 2026-10-11 lava отвечала 500 K0000 на любой счёт этого оффера,
+    // поэтому пока прямые ссылки с ?currency=. Починят — включить true.
+    const CHECKOUT_VIA_API = false;
+    if (CHECKOUT_VIA_API && LAVA_OFFERS[product.id]) {
+      return (
+        <>
+          <CheckoutButton
+            productId={product.id}
+            fallbackUrl={buy.url}
+            section="product_page"
+            currency="RUB"
+            label={`Картой РФ · ${product.priceLabel}`}
+          />
+          <CheckoutButton
+            productId={product.id}
+            fallbackUrl={buy.url.replace(/currency=[A-Z]+/, `currency=${foreign.currency}`)}
+            section="product_page"
+            currency={foreign.currency}
+            className="rz-btn"
+            label={`Зарубежной картой · ${foreign.label}`}
+          />
+        </>
+      );
+    }
     return (
       <>
-        <CheckoutButton
-          productId={product.id}
-          fallbackUrl={buy.url}
-          section="product_page"
-          currency="RUB"
-          label={`Картой РФ · ${product.priceLabel}`}
-        />
-        <CheckoutButton
-          productId={product.id}
-          fallbackUrl={buy.url.replace(/currency=[A-Z]+/, `currency=${foreign.currency}`)}
-          section="product_page"
-          currency={foreign.currency}
+        <a
+          href={buy.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rz-btn rz-btn--solid"
+          onClick={() => track("checkout_redirect", { product: product.id, currency: "RUB" })}
+        >
+          {`Картой РФ · ${product.priceLabel}`}
+        </a>
+        <a
+          href={buy.url.replace(/currency=[A-Z]+/, `currency=${foreign.currency}`)}
+          target="_blank"
+          rel="noopener noreferrer"
           className="rz-btn"
-          label={`Зарубежной картой · ${foreign.label}`}
-        />
+          onClick={() => track("checkout_redirect", { product: product.id, currency: foreign.currency })}
+        >
+          {`Зарубежной картой · ${foreign.label}`}
+        </a>
         <a
           href={telegramHref(product)}
           target="_blank"
