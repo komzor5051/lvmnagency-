@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getProduct } from "@/lib/products";
+import { getProduct, systemTile } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 import { jsonLd } from "@/lib/json-ld";
 import { Accordion, Crosshair } from "@/components/kalka/Interactive";
@@ -11,13 +11,12 @@ const siteUrl = SITE_URL;
 
 // One catalogue entry per format, so an assistant asked "what does Влад Лямин
 // sell and for how much" can answer from a single page.
+// В линейке три формата (решение 11.10): клуб СИСТЕМА, гайд и консультация.
+// Клуб живёт на /system, поэтому в каталоге он отдельной плиткой systemTile.
 const products = [
-  getProduct("guide")!,
-  getProduct("codex-content-os")!,
-  getProduct("consultation")!,
-  getProduct("support")!,
-  getProduct("audit")!,
-  getProduct("personal-program")!,
+  { ...systemTile, url: systemTile.href },
+  { ...getProduct("guide")!, url: "/products/guide" },
+  { ...getProduct("consultation")!, url: "/products/consultation" },
 ];
 
 const catalogSchema = {
@@ -31,7 +30,7 @@ const catalogSchema = {
   itemListElement: products.map((product, i) => ({
     "@type": "Offer",
     position: i + 1,
-    url: `${siteUrl}/products/${product.id}`,
+    url: `${siteUrl}${product.url}`,
     name: product.title,
     description: product.tagline.split(".")[0].trim(),
     priceCurrency: "RUB",
@@ -42,14 +41,13 @@ const catalogSchema = {
 };
 
 export const metadata: Metadata = {
-  title: "Продукты: гайды, консультация, сопровождение, AI-аудит и личная программа",
+  title: "Продукты: клуб СИСТЕМА, гайд по Claude и консультация",
   description:
-    "Шесть форматов: два гайда, консультация 1:1, помесячное сопровождение, AI-аудит процессов и личная программа по Claude и Codex на 6 недель. Начать можно с любого и остановиться на нём же.",
+    "Три формата: клуб СИСТЕМА за 3500 ₽ в месяц, гайд «Claude как рабочий инструмент» за 590 ₽ и консультация 1:1 за 3850 ₽. Начать можно с любого.",
   alternates: { canonical: `${siteUrl}/products` },
   openGraph: {
     title: "Продукты — Влад Лямин",
-    description:
-      "Два гайда, консультация 1:1, сопровождение по 10000 ₽ в месяц, AI-аудит процессов и личная программа на 6 недель.",
+    description: "Клуб СИСТЕМА, гайд по Claude за 590 ₽ и консультация 1:1 за 3850 ₽.",
     type: "website",
     url: `${siteUrl}/products`,
     locale: "ru_RU",
@@ -59,14 +57,8 @@ export const metadata: Metadata = {
 // Тип спреда, текст CTA и форма кнопки — не в lib/products.ts (у audit/course
 // нет поля cta), поэтому заданы здесь по макету.
 const spreads = [
+  { id: "system", type: "Клуб", href: "/system", cta: "Занять место", solid: true },
   { id: "guide", type: "Гайд", href: "/products/guide", cta: "Получить гайд", solid: true },
-  {
-    id: "codex-content-os",
-    type: "Гайд",
-    href: "/products/codex-content-os",
-    cta: "Получить гайд",
-    solid: true,
-  },
   {
     id: "consultation",
     type: "1:1",
@@ -74,30 +66,16 @@ const spreads = [
     cta: "Забронировать час",
     solid: true,
   },
-  {
-    id: "support",
-    type: "1:1",
-    href: "/products/support",
-    cta: "Подробнее",
-    solid: true,
-  },
-  {
-    id: "audit",
-    type: "Аудит",
-    href: "/products/audit",
-    cta: "Обсудить в Telegram",
-    solid: false,
-  },
-  {
-    id: "personal-program",
-    type: "Личная работа",
-    href: "/products/personal-program",
-    cta: "Подробнее",
-    solid: true,
-  },
 ] as const;
 
 const pick = [
+  {
+    tag: "Хочешь расти не один",
+    title: "СИСТЕМА",
+    text: "Клуб: каждый месяц один блок твоей работы и одна цель с цифрой. Задание каждую неделю, созвон по воскресеньям, люди рядом.",
+    href: "/system",
+    label: "К клубу",
+  },
   {
     tag: "Задача не сформулирована",
     title: "Гайд за 590 ₽",
@@ -112,31 +90,18 @@ const pick = [
     href: "/products/consultation",
     label: "Забронировать",
   },
-  {
-    tag: "Нужен план по всем процессам",
-    title: "AI-аудит",
-    text: "Две недели и отчёт с расчётом по каждому пункту. С ним можно настраивать самому или со мной.",
-    href: "/products/audit",
-    label: "Подробнее",
-  },
 ];
 
 const start = [
+  { title: "Хочешь расти вместе с людьми", text: "клуб СИСТЕМА, 3500 ₽ в месяц." },
   { title: "Не знаешь, с чего начать", text: "бери гайд за 590 ₽, это самый дешёвый способ проверить." },
   { title: "Есть конкретная задача", text: "час консультации, запускаем её на созвоне." },
-  { title: "Не хочешь застревать между встречами", text: "сопровождение, 10000 ₽ в месяц." },
-  { title: "Хочешь разбор всех процессов", text: "аудит, две недели." },
-  { title: "Хочешь научиться делать сам", text: "личная программа, 6 недель." },
 ];
 
 const faq = [
   {
-    title: "Чем аудит за 15000 ₽ отличается от бесплатного на сайте?",
-    body: "Бесплатный: анкета из 7 вопросов, 5 минут и общая карта точек роста. Платный: две недели моей работы с твоими процессами и данными, на выходе план с расчётом по каждому пункту.",
-  },
-  {
     title: "Как проходит оплата?",
-    body: "Гайды и консультация оплачиваются картой через lava.top. Гайд про Claude/Codex приходит сразу после оплаты, ContentOS выдаёт телеграм-бот. После оплаты консультации пишешь мне в Telegram, согласуем время. По аудиту условия обсуждаем до старта.",
+    body: "Всё оплачивается картой через lava.top. Гайд приходит сразу после оплаты. После оплаты консультации или клуба пишешь мне в Telegram: согласуем время или я присылаю доступ в канал и чат.",
   },
   {
     title: "Что если задача окажется не твоей?",
@@ -155,7 +120,7 @@ export default function ProductsPage() {
       <main>
         <section className="k-section">
           <div className="k-wrap">
-            <p className="k-mono inline-block bg-white pr-2">Продукты · 6 форматов</p>
+            <p className="k-mono inline-block bg-white pr-2">Продукты · 3 формата</p>
             <h1
               data-m="lines"
               data-m-hero
@@ -164,8 +129,8 @@ export default function ProductsPage() {
               Мои <span className="rz-mark">продукты</span>
             </h1>
             <p data-m="reveal" data-m-delay="0.5" className="k-lead mt-8 bg-white/85 py-1">
-              Два гайда, час один на один, помесячное сопровождение, аудит и личная программа
-              на 6 недель. Форматы независимы: начать можно с любого и остановиться на нём же.
+              Клуб СИСТЕМА, гайд по Claude и час один на один. Форматы независимы: начать можно с любого
+              и остановиться на нём же.
             </p>
 
             <div data-m="stagger" className="pk-rows-note k-rows mt-14 max-w-3xl">
@@ -184,7 +149,7 @@ export default function ProductsPage() {
           <div className="k-wrap">
             <div data-m="stagger" className="pk-grid">
               {spreads.map((cfg, i) => {
-                const product = getProduct(cfg.id)!;
+                const product = cfg.id === "system" ? systemTile : getProduct(cfg.id)!;
                 return (
                   <div key={cfg.id} data-m-item>
                     <TrackedLink

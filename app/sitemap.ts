@@ -1,5 +1,5 @@
 import { getPublishedPosts } from "@/lib/posts";
-import { products } from "@/lib/products";
+import { visibleProducts } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Product detail pages are rendered by generateStaticParams from this same
   // array — deriving them here keeps the sitemap from drifting out of sync.
-  const productEntries = products.map((product) => ({
+  const productEntries = visibleProducts.map((product) => ({
     url: `${siteUrl}/products/${product.id}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
@@ -27,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: siteUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/products`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${siteUrl}/system`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     ...productEntries,
     { url: `${siteUrl}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/audit`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },

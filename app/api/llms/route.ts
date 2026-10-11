@@ -1,5 +1,5 @@
 import { getPublishedPosts } from "@/lib/posts";
-import { products } from "@/lib/products";
+import { systemTile, visibleProducts } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 
 // llms.txt (https://llmstxt.org/): a markdown index of the site for AI
@@ -20,13 +20,16 @@ export async function GET() {
 
   // Derived from the same catalogue the product pages render, so prices and
   // wording cannot drift out of sync with the site.
-  const productLines = products
+  const productLines = [
+    `- [${systemTile.title}](${siteUrl}${systemTile.href}) — ${systemTile.priceLabel}, ${systemTile.meta}: ` +
+      `${systemTile.tagline.split(".")[0].trim()}.`,
+    ...visibleProducts
     .map(
       (p) =>
         `- [${p.title}](${siteUrl}/products/${p.id}) — ${p.priceLabel}, ${p.meta}: ` +
         `${p.tagline.split(".")[0].trim()}.`,
-    )
-    .join("\n");
+    ),
+  ].join("\n");
 
   const body = `# Влад Лямин
 
@@ -53,7 +56,7 @@ ChatGPT, и работает бесплатный AI-аудит бизнес-п�
 
 - [Главная](${siteUrl}/): кто такой Влад Лямин, чем помогает и с чего начать.
 - [Обо мне](${siteUrl}/about): опыт с 2022 года, принципы принятия решений.
-- [Продукты](${siteUrl}/products): все форматы работы с ценами — от гайда до аудита.
+- [Продукты](${siteUrl}/products): все форматы работы с ценами: клуб СИСТЕМА, гайд и консультация.
 - [AI-аудит](${siteUrl}/audit): бесплатная анкета из 7 вопросов, на выходе карта точек роста.
 - [Блог](${siteUrl}/blog): практические статьи об AI для фаундеров без теории.
 - [Вайб-кодинг](${siteUrl}/vibecoding): как собирать рабочие инструменты без разработчика.

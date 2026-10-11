@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getPublishedPosts } from "@/lib/posts";
-import { getProduct } from "@/lib/products";
+import { getProduct, systemTile } from "@/lib/products";
 import { TrackedLink } from "@/components/bento/TrackedLink";
 import { StickyGuideCta } from "@/components/bento/StickyGuideCta";
 import { Crosshair } from "@/components/kalka/Interactive";
@@ -16,12 +16,9 @@ export const metadata: Metadata = {
 // Порядок витрины на главной. Тип и подпись под ценой — здесь, а не в
 // каталоге: это подача главной, у /products своя.
 const showcase: { id: string; kind: string; note: string }[] = [
+  { id: "system", kind: "Клуб", note: "старт 26 октября" },
   { id: "guide", kind: "Гайд", note: "PDF · мгновенно" },
-  { id: "codex-content-os", kind: "Гайд", note: "PDF + код" },
   { id: "consultation", kind: "1:1", note: "60 минут · онлайн" },
-  { id: "support", kind: "1:1", note: "2 встречи в месяц" },
-  { id: "audit", kind: "Аудит", note: "2 недели" },
-  { id: "course", kind: "Курс", note: "лист ожидания" },
 ];
 
 const facts = [
@@ -99,13 +96,14 @@ export default async function HomePage() {
 
             <div data-m="stagger" className="hk-products mt-14">
               {showcase.map((item, i) => {
-                const p = getProduct(item.id);
+                const p = item.id === "system" ? systemTile : getProduct(item.id);
                 if (!p) return null;
+                const href = item.id === "system" ? systemTile.href : `/products/${p.id}`;
                 const soon = p.price === null;
                 return (
                   <div key={p.id} data-m-item>
                     <TrackedLink
-                      href={`/products/${p.id}`}
+                      href={href}
                       event="product_tile_click"
                       eventProps={{ product: p.id, position: i + 1, section: "home_index" }}
                       className={`hk-product ${soon ? "hk-product--soon" : ""}`}

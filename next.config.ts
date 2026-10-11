@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
       { source: "/employees", destination: "/", permanent: true },
       // «Лаборатория» renamed to «СИСТЕМА» 2026-10-11; old links live in ChatPlace, Threads and bios.
       { source: "/lab", destination: "/system", permanent: true },
+      // Сняты с продажи 2026-10-11: в линейке только СИСТЕМА, гайд и консультация.
+      // Временный редирект (307), чтобы страницы можно было вернуть без кеша у поисковиков.
+      ...["codex-content-os", "support", "audit", "course", "personal-program"].map((id) => ({
+        source: `/products/${id}`,
+        destination: "/products",
+        permanent: false,
+      })),
+      { source: "/guides/codex-content-os", destination: "/products", permanent: false },
       {
         // www served a full 200 copy of the site — a duplicate of every URL.
         // Collapse it onto the bare domain so link equity lands in one place.

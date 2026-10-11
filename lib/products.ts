@@ -17,7 +17,8 @@ export type ProductFaq = { q: string; a: string };
 
 // "Что дальше" bridge to the next funnel step, rendered as a clickable tile
 // on the product page. Clicks fire funnel_bridge_click {from, to}.
-export type ProductNextStep = { slug: string; label: string; text: string };
+// href — для шага вне каталога (клуб СИСТЕМА на /system); иначе /products/<slug>.
+export type ProductNextStep = { slug: string; label: string; text: string; href?: string };
 
 // VSL-видео над описанием продукта. Хостинг любой — Kinescope, VK Video,
 // YouTube: embedUrl это src для iframe. poster лежит в /public.
@@ -49,9 +50,25 @@ export type Product = {
   // Пусто — берётся telegramText() по умолчанию с названием продукта.
   telegramText?: string;
   nextStep?: ProductNextStep; // funnel bridge to the next ladder step
+  // Снят с продажи: нет в витринах, карте сайта и llms.txt, страница отдаёт
+  // редирект на /products (next.config.ts). Данные живут ради старых покупок.
+  hidden?: boolean;
 };
 
 export const TELEGRAM_URL = "https://telegram.me/lyaminvl";
+
+// Клуб СИСТЕМА живёт на своей странице /system, поэтому в каталог products[]
+// не входит (иначе появится дубль /products/system). Витрины берут плитку отсюда.
+export const systemTile = {
+  id: "system",
+  href: "/system",
+  title: "СИСТЕМА",
+  tagline:
+    "Клуб специалистов и предпринимателей. Каждый месяц улучшаем один блок твоей работы с нейросетями. Сейчас — твоя следующая тысяча подписчиков.",
+  price: 3500,
+  priceLabel: "3500 ₽/мес",
+  meta: "клуб · старт 26 октября",
+};
 
 // Ссылка в личку с предзаготовленным сообщением: покупатель может написать
 // до оплаты, а не искать контакт после.
@@ -65,6 +82,7 @@ export function telegramHref(product: Pick<Product, "title" | "telegramText">) {
 export const products: Product[] = [
   {
     id: "personal-program",
+    hidden: true,
     type: "consultation",
     title: "Личная программа по Claude и Codex",
     tagline:
@@ -151,6 +169,7 @@ export const products: Product[] = [
   },
   {
     id: "codex-content-os",
+    hidden: true,
     type: "digital",
     title: "ContentOS: контент-конвейер на Codex или Claude Code",
     tagline:
@@ -221,9 +240,10 @@ export const products: Product[] = [
     telegramText:
       "Привет, Влад. Хочу записаться на консультацию. Коротко о задаче: ",
     nextStep: {
-      slug: "support",
-      label: "После консультации — сопровождение",
-      text: "Если после часа хочется, чтобы рядом был человек: две встречи в месяц, ответ в чате в течение суток и шпаргалки под твои задачи.",
+      slug: "system",
+      href: "/system",
+      label: "После консультации — клуб СИСТЕМА",
+      text: "Если после часа хочется продолжать не одному: каждый месяц один блок твоей работы, задание каждую неделю и созвон по воскресеньям.",
     },
     faq: [
       {
@@ -270,6 +290,7 @@ export const products: Product[] = [
   },
   {
     id: "support",
+    hidden: true,
     type: "consultation",
     title: "Сопровождение",
     tagline:
@@ -321,6 +342,7 @@ export const products: Product[] = [
   },
   {
     id: "audit",
+    hidden: true,
     type: "service",
     title: "AI-аудит бизнеса",
     tagline:
@@ -364,6 +386,7 @@ export const products: Product[] = [
   },
   {
     id: "course",
+    hidden: true,
     type: "coming-soon",
     title: "Мини-курс по AI-автоматизации",
     tagline:
@@ -393,6 +416,9 @@ export function isBuyable(p: Product): boolean {
     (p.buy.kind === "form" && p.buy.url.length > 0)
   );
 }
+
+/** Продукты в продаже: витрины, карта сайта, llms.txt, страницы /products/<id>. */
+export const visibleProducts = products.filter((p) => !p.hidden);
 
 export function getProduct(id: string): Product | undefined {
   return products.find((p) => p.id === id);

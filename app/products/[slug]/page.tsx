@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProduct, products, type Product } from "@/lib/products";
+import { getProduct, visibleProducts, type Product } from "@/lib/products";
 import { BuyAction } from "../BuyAction";
 import { StickyBuy } from "@/components/products/StickyBuy";
 import { productExtras } from "../content";
@@ -91,7 +91,7 @@ function faqSchema(product: Product) {
 
 export function generateStaticParams() {
   // personal-program рендерит своя папка app/products/personal-program.
-  return products.filter((p) => p.id !== "personal-program").map((p) => ({ slug: p.id }));
+  return visibleProducts.map((p) => ({ slug: p.id }));
 }
 
 export async function generateMetadata({
@@ -131,7 +131,7 @@ export default async function ProductPage({
   const { slug } = await params;
   const { locked } = await searchParams;
   const product = getProduct(slug);
-  if (!product) notFound();
+  if (!product || product.hidden) notFound();
 
   const extra = productExtras[product.id];
   const faqItems = (product.faq ?? []).map((f) => ({ title: f.q, body: f.a }));
@@ -343,7 +343,7 @@ export default async function ProductPage({
               </p>
               <div className="mt-6">
                 <TrackedLink
-                  href={`/products/${product.nextStep.slug}`}
+                  href={product.nextStep.href ?? `/products/${product.nextStep.slug}`}
                   event="funnel_bridge_click"
                   eventProps={{ from: product.id, to: product.nextStep.slug }}
                   className="pk-next"
