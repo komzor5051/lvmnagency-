@@ -91,6 +91,33 @@ async function notify(text: string) {
   }
 }
 
+/**
+ * Пересылает событие боту @lyaminvaibot: он выдаёт купленное по почте
+ * покупателя. В кабинете lava вебхук один, на сайт, поэтому бот узнаёт
+ * об оплате только отсюда. Тело уходит как есть, ключ тот же — у бота
+ * LAVA_WEBHOOK_SECRET совпадает с нашим. Ретрая нет: lava повторяет
+ * только тогда, когда сайт ответил не 2xx, а сбой бота сайт не роняет.
+ * Поэтому о сбое пишем владельцу, чтобы выдать руками.
+ */
+async function forwardToBot(raw: string, secret: string) {
+  const url = process.env.LEADBOT_LAVA_WEBHOOK_URL;
+  if (!url) return;
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Api-Key": secret },
+      body: raw,
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.ok) return;
+    console.error("[lava-webhook] bot answered", res.status);
+    await notify(`Бот не принял вебхук lava: HTTP ${res.status}. Проверь выдачу руками.\n${raw.slice(0, 500)}`);
+  } catch (e) {
+    console.error("[lava-webhook] bot forward failed", e);
+    await notify(`Бот недоступен, вебхук lava не переслан. Проверь выдачу руками.\n${raw.slice(0, 500)}`);
+  }
+}
+
 export async function POST(request: Request) {
   const secret = process.env.LAVA_WEBHOOK_SECRET;
   const given = request.headers.get("x-api-key") || "";
@@ -98,9 +125,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false }, { status: 401 });
   }
 
+  const raw = await request.text();
+  await forwardToBot(raw, secret);
+
   let body: PaymentEvent & WrappedEvent;
   try {
-    body = (await request.json()) as PaymentEvent & WrappedEvent;
+    body = JSON.parse(raw) as PaymentEvent & WrappedEvent;
   } catch {
     // 2xx даже на мусор: ретраи ничего не починят, а очередь забьют.
     return NextResponse.json({ ok: true });
