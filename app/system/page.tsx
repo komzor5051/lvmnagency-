@@ -3,14 +3,13 @@ import Link from "next/link";
 import { TELEGRAM_URL } from "@/lib/products";
 import { AssembleHero } from "@/components/system/AssembleHero";
 import { Countdown } from "@/components/system/Countdown";
-import { BlocksDiagram, type Block } from "@/components/system/BlocksDiagram";
 import { SystemJsonLd } from "@/components/seo/SystemJsonLd";
 import "./system.css";
 
 export const metadata: Metadata = {
   title: "СИСТЕМА — клуб специалистов и предпринимателей, которые собирают свою работу с нейросетями",
   description:
-    "Каждый месяц собираем один блок твоей работы: время, внимание, заявки, деньги, голова. Месяц 1 — настройка Claude Code под твою работу: четыре урока, онлайн-эфир по воскресеньям, записи в канале. Следующий поток стартует 23 ноября с месяца 2, челленджа «Следующая тысяча»; уроки месяца 1 в записях. Вход на год — 9 990 ₽ одним платежом.",
+    "Каждый месяц собираем один блок твоей работы, следующий выбираем голосованием участников. Месяц 1 — настройка Claude Code под твою работу: четыре урока, онлайн-эфир по воскресеньям, записи в канале. Следующий поток стартует 23 ноября с месяца 2, челленджа «Следующая тысяча»; уроки месяца 1 в записях. Вход на год — 9 990 ₽ одним платежом.",
 };
 
 // Landing for the paid club «СИСТЕМА» (renamed from «Лаборатория» 2026-10-11,
@@ -37,44 +36,32 @@ const MEMBERS = 5;
 // круглая тысяча у каждого, цель месяца — MONTH_GOAL к своей цифре.
 const MONTH_GOAL = "+10%";
 
-// Пять блоков системы. Каждый месяц клуб собирает один, current — идёт сейчас.
+// Блоки в программе: только то, что точно есть. Дальше — без месяцев:
+// следующий блок участники выбирают голосованием в конце месяца (решение Влада 03.11).
+type Block = { n: string; name: string; what: string; goal: string; status: string; current?: boolean };
 const blocks: Block[] = [
   {
     n: "01",
     name: "Время",
-    what: "Рутина уходит в нейросети. Новым участникам — в записях.",
-    goal: "Claude Code настроен под твою работу, рутина уходит к нему",
-    link: "Освобождает часы под Внимание и Заявки. Четыре урока и записи эфиров открываются сразу после оплаты.",
+    what: "Рутина уходит в нейросети.",
+    goal: "Claude Code настроен под твою работу",
+    status: "в записях",
   },
   {
     n: "02",
     name: "Внимание",
     what: "Соцсети, охват, подписчики.",
     goal: "Следующая тысяча подписчиков, +10% за месяц",
-    link: "Кормит Заявки: без людей, которые тебя видят, продавать некому. С этого блока заходит следующий поток.",
+    status: `с ${START}`,
     current: true,
   },
-  {
-    n: "03",
-    name: "Заявки",
-    what: "Как подписчики становятся клиентами.",
-    goal: "Первые заявки из блога",
-    link: "Превращает Внимание в Деньги. Держится на оффере и быстром ответе в директ.",
-  },
-  {
-    n: "04",
-    name: "Деньги",
-    what: "Продукт, чек, оффер.",
-    goal: "Упаковать продукт или поднять чек",
-    link: "Результат блоков до него. Здесь решаешь, сколько стоит твоя работа.",
-  },
-  {
-    n: "05",
-    name: "Голова",
-    what: "Второй мозг, фокус, планы.",
-    goal: "Вся работа в одной системе",
-    link: "Держит всю систему: решения, планы и знания лежат в одном месте, а не в голове.",
-  },
+];
+
+// Темы, из которых участники выбирают следующий блок. Порядка и дат нет.
+const nextTopics = [
+  { name: "Заявки", what: "как подписчики становятся клиентами" },
+  { name: "Деньги", what: "продукт, чек, оффер" },
+  { name: "Голова", what: "второй мозг, фокус, планы" },
 ];
 
 // VSL-ролик. Файл кладём в public/video/ (видео отдаёт сам VPS, без YouTube:
@@ -92,43 +79,33 @@ const PRICE = "9 990 ₽";
 const MONTHS = 12;
 const MONTHLY = 3500;
 
-const month = [
+// Неделя в клубе: три дня с событиями, остальные — работа над уроком.
+const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+const week = [
   {
-    n: "01",
-    title: "Старт",
-    body: `${START} выходит первый урок месяца «Внимание». Уроки месяца 1 по Claude Code уже лежат в канале, проходишь их в своём темпе.`,
-    note: "записи месяца 1 сразу",
+    day: "Пн",
+    title: "Урок",
+    body: "В канале выходит один урок и материал под него: что делать, какой промпт, какой файл.",
   },
   {
-    n: "02",
-    title: "Урок в понедельник",
-    body: "Раз в неделю в канале выходит один урок и материал под него: что делать, какой промпт, какой файл.",
-    note: "четыре урока",
+    day: "Пт",
+    title: "Отчёт",
+    body: "Пишешь в чат, что сделал, что сработало, где застрял. Плохую неделю видно так же, как хорошую.",
   },
   {
-    n: "03",
-    title: "Отчёт в пятницу",
-    body: "Каждый пишет в чат, как прошла неделя: что сделал, что сработало, где застрял. Читаем друг друга и отвечаем. Плохую неделю видно так же, как хорошую.",
-    chart: true,
-  },
-  {
-    n: "04",
-    title: "Эфир по воскресеньям",
+    day: "Вс",
+    title: "Эфир",
     body: "Разбираем, что у кого вышло, и настраиваем следующий шаг на твоей работе.",
-    dim: "12:00 МСК · 1,5–2 часа",
+    note: "12:00 МСК · 1,5–2 часа",
   },
-  {
-    n: "05",
-    title: "Записи в канале",
-    body: "Каждый эфир записывается и остаётся в канале. Пропустил — смотришь вечером, вопросы задаёшь в чате.",
-    note: "запись каждого эфира",
-  },
-  {
-    n: "06",
-    title: "Итоги",
-    body: "Эфир итогов в конце месяца. Смотрим таблицу: кто сколько прибавил к своей цифре.",
-    note: "результат месяца 2",
-  },
+];
+
+// Короткая сводка сразу под первым экраном.
+const facts = [
+  { k: "Старт", v: START, sub: "месяц «Внимание»" },
+  { k: "Формат", v: "Блок в месяц", sub: "следующий выбираем вместе" },
+  { k: "Ритм", v: "Пн · Пт · Вс", sub: "урок, отчёт, эфир" },
+  { k: "Цена", v: PRICE, sub: `за ${MONTHS} месяцев` },
 ];
 
 // Подробности четырёх уроков месяца 1.
@@ -153,10 +130,13 @@ const stack = [
   "Записи всех эфиров в канале, если пропустил",
   "Чат клуба и отчёт по пятницам",
   "Четыре урока месяца 1 по Claude Code в записях",
-  "Пять блоков работы: время, внимание, заявки, деньги, голова",
+  "Голос за следующий блок программы в конце каждого месяца",
   "Гайд «Claude как рабочий инструмент» входит",
 ];
 
+// Вопросы делятся на две группы: первые FAQ_SPLIT — про Claude Code и старт,
+// остальные — про вход и оплату. Порядок в массиве держит группировку.
+const FAQ_SPLIT = 8;
 const faq = [
   {
     title: "Мне нужен мощный компьютер?",
@@ -183,17 +163,17 @@ const faq = [
     body: `Цель та же, ${MONTH_GOAL} к своей цифре, только на твоей площадке.`,
   },
   {
+    title: "Это клуб про Claude Code?",
+    body: "Месяц 1 — да, он в записях: настраиваешь Claude Code под свою работу. Месяц 2 — блок «Внимание». Дальше каждый месяц один блок работы, какой — выбираем голосованием.",
+  },
+  { title: "Я пропущу эфир, что тогда?", body: "Запись появится в канале, а вопросы можно задать в чате." },
+  {
     title: "Когда можно зайти?",
     body: `Только к старту месяца, все начинают в один день. Набор в следующий поток идёт до ${ENROLL_UNTIL}, старт ${START}. Кто опоздал, заходит в следующий.`,
   },
   {
-    title: "Это клуб про Claude Code?",
-    body: "Месяц 1 — да, он в записях: настраиваешь Claude Code под свою работу. Дальше каждый месяц один блок: внимание, заявки, деньги, голова.",
-  },
-  { title: "Я пропущу эфир, что тогда?", body: "Запись появится в канале, а вопросы можно задать в чате." },
-  {
     title: "Почему один платёж за год?",
-    body: `Чтобы не продлевать доступ каждый месяц и пройти все пять блоков подряд. Платишь ${PRICE} один раз, доступ открыт ${MONTHS} месяцев.`,
+    body: `Чтобы не продлевать доступ каждый месяц и пройти блок за блоком вместе с клубом. Платишь ${PRICE} один раз, доступ открыт ${MONTHS} месяцев.`,
   },
   {
     title: "Как оплатить?",
@@ -242,6 +222,21 @@ export default function SystemPage() {
           </p>
         </AssembleHero>
 
+        {/* Коротко: четыре факта, чтобы не искать их по странице */}
+        <section className="s-sec sys-facts-sec">
+          <dl data-m="stagger" className="sys-facts">
+            {facts.map((f) => (
+              <div key={f.k} data-m-item>
+                <dt>{f.k}</dt>
+                <dd>
+                  <b>{f.v}</b>
+                  <span>{f.sub}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         {/* VSL: ролик сразу после первого экрана. Пока ролика нет, секции нет. */}
         {VSL_SRC && (
           <section className="s-sec">
@@ -283,101 +278,143 @@ export default function SystemPage() {
         <section className="s-sec">
           <div className="sys-head">
             <h2 data-m="reveal" className="s-h2">
-              Пять блоков твоей работы
+              Блоки твоей работы
             </h2>
             <p data-m="reveal" className="s-sub">
-              Каждый месяц улучшаем один. Блоки связаны: внимание кормит заявки, заявки дают деньги, время и голова держат
-              всё вместе. Нажми на блок, чтобы увидеть его цель.
+              Месяц — один блок. Два уже в программе, следующий выбираем вместе в конце месяца.
             </p>
           </div>
-          <div data-m="reveal">
-            <BlocksDiagram blocks={blocks} start={START} />
-          </div>
-        </section>
-
-        {/* Месяц 1: настройка Claude Code */}
-        <section className="s-sec">
-          <div className="sys-two">
-            <div>
-              <p className="s-small">Месяц 1 · блок «Время» · в записях</p>
-              <h2 data-m="reveal" className="s-h2" style={{ marginTop: 12 }}>
-                Claude Code под твою работу
-              </h2>
-              <div data-m="reveal" className="sys-txt" style={{ marginTop: 28 }}>
-                <p>
-                  <strong>Что делаем:</strong> ставим Claude Code на твой компьютер, собираем под него твои проекты и учим
-                  работать так, как работаешь ты.
+          <ol data-m="stagger" className="sys-track">
+            {blocks.map((b) => (
+              <li key={b.n} data-m-item className={b.current ? "is-now" : ""}>
+                <p className="sys-track-st">{b.current ? `Сейчас · ${b.status}` : b.status}</p>
+                <div className="sys-track-card">
+                  <span className="sys-track-n">{b.n}</span>
+                  <h3>{b.name}</h3>
+                  <p className="sys-track-what">{b.what}</p>
+                  <p className="sys-track-goal">{b.goal}</p>
+                </div>
+              </li>
+            ))}
+            <li data-m-item className="is-vote">
+              <p className="sys-track-st">дальше · голосование</p>
+              <div className="sys-track-card">
+                <span className="sys-track-n">03</span>
+                <h3>Выбирает клуб</h3>
+                <p className="sys-track-what">
+                  В конце месяца участники голосуют за следующий блок. Можно предложить свою тему.
                 </p>
-                <p>
-                  <strong>Как проходишь:</strong> первый поток идёт по месяцу 1 с 19 октября по 22 ноября. Тебе уроки и
-                  записи эфиров открываются сразу после оплаты, проходишь их в своём темпе. Вопросы задаёшь в чате.
-                </p>
-                <p>
-                  <strong>Результат:</strong> Claude Code настроен под твою работу и делает часть твоих задач.
-                </p>
-              </div>
-            </div>
-            <div data-m="reveal" className="s-card">
-              <ul className="sys-rows" style={{ margin: 0, padding: 0 }}>
-                {lessons.map((l) => (
-                  <li key={l.n}>
-                    <div className="sys-row-top">
-                      <b>{l.title}</b>
-                      <span>урок {l.n}</span>
-                    </div>
-                    <p>{l.body}</p>
+                <ul className="sys-vote">
+                  {nextTopics.map((t) => (
+                    <li key={t.name}>
+                      <b>{t.name}</b>
+                      <span>{t.what}</span>
+                    </li>
+                  ))}
+                  <li className="is-own">
+                    <b>Твоя тема</b>
+                    <span>предложи в чате</span>
                   </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+                </ul>
+              </div>
+            </li>
+          </ol>
         </section>
 
-        {/* Месяц 2: челлендж «Следующая тысяча» */}
-        <section className="s-sec">
-          <div className="sys-two">
-            <div>
-              <p className="s-small">Месяц 2 · блок «Внимание» · с {MONTH2_START}</p>
-              <h2 data-m="reveal" className="s-h2" style={{ marginTop: 12 }}>
-                Следующая тысяча подписчиков
-              </h2>
-            </div>
-            <div data-m="reveal" className="sys-txt">
-              <p>С {MONTH2_START} все участники, первый поток и новый, работают на свой Instagram.</p>
-              <p>
-                <strong>Большая цель:</strong> твоя ближайшая круглая тысяча. Для новичка это первая, а у кого 2400, тот идёт
-                к трёхтысячной.
-              </p>
-              <p>
-                <strong>Цель месяца:</strong> {MONTH_GOAL} к своей цифре. По ней сравниваются все в таблице. Кто не дошёл,
-                идёт дальше в следующем месяце: полоса не обнуляется.
-              </p>
-              <p>Кто перешёл свою тысячу, попадает в «Клуб тысячи».</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Как устроен месяц */}
+        {/* Твой путь: месяц 1 в записях, месяц 2 с потоком */}
         <section className="s-sec">
           <div className="sys-head">
             <h2 data-m="reveal" className="s-h2">
-              Как устроен месяц
+              Твой путь в клубе
             </h2>
             <p data-m="reveal" className="s-sub">
-              Четыре урока, четыре пятницы и итоги.
+              Заходишь сейчас — получаешь записи месяца 1 и {MONTH2_START} стартуешь вместе со всеми в месяце 2.
             </p>
           </div>
-          <div data-m="stagger" className="sys-month">
-            {month.map((it) => (
-              <article key={it.n} data-m-item className="s-card">
-                <span className="sys-n">{it.n}</span>
-                <h3 className="s-h3">{it.title}</h3>
-                <p className="s-body" style={{ margin: 0 }}>
-                  {it.body}
+
+          <ol className="sys-path">
+            <li data-m="reveal">
+              <p className="sys-when">Сразу после оплаты</p>
+              <div className="s-card">
+                <p className="sys-tag">Месяц 1 · Время · в записях</p>
+                <h3 className="s-h3">Claude Code под твою работу</h3>
+                <p className="s-body sys-path-sum">
+                  Ставим Claude Code на твой компьютер, собираем под него твои проекты и учим работать так, как работаешь
+                  ты. Проходишь в своём темпе, вопросы задаёшь в чате.
                 </p>
-                {(it.note || it.dim) && <p className="sys-note">{it.note ?? it.dim}</p>}
+                <ul className="sys-lessons">
+                  {lessons.map((l) => (
+                    <li key={l.n}>
+                      <span className="sys-lesson-n">{l.n}</span>
+                      <div>
+                        <b>{l.title}</b>
+                        <p>{l.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+
+            <li data-m="reveal" className="is-now">
+              <p className="sys-when">С {MONTH2_START} · ты заходишь здесь</p>
+              <div className="s-card s-card--green">
+                <p className="sys-tag">Месяц 2 · Внимание · челлендж</p>
+                <h3 className="s-h3">Следующая тысяча подписчиков</h3>
+                <div className="sys-goals">
+                  <div>
+                    <span>Большая цель</span>
+                    <b>Ближайшая круглая тысяча</b>
+                    <p>У новичка первая, у кого 2400 — трёхтысячная.</p>
+                  </div>
+                  <div>
+                    <span>Цель месяца</span>
+                    <b>{MONTH_GOAL} к своей цифре</b>
+                    <p>По ней сравниваются все в таблице. Полоса не обнуляется.</p>
+                  </div>
+                </div>
+                <p className="sys-path-foot">Перешёл свою тысячу — попадаешь в «Клуб тысячи».</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        {/* Неделя в клубе */}
+        <section className="s-sec">
+          <div className="sys-head">
+            <h2 data-m="reveal" className="s-h2">
+              Неделя в клубе
+            </h2>
+            <p data-m="reveal" className="s-sub">
+              Три точки в неделю. Между ними делаешь задание урока на своей работе.
+            </p>
+          </div>
+          <div data-m="reveal" className="sys-weekbar" aria-hidden="true">
+            {WEEKDAYS.map((d) => (
+              <span key={d} className={week.some((w) => w.day === d) ? "is-on" : ""}>
+                {d}
+              </span>
+            ))}
+          </div>
+          <div data-m="stagger" className="sys-week">
+            {week.map((w) => (
+              <article key={w.day} data-m-item className="s-card">
+                <span className="sys-day">{w.day}</span>
+                <h3 className="s-h3">{w.title}</h3>
+                <p className="s-body" style={{ margin: 0 }}>
+                  {w.body}
+                </p>
+                {w.note && <p className="sys-note">{w.note}</p>}
               </article>
             ))}
+          </div>
+          <div data-m="reveal" className="sys-week-extra">
+            <p>
+              <b>Записи.</b> Каждый эфир остаётся в канале. Пропустил — смотришь вечером.
+            </p>
+            <p>
+              <b>Итоги месяца.</b> Последний эфир: смотрим таблицу, кто сколько прибавил к своей цифре.
+            </p>
           </div>
         </section>
 
@@ -438,24 +475,46 @@ export default function SystemPage() {
           <h2 data-m="reveal" className="s-h2">
             Делать за тебя здесь никто не будет
           </h2>
-          <p data-m="reveal" className="s-sub">
-            Если нужно, чтобы всё настроили за тебя, бери консультацию. Если ищешь новости про нейросети и обзоры сервисов,
-            их здесь нет. Здесь урок каждую неделю и отметка каждую пятницу.
-          </p>
+          <div data-m="reveal" className="sys-fit">
+            <div className="s-card">
+              <p className="sys-tag">Здесь нет</p>
+              <ul className="sys-x">
+                <li>Настройки под ключ — для этого есть консультация</li>
+                <li>Новостей про нейросети и обзоров сервисов</li>
+              </ul>
+            </div>
+            <div className="s-card">
+              <p className="sys-tag">Здесь есть</p>
+              <ul className="s-list">
+                <li>Урок каждую неделю</li>
+                <li>Отметка каждую пятницу</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
-        {/* Вопросы */}
+        {/* Вопросы: две группы */}
         <section className="s-sec">
           <div className="sys-two">
             <h2 data-m="reveal" className="s-h2">
               Что обычно спрашивают
             </h2>
-            <div className="sys-faq">
-              {faq.map((q) => (
-                <details key={q.title}>
-                  <summary>{q.title}</summary>
-                  <p>{q.body}</p>
-                </details>
+            <div className="sys-faq-groups">
+              {[
+                { name: "Про Claude Code и уроки", items: faq.slice(0, FAQ_SPLIT) },
+                { name: "Про вход и оплату", items: faq.slice(FAQ_SPLIT) },
+              ].map((g) => (
+                <div key={g.name}>
+                  <p className="sys-tag">{g.name}</p>
+                  <div className="sys-faq">
+                    {g.items.map((q) => (
+                      <details key={q.title}>
+                        <summary>{q.title}</summary>
+                        <p>{q.body}</p>
+                      </details>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
