@@ -76,7 +76,7 @@ export default async function ThanksPage({
                 </div>
               </div>
               <div className="s-card s-card--green" style={{ display: "flex", flexDirection: "column", gap: 24, justifyContent: "space-between" }}>
-                <h3 className="s-h3">Клуб СИСТЕМА</h3>
+                <h3 className="s-h3">Клуб СИСТЕМА на год</h3>
                 <div>
                   <Link href="/system" className="s-btn s-btn--dark">Про клуб</Link>
                 </div>
