@@ -67,7 +67,7 @@ export default async function ThanksPage({
       {!failed && (
         <section className="s-sec">
           <div style={W}>
-            <h2 className="s-h2">Что дальше</h2>
+            <h2 className="s-h2">Что <span className="s-kw">дальше</span></h2>
             <div style={{ display: "grid", gap: 10, marginTop: 32, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))" }}>
               <div className="s-card" style={{ display: "flex", flexDirection: "column", gap: 24, justifyContent: "space-between" }}>
                 <h3 className="s-h3">Разобрать твою задачу за час</h3>

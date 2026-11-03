@@ -119,7 +119,7 @@ export default function ProductsPage() {
         <section className="s-sec pr-top">
           <div className="pr-in">
             <p className="pr-kicker">Продукты · 3 формата</p>
-            <h1 className="s-h1">Мои продукты</h1>
+            <h1 className="s-h1">Мои <span className="s-kw">продукты</span></h1>
             <p className="s-lead pr-lead">
               Клуб СИСТЕМА, гайд по Claude и час один на один. Форматы независимы: начать можно с любого
               и остановиться на нём же.
@@ -164,7 +164,7 @@ export default function ProductsPage() {
 
         <section className="s-sec">
           <div className="pr-in">
-            <h2 className="s-h2">Три ситуации и что брать в каждой</h2>
+            <h2 className="s-h2">Три <span className="s-kw">ситуации</span> и что брать в каждой</h2>
             <div className="pr-grid pr-grid--3">
               {pick.map((item) => (
                 <div key={item.tag} className="s-card pr-pick">

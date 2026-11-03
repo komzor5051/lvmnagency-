@@ -88,7 +88,7 @@ export default async function HomePage() {
         <section className="ob-hero" id="top" aria-label="Влад Лямин и сервисы, с которыми он работает">
           <h1 className="ob-h1" data-m="reveal">
             ИИ в твоей <br />
-            команде
+            <span className="s-kw">команде</span>
           </h1>
           <Orbit photo="/portrait-editorial.jpg" />
           <div className="ob-hero-foot">
@@ -117,7 +117,7 @@ export default async function HomePage() {
         {/* 3. Живая часть на зелёном поле */}
         <section className="ob-demo" aria-labelledby="demo-title">
           <h2 id="demo-title" className="ob-h2" data-m="reveal">
-            Кого взять в команду
+            Кого взять в <span className="s-kw">команду</span>
           </h2>
           <p className="ob-sub" data-m="reveal" data-m-delay="0.1">
             Выбери роль и посмотри, как нейросеть берёт задачу и сдаёт работу.
@@ -128,7 +128,7 @@ export default async function HomePage() {
         {/* 5. Три формата */}
         <section className="ob-sec" id="formats" aria-labelledby="formats-title">
           <h2 id="formats-title" className="ob-h2" data-m="reveal">
-            Три способа начать
+            Три способа <span className="s-kw">начать</span>
           </h2>
           <p className="ob-sub" data-m="reveal" data-m-delay="0.1">
             Самостоятельно за 590 ₽, вместе со мной за час или в клубе, где каждый месяц доводим до цифры один
@@ -213,7 +213,7 @@ export default async function HomePage() {
           <Orbit photo="/portrait.jpg" small />
           <div className="ob-about-text">
             <h2 id="about-title" className="ob-h2" data-m="reveal">
-              Четвёртый год с нейросетями
+              Четвёртый год с <span className="s-kw">нейросетями</span>
             </h2>
             <p data-m="reveal">
               Работаю каждый день с 2022 года. Руками собрал больше 40 систем: ботов, контент-конвейеры, отчёты и воронки.
@@ -229,7 +229,7 @@ export default async function HomePage() {
         <section className="ob-sec" id="notes" aria-labelledby="notes-title">
           <div className="ob-head-row">
             <h2 id="notes-title" className="ob-h2" data-m="reveal">
-              Заметки о работе с ИИ
+              Заметки о <span className="s-kw">работе</span> с ИИ
             </h2>
             <Link href="/blog" className="ob-link">
               Все {posts.length} статей
@@ -254,7 +254,7 @@ export default async function HomePage() {
         <section className="ob-cta" aria-labelledby="cta-title">
           <h2 id="cta-title" className="ob-cta-title" data-m="reveal">
             С чего <br />
-            начать?
+            <span className="s-kw">начать</span>?
           </h2>
           <div className="ob-cta-foot">
             <p>Напиши мне задачу в двух строках. Отвечу, какой из трёх форматов её закроет.</p>

@@ -13,6 +13,18 @@ import { SITE_URL } from "@/lib/site";
 import { jsonLd } from "@/lib/json-ld";
 import "../products.css";
 
+// Последнее слово названия продукта — ключевое: рукописным курсивом, как в заголовках сайта.
+function KeyTitle({ text }: { text: string }) {
+  const i = text.lastIndexOf(" ");
+  if (i < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i + 1)}
+      <span className="s-kw">{text.slice(i + 1)}</span>
+    </>
+  );
+}
+
 const siteUrl = SITE_URL;
 
 const typeLabels: Record<Product["type"], string> = {
@@ -155,7 +167,9 @@ export default async function ProductPage({
 
             <div className="pr-hero">
               <header>
-                <h1 className="s-h1 pr-title">{product.title}</h1>
+                <h1 className="s-h1 pr-title">
+                  <KeyTitle text={product.title} />
+                </h1>
                 <p className="s-lead pr-lead">{extra?.heroLead ?? product.tagline}</p>
                 {extra?.heroPoints?.length ? (
                   <ul className="s-list">
@@ -217,7 +231,7 @@ export default async function ProductPage({
         {extra?.toc?.length ? (
           <section className="s-sec" id="toc">
             <div className="pr-in">
-              <h2 className="s-h2">Что внутри по главам</h2>
+              <h2 className="s-h2">Что <span className="s-kw">внутри</span> по главам</h2>
               <div className="pr-toc pr-grid--3 pr-grid">
                 {extra.toc.map((part, pi) => (
                   <div key={part.title} className="s-card pr-toc-part">
@@ -245,7 +259,7 @@ export default async function ProductPage({
         {extra?.outcomes?.length ? (
           <section className="s-sec">
             <div className="pr-in">
-              <h2 className="s-h2">Чему научишься</h2>
+              <h2 className="s-h2">Чему <span className="s-kw">научишься</span></h2>
               <ul className="s-list pr-list-cols" style={{ marginTop: 40 }}>
                 {extra.outcomes.map((t) => (
                   <li key={t}>{t}</li>

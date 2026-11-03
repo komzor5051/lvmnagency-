@@ -151,7 +151,7 @@ export default function AboutPage() {
           <div style={{ ...W, display: "grid", gap: 32, alignItems: "center", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))" }}>
             <div>
               <p className="s-small" style={{ margin: "0 0 16px" }}>Обо мне</p>
-              <h1 className="s-h2">Четвёртый год с нейросетями</h1>
+              <h1 className="s-h2">Четвёртый год с <span className="s-kw">нейросетями</span></h1>
               <p className="s-sub" style={{ maxWidth: "36ch" }}>
                 Я Влад Лямин. Внедряю AI в бизнесы, обучаю команды, а также показываю, как одному
                 человеку собрать систему, которая работает как команда.
@@ -224,7 +224,7 @@ export default function AboutPage() {
         {/* Траектория */}
         <section className="s-sec">
           <div style={W}>
-            <h2 className="s-h2">Как менялся фокус</h2>
+            <h2 className="s-h2">Как менялся <span className="s-kw">фокус</span></h2>
             <p className="s-sub">От инструментов к личной системе</p>
             <div style={{ ...grid(260), marginTop: 32 }}>
               {timeline.map((row) => (
@@ -241,7 +241,7 @@ export default function AboutPage() {
         {/* Принципы */}
         <section className="s-sec">
           <div style={W}>
-            <h2 className="s-h2">По каким правилам работаю</h2>
+            <h2 className="s-h2">По каким <span className="s-kw">правилам</span> работаю</h2>
             <div style={{ ...grid(320), marginTop: 32 }}>
               {principles.map((p) => (
                 <article key={p.title} className="s-card">
@@ -273,7 +273,7 @@ export default function AboutPage() {
         <section className="s-sec">
           <div style={W}>
             <div className="s-card s-card--green">
-              <h2 className="s-h2">Начни с азов</h2>
+              <h2 className="s-h2">Начни с <span className="s-kw">азов</span></h2>
               <p className="s-lead" style={{ margin: "16px 0 0", color: "#fff", maxWidth: "36ch" }}>
                 Самый дешёвый способ проверить, встроится ли Claude/Codex в твою работу.
               </p>

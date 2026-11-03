@@ -30,7 +30,7 @@ export default async function BlogPage() {
     <main>
       <section className="s-sec">
         <h1 className="s-h1" style={{ fontSize: "var(--s-step-h2)", maxWidth: "14ch" }}>
-          Заметки о работе с ИИ
+          Заметки о <span className="s-kw">работе</span> с ИИ
         </h1>
         <p className="s-sub">
           Разборы и инструкции: как отдать нейросетям контент, заявки и рутину и не потерять качество.
