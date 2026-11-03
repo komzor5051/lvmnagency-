@@ -3,9 +3,8 @@ import Link from "next/link";
 import { getProduct, systemTile } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 import { jsonLd } from "@/lib/json-ld";
-import { Accordion, Crosshair } from "@/components/kalka/Interactive";
 import { TrackedLink } from "@/components/bento/TrackedLink";
-import "./products-kalka.css";
+import "./products.css";
 
 const siteUrl = SITE_URL;
 
@@ -43,7 +42,7 @@ const catalogSchema = {
 export const metadata: Metadata = {
   title: "Продукты: клуб СИСТЕМА, гайд по Claude и консультация",
   description:
-    "Три формата: клуб СИСТЕМА от 2000 ₽ в месяц, гайд «Claude как рабочий инструмент» за 590 ₽ и консультация 1:1 за 3850 ₽. Начать можно с любого.",
+    "Три формата: клуб СИСТЕМА за 9 990 ₽ на год, гайд «Claude как рабочий инструмент» за 590 ₽ и консультация 1:1 за 3850 ₽. Начать можно с любого.",
   alternates: { canonical: `${siteUrl}/products` },
   openGraph: {
     title: "Продукты — Влад Лямин",
@@ -93,7 +92,7 @@ const pick = [
 ];
 
 const start = [
-  { title: "Хочешь расти вместе с людьми", text: "клуб СИСТЕМА, 2000 ₽ в месяц для первых десяти." },
+  { title: "Хочешь расти вместе с людьми", text: `клуб СИСТЕМА, ${systemTile.priceLabel}, вход на 12 месяцев.` },
   { title: "Не знаешь, с чего начать", text: "бери гайд за 590 ₽, это самый дешёвый способ проверить." },
   { title: "Есть конкретная задача", text: "час консультации, запускаем её на созвоне." },
 ];
@@ -115,85 +114,64 @@ const faq = [
 
 export default function ProductsPage() {
   return (
-    <div className="k-page">
-      <Crosshair />
+    <div className="pr-page">
       <main>
-        <section className="k-section">
-          <div className="k-wrap">
-            <p className="k-mono inline-block bg-white pr-2">Продукты · 3 формата</p>
-            <h1
-              data-m="lines"
-              data-m-hero
-              className="k-h1 mt-6"
-            >
-              Мои <span className="rz-mark">продукты</span>
-            </h1>
-            <p data-m="reveal" data-m-delay="0.5" className="k-lead mt-8 bg-white/85 py-1">
+        <section className="s-sec pr-top">
+          <div className="pr-in">
+            <p className="pr-kicker">Продукты · 3 формата</p>
+            <h1 className="s-h1">Мои продукты</h1>
+            <p className="s-lead pr-lead">
               Клуб СИСТЕМА, гайд по Claude и час один на один. Форматы независимы: начать можно с любого
               и остановиться на нём же.
             </p>
-
-            <div data-m="stagger" className="pk-rows-note k-rows mt-14 max-w-3xl">
+            <div className="pr-rows">
               {start.map((s) => (
-                <div key={s.title} data-m-item className="k-row">
-                  <p>
-                    <b>{s.title}</b> — {s.text}
-                  </p>
-                </div>
+                <p key={s.title} className="s-body">
+                  <b>{s.title}</b> — {s.text}
+                </p>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="k-section">
-          <div className="k-wrap">
-            <div data-m="stagger" className="pk-grid">
+        <section className="s-sec">
+          <div className="pr-in">
+            <div className="pr-grid pr-grid--3" style={{ marginTop: 0 }}>
               {spreads.map((cfg, i) => {
                 const product = cfg.id === "system" ? systemTile : getProduct(cfg.id)!;
                 return (
-                  <div key={cfg.id} data-m-item>
-                    <TrackedLink
-                      href={cfg.href}
-                      className={`pk-card${product.price === null ? " pk-card-soon" : ""}`}
-                      event="product_tile_click"
-                      eventProps={{ product: cfg.id, position: i + 1, section: "products_page" }}
-                    >
-                      <span className="pk-card-index">{String(i + 1).padStart(2, "0")}</span>
-                      <div className="pk-card-body">
-                        <span className="k-mono !text-[#15161a]">{cfg.type}</span>
-                        <h3 className="pk-card-title font-heading text-2xl font-bold tracking-[-0.02em]">
-                          {product.title}
-                        </h3>
-                        <p className="pk-card-tag">{product.tagline}</p>
-                        <div className="pk-card-meta">
-                          <span className="pk-card-price">
-                            {product.priceLabel}
-                            <small>{product.meta}</small>
-                          </span>
-                          <span className={`k-btn${cfg.solid ? " k-btn--solid" : ""}`}>{cfg.cta}</span>
-                        </div>
-                      </div>
-                    </TrackedLink>
-                  </div>
+                  <TrackedLink
+                    key={cfg.id}
+                    href={cfg.href}
+                    className="s-card pr-tile"
+                    event="product_tile_click"
+                    eventProps={{ product: cfg.id, position: i + 1, section: "products_page" }}
+                  >
+                    <span className="s-small">{cfg.type}</span>
+                    <h2 className="s-h3">{product.title}</h2>
+                    <p className="s-body">{product.tagline}</p>
+                    <div className="pr-tile-meta">
+                      <span className="s-price">{product.priceLabel}</span>
+                      <span className="s-small">{product.meta}</span>
+                    </div>
+                    <span className="s-btn">{cfg.cta}</span>
+                  </TrackedLink>
                 );
               })}
             </div>
           </div>
         </section>
 
-        <section className="k-section">
-          <div className="k-wrap">
-            <p className="k-mono inline-block bg-white pr-2">Как выбрать</p>
-            <h2 data-m="lines" className="k-h2 mt-5">
-              Три ситуации и что брать в каждой
-            </h2>
-            <div data-m="stagger" className="pk-pick mt-14">
+        <section className="s-sec">
+          <div className="pr-in">
+            <h2 className="s-h2">Три ситуации и что брать в каждой</h2>
+            <div className="pr-grid pr-grid--3">
               {pick.map((item) => (
-                <div key={item.tag} data-m-item>
-                  <span className="k-mono !text-[#15161a]">{item.tag}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                  <Link href={item.href} className="k-mono !text-[#15161a] underline underline-offset-4">
+                <div key={item.tag} className="s-card pr-pick">
+                  <span className="s-small">{item.tag}</span>
+                  <h3 className="s-h3">{item.title}</h3>
+                  <p className="s-body">{item.text}</p>
+                  <Link href={item.href} className="s-link">
                     {item.label} &rarr;
                   </Link>
                 </div>
@@ -202,18 +180,16 @@ export default function ProductsPage() {
           </div>
         </section>
 
-        <section className="k-section">
-          <div className="k-wrap">
-            <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
-              <div>
-                <p className="k-mono inline-block bg-white pr-2">Вопросы</p>
-                <h2 data-m="lines" className="k-h2 mt-5">
-                  Оплата, выдача и что будет, если формат не подойдёт
-                </h2>
-              </div>
-              <div data-m="stagger">
-                <Accordion items={faq} />
-              </div>
+        <section className="s-sec">
+          <div className="pr-in pr-split">
+            <h2 className="s-h2">Оплата, выдача и что будет, если формат не подойдёт</h2>
+            <div className="pr-faq" style={{ marginTop: 0 }}>
+              {faq.map((item) => (
+                <details key={item.title}>
+                  <summary>{item.title}</summary>
+                  <p className="s-body">{item.body}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

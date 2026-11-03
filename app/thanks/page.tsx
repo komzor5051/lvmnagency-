@@ -23,48 +23,73 @@ export default async function ThanksPage({
   const status = one(sp.status);
   const failed = Boolean(status) && status !== "success";
 
+  const W = { maxWidth: 1200, margin: "0 auto" } as const;
+
   return (
-    <main className="rz">
+    <main>
       <ThanksClient product={productId} clickId={one(sp.cid)} status={status} />
-      <section className="rz-section">
-        <div className="rz-wrap" style={{ maxWidth: 720 }}>
-          <p className="rz-mono">{failed ? "Оплата не прошла" : "Оплата прошла"}</p>
-          <h1 className="rz-h1" style={{ marginBottom: 24 }}>
-            {failed ? (
-              <>Платёж не завершился</>
-            ) : (
-              <>
-                Спасибо. <span className="rz-mark">{product?.title ?? "Заказ"}</span> оплачен
-              </>
-            )}
+      <section className="s-sec" style={{ paddingTop: 32 }}>
+        <div style={W}>
+          <p className="s-small" style={{ margin: "0 0 16px" }}>{failed ? "Оплата не прошла" : "Оплата прошла"}</p>
+          <h1 className="s-h2" style={{ maxWidth: "12ch" }}>
+            {failed ? "Платёж не завершился" : <>Спасибо. {product?.title ?? "Заказ"} оплачен</>}
           </h1>
 
           {failed ? (
-            <p className="rz-lead">
+            <p className="s-sub">
               Деньги не списались. Попробуй ещё раз или напиши мне, разберёмся вручную.
             </p>
           ) : (
-            <p className="rz-lead">
+            <p className="s-sub">
               Чек и доступ ушли на почту, которую ты указал. Если письма нет через
               десять минут, проверь спам и напиши мне — отправлю руками.
             </p>
           )}
 
-          <p style={{ marginTop: 32, display: "flex", gap: 16, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 28 }}>
             {failed && productId && (
-              <Link href={`/products/${productId}`} className="rz-btn rz-btn--solid">
+              <Link href={`/products/${productId}`} className="s-btn s-btn--green">
                 Вернуться к оплате
               </Link>
             )}
-            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="rz-btn">
+            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="s-btn s-btn--ghost">
               Написать мне в Telegram
             </a>
-            <Link href="/products" className="rz-btn">
-              Все продукты
-            </Link>
-          </p>
+            {failed && (
+              <Link href="/products" className="s-btn s-btn--ghost">
+                Все продукты
+              </Link>
+            )}
+          </div>
         </div>
       </section>
+
+      {!failed && (
+        <section className="s-sec">
+          <div style={W}>
+            <h2 className="s-h2">Что дальше</h2>
+            <div style={{ display: "grid", gap: 10, marginTop: 32, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))" }}>
+              <div className="s-card" style={{ display: "flex", flexDirection: "column", gap: 24, justifyContent: "space-between" }}>
+                <h3 className="s-h3">Разобрать твою задачу за час</h3>
+                <div>
+                  <Link href="/products/consultation" className="s-btn">Консультация</Link>
+                </div>
+              </div>
+              <div className="s-card s-card--green" style={{ display: "flex", flexDirection: "column", gap: 24, justifyContent: "space-between" }}>
+                <h3 className="s-h3">Клуб СИСТЕМА на год</h3>
+                <div>
+                  <Link href="/system" className="s-btn s-btn--dark">Про клуб</Link>
+                </div>
+              </div>
+            </div>
+            <p className="s-body" style={{ margin: "24px 0 0" }}>
+              Или напиши в{" "}
+              <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="s-link">Telegram</a>
+              {" "}— подскажу, с чего начать.
+            </p>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

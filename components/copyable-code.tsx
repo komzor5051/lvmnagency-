@@ -9,19 +9,16 @@ function addCopyButton(el: HTMLElement, getText: () => string) {
   wrapper.appendChild(el);
 
   const btn = document.createElement("button");
-  btn.className =
-    "copy-btn absolute top-2 right-2 rounded-[var(--k-r-sm)] px-2 py-1 text-[11px] font-mono uppercase tracking-[0.08em] " +
-    "bg-[#15161a] text-white border border-[#15161a] hover:bg-[#c8f04c] hover:text-[#15161a] hover:border-[#c8f04c] " +
-    "lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-colors cursor-pointer z-10";
+  btn.className = "blog-copy";
   btn.textContent = "Скопировать";
 
   btn.addEventListener("click", async () => {
     await navigator.clipboard.writeText(getText().trim());
     btn.textContent = "Скопировано";
-    btn.classList.add("!bg-[#c8f04c]", "!text-[#15161a]", "!border-[#c8f04c]");
+    btn.classList.add("is-done");
     setTimeout(() => {
       btn.textContent = "Скопировать";
-      btn.classList.remove("!bg-[#c8f04c]", "!text-[#15161a]", "!border-[#c8f04c]");
+      btn.classList.remove("is-done");
     }, 2000);
   });
 
@@ -49,9 +46,7 @@ export function CopyableCode({ html }: { html: string }) {
 
       // Convert inline code to a block-like element for better UX
       const block = document.createElement("div");
-      block.className =
-        "my-3 p-3 rounded-[var(--k-r-md)] bg-[#efefec] border border-line text-sm font-mono " +
-        "leading-relaxed whitespace-pre-wrap break-words";
+      block.className = "blog-copy-block";
       block.textContent = text;
 
       const parent = code.parentElement!;

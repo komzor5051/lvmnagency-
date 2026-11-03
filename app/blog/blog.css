@@ -1,125 +1,202 @@
 /* =============================================================================
-   BLOG — scoped styles for the new system (paper / ink / orange lines)
-   Imported only from app/blog/layout.tsx. Fallback values mirror the
-   foundation tokens in case CSS vars are unavailable.
+   BLOG — тело статьи и список на чёрном фоне.
+   Подключается из app/blog/layout.tsx. Цвета и размеры берутся из app/site.css
+   (--s-*), новых цветов нет.
    ============================================================================= */
 
-/* Калька: тело статьи живёт на белом листе (app/blog/[slug]/page.tsx
-   кладёт его в k-sheet-подобный border-[#15161a] контейнер), сетка кальки
-   видна только по краям страницы и в шапке — сюда не просачивается.
-   Ширина строки держится на ~68 символов через maxw-[68ch] у обёртки,
-   здесь — размер, шрифты, и рамки без скруглений в стиле кальки. */
+/* Список статей: строки на --s-soft, hover — зелёный фон */
+.blog-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.blog-row {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  border-radius: var(--s-r-md);
+  background: var(--s-soft);
+  color: var(--s-ink);
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+.blog-row-title { margin: 0; font: 700 clamp(19px, 1.6vw, 24px) / 1.2 var(--s-body); letter-spacing: -0.02em; color: #fff; }
+.blog-row-desc { margin: 0; font-size: 16px; line-height: 1.45; color: var(--s-muted); max-width: 70ch; }
+.blog-row-date { font-size: var(--s-step-small); color: var(--s-muted); }
+@media (min-width: 900px) {
+  .blog-row { grid-template-columns: 11rem 1fr; column-gap: 32px; padding: 28px 32px; }
+  .blog-row-date { grid-column: 1; grid-row: 1 / span 2; padding-top: 4px; }
+  .blog-row-title, .blog-row-desc { grid-column: 2; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .blog-row:hover { background: var(--s-green); }
+  .blog-row:hover .blog-row-desc,
+  .blog-row:hover .blog-row-date { color: #fff; }
+}
+.blog-row:focus-visible { background: var(--s-green); }
 
+/* Шапка статьи и колонка текста */
+.blog-col { max-width: 68ch; margin: 0 auto; }
+.blog-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 20px; font-size: var(--s-step-small); color: var(--s-muted); }
+.blog-meta a { color: #fff; }
+.blog-title {
+  margin: 0;
+  font-family: var(--s-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-size: clamp(32px, 5.2vw + 8px, 68px);
+  line-height: 0.98;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.blog-article-grid { display: grid; gap: 24px; }
+@media (min-width: 1024px) {
+  .blog-article-grid { grid-template-columns: 13rem minmax(0, 68ch) 13rem; justify-content: center; gap: 40px; }
+  .blog-article-main { grid-column: 2; }
+}
+
+/* Пред/след */
+.blog-pn { display: grid; gap: 12px; margin-top: 48px; }
+@media (min-width: 640px) { .blog-pn { grid-template-columns: 1fr 1fr; } }
+.blog-pn a {
+  display: block;
+  padding: 16px 20px;
+  border-radius: var(--s-r-md);
+  background: var(--s-soft);
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+.blog-pn a span { display: block; margin-bottom: 4px; font-size: var(--s-step-small); color: var(--s-muted); }
+.blog-pn a strong { font-weight: 600; line-height: 1.3; }
+@media (hover: hover) and (pointer: fine) {
+  .blog-pn a:hover { background: var(--s-green); }
+  .blog-pn a:hover span { color: #fff; }
+}
+
+/* Оглавление */
+.blog-toc-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--s-r-md);
+  background: var(--s-soft);
+  color: #fff;
+  font: 600 16px/1 var(--s-body);
+  cursor: pointer;
+}
+.blog-toc-list { list-style: none; margin: 4px 0 0; padding: 8px 16px; border-radius: var(--s-r-md); background: var(--s-soft); }
+.blog-toc-side { position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 8rem); overflow-y: auto; }
+.blog-toc-side ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; }
+.blog-toc a { display: block; padding: 6px 0; font-size: 14px; line-height: 1.3; color: var(--s-muted); text-decoration: none; transition: color 200ms ease; }
+.blog-toc a.is-l3 { padding-left: 14px; }
+.blog-toc a.is-active { color: #fff; font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .blog-toc a:hover { color: #fff; } }
+
+/* CTA в конце статьи */
+.blog-cta { margin-top: 48px; }
+.blog-cta p { margin: 0; }
+
+/* Тело статьи */
 .blog-prose {
+  --tw-prose-body: var(--s-text);
+  --tw-prose-headings: #fff;
+  --tw-prose-lead: var(--s-text);
+  --tw-prose-links: #fff;
+  --tw-prose-bold: #fff;
+  --tw-prose-counters: var(--s-muted);
+  --tw-prose-bullets: var(--s-signal);
+  --tw-prose-hr: var(--s-soft-2);
+  --tw-prose-quotes: var(--s-text);
+  --tw-prose-quote-borders: var(--s-green);
+  --tw-prose-captions: var(--s-muted);
+  --tw-prose-code: #fff;
+  --tw-prose-pre-code: var(--s-text);
+  --tw-prose-pre-bg: var(--s-soft);
+  --tw-prose-th-borders: var(--s-soft-2);
+  --tw-prose-td-borders: var(--s-soft-2);
+  font-family: var(--s-body);
   font-size: 18px;
   line-height: 1.7;
-  color: #15161a;
+  color: var(--s-text);
   overflow-wrap: break-word;
   hyphens: auto;
 }
 
+.prose.blog-prose :where(p, li, td, th, dd) { color: var(--s-text); }
+
 .prose.blog-prose h2,
 .prose.blog-prose h3,
 .prose.blog-prose h4 {
-  font-family: var(--font-heading), sans-serif;
+  font-family: var(--s-body);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #15161a;
-  scroll-margin-top: 5rem;
+  line-height: 1.2;
+  color: #fff;
+  scroll-margin-top: 6rem;
 }
+.prose.blog-prose h2 { font-size: 1.75rem; margin-top: 2.75rem; margin-bottom: 1rem; }
+.prose.blog-prose h3 { font-size: 1.3rem; margin-top: 2rem; margin-bottom: 0.75rem; }
+.prose.blog-prose strong { color: #fff; }
 
-.prose.blog-prose h2 {
-  font-size: 1.625rem;
-  margin-top: 2.75rem;
-  margin-bottom: 1rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid #15161a;
-}
-
-.prose.blog-prose h3 {
-  font-size: 1.25rem;
-}
-
-.prose.blog-prose strong {
-  color: #15161a;
-}
-
-/* Ссылки: чернильный текст, подчёркивание — акцент это линия, не заливка */
 .prose.blog-prose a {
-  color: #15161a;
+  color: #fff;
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: #15161a;
-  overflow-wrap: anywhere;
+  text-decoration-color: color-mix(in srgb, #fff 45%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  transition: text-decoration-thickness 0.15s ease;
+  overflow-wrap: anywhere;
+  transition: text-decoration-color 200ms ease;
 }
-
-.prose.blog-prose a:hover {
-  text-decoration-thickness: 2px;
-}
+.prose.blog-prose a:hover { text-decoration-color: var(--s-signal); }
 
 .prose.blog-prose img {
-  border-radius: var(--k-r-md);
-  border: 1px solid #15161a;
+  border-radius: var(--s-r-md);
   margin-top: 1.75rem;
   margin-bottom: 1.75rem;
-  box-shadow: none;
+  max-width: 100%;
+  height: auto;
 }
 
 .prose.blog-prose blockquote {
-  border: 1px solid #15161a;
-  border-left-width: 3px;
-  padding: 0.75rem 1.25rem;
+  margin: 1.75rem 0;
+  padding: 0.75rem 0 0.75rem 1.25rem;
+  border: 0;
+  border-left: 3px solid var(--s-green);
   font-style: normal;
-  color: #6b6e78;
-  background: #fff;
+  color: var(--s-text);
+  background: transparent;
 }
-
 .prose.blog-prose blockquote p:first-of-type::before,
-.prose.blog-prose blockquote p:last-of-type::after {
-  content: none;
-}
+.prose.blog-prose blockquote p:last-of-type::after { content: none; }
 
-.prose.blog-prose code {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-weight: 500;
-}
-
+.prose.blog-prose code { font-family: var(--s-body); font-weight: 500; }
 .prose.blog-prose :not(pre) > code {
-  background: #f6f7f2;
-  color: #15161a;
-  border: 1px solid #15161a;
-  border-radius: var(--k-r-sm);
+  background: var(--s-soft);
+  color: #fff;
+  border-radius: 6px;
   padding: 0.125rem 0.375rem;
+  font-size: 0.9em;
 }
-
 .prose.blog-prose :not(pre) > code::before,
-.prose.blog-prose :not(pre) > code::after {
-  content: none;
-}
+.prose.blog-prose :not(pre) > code::after { content: none; }
 
 .prose.blog-prose pre {
-  background: #15161a;
-  color: #ededed;
-  border-radius: var(--k-r-md);
-  border: 1px solid #15161a;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  background: var(--s-soft);
+  color: var(--s-text);
+  border-radius: var(--s-r-md);
+  padding: 16px 20px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-x: auto;
 }
+.prose.blog-prose pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
 
-.prose.blog-prose hr {
-  border-color: #15161a;
-}
-
-.prose.blog-prose ul > li::marker {
-  color: #15161a;
-}
-
-.prose.blog-prose ol > li::marker {
-  color: #6b6e78;
-  font-family: var(--font-mono), ui-monospace, monospace;
-}
+.prose.blog-prose hr { border: 0; border-top: 1px solid var(--s-soft-2); margin: 2.5rem 0; }
+.prose.blog-prose ul > li::marker { color: var(--s-signal); }
+.prose.blog-prose ol > li::marker { color: var(--s-muted); }
 
 .prose.blog-prose table {
   display: block;
@@ -127,34 +204,43 @@
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   font-size: 0.9375rem;
-  border: 1px solid #15161a;
   border-collapse: collapse;
 }
-
-.prose.blog-prose thead {
-  border-bottom: 1px solid #15161a;
-}
-
+.prose.blog-prose thead { border-bottom: 1px solid var(--s-soft-2); }
+.prose.blog-prose th { color: #fff; text-align: left; background: var(--s-soft); }
 .prose.blog-prose th,
-.prose.blog-prose td {
-  border: 1px solid #15161a;
-  padding: 0.5rem 0.75rem;
-}
+.prose.blog-prose td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--s-soft-2); }
 
-.prose.blog-prose tbody tr {
-  border-bottom: 1px solid #15161a;
+/* Кнопка копирования в блоках кода */
+.blog-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--s-soft-2);
+  color: #fff;
+  font: 600 13px/1 var(--s-body);
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.blog-copy:hover, .blog-copy.is-done { background: var(--s-green); }
+.blog-copy-block {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: var(--s-r-md);
+  background: var(--s-soft);
+  color: var(--s-text);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 }
 
 @media (max-width: 640px) {
-  .blog-prose {
-    font-size: 16px;
-    line-height: 1.65;
-  }
-  .prose.blog-prose h2 {
-    font-size: 1.375rem;
-    margin-top: 2rem;
-  }
-  .prose.blog-prose h3 {
-    font-size: 1.125rem;
-  }
+  .blog-prose { font-size: 16px; line-height: 1.65; }
+  .prose.blog-prose h2 { font-size: 1.4rem; margin-top: 2rem; }
+  .prose.blog-prose h3 { font-size: 1.15rem; }
 }

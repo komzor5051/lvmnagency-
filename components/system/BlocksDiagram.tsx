@@ -70,23 +70,25 @@ export function BlocksDiagram({ blocks, start }: { blocks: Block[]; start: strin
       </div>
 
       <div className="bd-card" aria-live="polite">
-        <p className="k-mono !text-[#15161a]">
-          {b.current ? `сейчас · с ${start}` : `блок ${b.n} · следующие месяцы`}
+        <p className="s-small">{b.current ? `сейчас · с ${start}` : `блок ${b.n} · следующие месяцы`}</p>
+        <h3 className="s-h2" style={{ fontSize: "clamp(32px, 4vw, 48px)", marginTop: 12 }}>
+          {b.name}
+        </h3>
+        <p className="s-body" style={{ margin: "8px 0 0" }}>
+          {b.what}
         </p>
-        <h3 className="font-heading mt-4 text-3xl font-extrabold tracking-[-0.03em]">{b.name}</h3>
-        <p className="mt-2 text-[16px] leading-relaxed text-[#6b6e78]">{b.what}</p>
+        <hr />
+        <p className="s-small">цель месяца</p>
+        <p className="s-h3" style={{ marginTop: 6 }}>
+          {b.goal}
+        </p>
+        <hr />
+        <p className="s-small">как связан с остальными</p>
+        <p className="s-body" style={{ margin: "6px 0 0" }}>
+          {b.link}
+        </p>
 
-        <div className="mt-6 border-t border-[#15161a] pt-5">
-          <p className="k-mono">цель месяца</p>
-          <p className="font-heading mt-2 text-xl font-bold leading-snug tracking-[-0.02em]">{b.goal}</p>
-        </div>
-
-        <div className="mt-6 border-t border-[#15161a] pt-5">
-          <p className="k-mono">как связан с остальными</p>
-          <p className="mt-2 text-[16px] leading-relaxed text-[#15161a]">{b.link}</p>
-        </div>
-
-        <div className="mt-7 flex gap-2" role="group" aria-label="Переключить блок">
+        <div style={{ display: "flex", gap: 8, marginTop: 24 }} role="group" aria-label="Переключить блок">
           {blocks.map((bl, i) => (
             <button
               key={bl.n}

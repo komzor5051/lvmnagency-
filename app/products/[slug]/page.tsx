@@ -3,15 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, visibleProducts, type Product } from "@/lib/products";
 import { BuyAction } from "../BuyAction";
-import { StickyBuy } from "@/components/products/StickyBuy";
 import { productExtras } from "../content";
 import { TrackedLink } from "@/components/bento/TrackedLink";
 import { Vsl } from "@/components/products/Vsl";
 import { SystemMap } from "@/components/products/SystemMap";
-import { Accordion, Crosshair } from "@/components/kalka/Interactive";
+import { StickyBuy } from "@/components/products/StickyBuy";
+import { ConsultCover } from "@/components/site/ConsultCover";
 import { SITE_URL } from "@/lib/site";
 import { jsonLd } from "@/lib/json-ld";
-import "../products-kalka.css";
+import "../products.css";
 
 const siteUrl = SITE_URL;
 
@@ -134,62 +134,58 @@ export default async function ProductPage({
   if (!product || product.hidden) notFound();
 
   const extra = productExtras[product.id];
-  const faqItems = (product.faq ?? []).map((f) => ({ title: f.q, body: f.a }));
 
   return (
-    <div className="k-page">
-      <Crosshair />
+    <div className="pr-page">
       <main>
-        <section className="k-section pk-hero-section">
-          <div className="k-wrap">
+        <section className="s-sec pr-top">
+          <div className="pr-in">
             <nav aria-label="Хлебные крошки">
-              <Link href="/products" className="k-mono -my-3 inline-block bg-white py-3 pr-2 hover:!text-[#15161a]">
+              <Link href="/products" className="pr-back">
                 &larr; Все форматы
               </Link>
             </nav>
 
             {locked && (
-              <p className="pk-locked">
+              <p className="s-deal" style={{ marginTop: 16 }}>
                 Похоже, ты перешёл по неполной ссылке. Оформи покупку — доступ придёт на
                 почту, либо напиши в Telegram, если уже оплатил.
               </p>
             )}
 
-            <div className="pk-hero-grid mt-10">
+            <div className="pr-hero">
               <header>
-                <h1 data-m="lines" data-m-hero className="k-h1">
-                  {product.title}
-                </h1>
-                <p
-                  data-m="reveal"
-                  data-m-delay="0.4"
-                  className={`k-lead mt-6 bg-white/85 py-1${extra?.heroPoints?.length && !extra?.heroLead ? " pk-tagline--long" : ""}`}
-                >
-                  {extra?.heroLead ?? product.tagline}
-                </p>
+                <h1 className="s-h1 pr-title">{product.title}</h1>
+                <p className="s-lead pr-lead">{extra?.heroLead ?? product.tagline}</p>
                 {extra?.heroPoints?.length ? (
-                  <ul className="pk-hero-points">
+                  <ul className="s-list">
                     {extra.heroPoints.map((t) => (
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
                 ) : null}
               </header>
-              <aside data-m="reveal" data-m-delay="0.55" data-sticky-hide className="k-sheet pk-buy-sheet p-8">
-                <span className="k-sheet-index">цена</span>
-                <span className="k-mono !text-[#15161a]">Стоимость</span>
-                <p className="pk-price">{product.priceLabel}</p>
-                <BuyAction product={product} />
-                <small>Без скрытых условий. Детали формата ниже.</small>
+              <aside className="s-card pr-buy">
+                <span className="s-small">Стоимость</span>
+                <p className="s-price" style={{ margin: 0 }}>{product.priceLabel}</p>
+                {extra?.deal ? <p className="s-deal" style={{ margin: 0 }}>{extra.deal}</p> : null}
+                <div className="pr-buy-btns">
+                  <BuyAction product={product} />
+                </div>
+                <p className="s-small">Без скрытых условий. Детали формата ниже.</p>
               </aside>
             </div>
 
-            {product.vsl ? (
-              <div className="pk-vsl">
+            {product.id === "consultation" ? (
+              <div className="pr-cover">
+                <ConsultCover />
+              </div>
+            ) : product.vsl ? (
+              <div className="pr-vsl">
                 <Vsl product={product} />
               </div>
             ) : extra?.heroImage ? (
-              <div className="pk-cover-wrap">
+              <div className="pr-cover">
                 <picture>
                   {extra.heroImage.mobile && (
                     <source
@@ -199,7 +195,6 @@ export default async function ProductPage({
                       height={extra.heroImage.mobile.height}
                     />
                   )}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={extra.heroImage.src}
                     width={extra.heroImage.width}
@@ -210,16 +205,9 @@ export default async function ProductPage({
               </div>
             ) : extra?.toc ? null : (
               product.cover && (
-                <div className="pk-cover-wrap">
+                <div className="pr-cover">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={product.cover.src}
-                    width={product.cover.width}
-                    height={product.cover.height}
-                    alt=""
-                    data-m="parallax"
-                    data-m-depth="6"
-                  />
+                  <img src={product.cover.src} width={product.cover.width} height={product.cover.height} alt="" />
                 </div>
               )
             )}
@@ -227,26 +215,23 @@ export default async function ProductPage({
         </section>
 
         {extra?.toc?.length ? (
-          <section className="k-section" id="toc">
-            <div className="k-wrap">
-              <p className="k-mono inline-block bg-white pr-2">Оглавление</p>
-              <h2 data-m="lines" className="k-h2 mt-5">
-                Что внутри по главам
-              </h2>
-              <div className="pk-toc mt-12">
+          <section className="s-sec" id="toc">
+            <div className="pr-in">
+              <h2 className="s-h2">Что внутри по главам</h2>
+              <div className="pr-toc pr-grid--3 pr-grid">
                 {extra.toc.map((part, pi) => (
-                  <div key={part.title} data-m="reveal" className="pk-toc-part">
-                    <p className="k-mono">Часть {pi + 1}</p>
-                    <h3 className="pk-toc-title font-heading">{part.title}</h3>
-                    <ol className="pk-toc-list">
+                  <div key={part.title} className="s-card pr-toc-part">
+                    <p className="s-small">Часть {pi + 1}</p>
+                    <h3 className="s-h3">{part.title}</h3>
+                    <ol className="pr-toc-list">
                       {part.chapters.map((c) => (
-                        <li key={c.title} className="pk-toc-row">
-                          <span className="pk-toc-mark" aria-hidden="true">{c.mark}</span>
-                          <span className="pk-toc-body">
-                            <span className="pk-toc-name">{c.title}</span>
-                            <span className="pk-toc-desc">{c.desc}</span>
+                        <li key={c.title} className="pr-toc-row">
+                          <span className="pr-toc-mark" aria-hidden="true">{c.mark}</span>
+                          <span>
+                            <span className="pr-toc-name">{c.title}</span>
+                            <span className="pr-toc-desc">{c.desc}</span>
                           </span>
-                          <span className="pk-toc-page">{c.page}</span>
+                          <span className="pr-toc-page">{c.page}</span>
                         </li>
                       ))}
                     </ol>
@@ -258,17 +243,12 @@ export default async function ProductPage({
         ) : null}
 
         {extra?.outcomes?.length ? (
-          <section className="k-section">
-            <div className="k-wrap">
-              <p className="k-mono inline-block bg-white pr-2">Чему научишься</p>
-              <h2 data-m="lines" className="k-h2 mt-5">
-                {product.title}: результат на языке дела
-              </h2>
-              <ul data-m="stagger" className="pk-list pk-list--cols mt-12">
+          <section className="s-sec">
+            <div className="pr-in">
+              <h2 className="s-h2">Чему научишься</h2>
+              <ul className="s-list pr-list-cols" style={{ marginTop: 40 }}>
                 {extra.outcomes.map((t) => (
-                  <li key={t} data-m-item>
-                    {t}
-                  </li>
+                  <li key={t}>{t}</li>
                 ))}
               </ul>
             </div>
@@ -276,16 +256,11 @@ export default async function ProductPage({
         ) : null}
 
         {extra?.map && (
-          <section className="k-section">
-            <div className="k-wrap">
-              <p className="k-mono inline-block bg-white pr-2">Карта системы</p>
-              <h2 data-m="lines" className="k-h2 mt-5">
-                {extra.map.center}
-              </h2>
-              <p data-m="reveal" data-m-delay="0.15" className="mt-4 max-w-xl bg-white/85 text-[15px] leading-relaxed text-[#6b6e78]">
-                {extra.map.caption}
-              </p>
-              <div data-m="reveal" className="pk-map mt-12">
+          <section className="s-sec">
+            <div className="pr-in">
+              <h2 className="s-h2">{extra.map.center}</h2>
+              <p className="s-sub">{extra.map.caption}</p>
+              <div className="pr-map">
                 <SystemMap map={extra.map} />
               </div>
             </div>
@@ -293,29 +268,21 @@ export default async function ProductPage({
         )}
 
         {extra && (
-          <section className="k-section">
-            <div className="k-wrap grid gap-12 md:grid-cols-2 md:gap-16">
+          <section className="s-sec">
+            <div className="pr-in pr-cols">
               <div>
-                <h2 data-m="lines" className="k-h3">
-                  Для кого
-                </h2>
-                <ul data-m="stagger" className="pk-list mt-6">
+                <h2 className="s-h3">Для кого</h2>
+                <ul className="s-list">
                   {extra.forWhom.map((t) => (
-                    <li key={t} data-m-item>
-                      {t}
-                    </li>
+                    <li key={t}>{t}</li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h2 data-m="lines" className="k-h3">
-                  Что внутри
-                </h2>
-                <ul data-m="stagger" className="pk-list mt-6">
+                <h2 className="s-h3">Что внутри</h2>
+                <ul className="s-list">
                   {extra.inside.map((t) => (
-                    <li key={t} data-m-item>
-                      {t}
-                    </li>
+                    <li key={t}>{t}</li>
                   ))}
                 </ul>
               </div>
@@ -323,70 +290,62 @@ export default async function ProductPage({
           </section>
         )}
 
-        <section className="k-section">
-          <div className="k-wrap grid gap-10 md:grid-cols-[1fr_1.5fr]">
-            <h2 data-m="lines" className="k-h2">
-              Подробно
-            </h2>
-            <div data-m="reveal" className="space-y-4 text-[16px] leading-relaxed text-[#6b6e78]">
+        <section className="s-sec">
+          <div className="pr-in pr-split">
+            <h2 className="s-h2">Подробно</h2>
+            <div className="pr-text">
               {product.description.map((p) => (
-                <p key={p}>{p}</p>
+                <p key={p} className="s-body">{p}</p>
               ))}
             </div>
           </div>
         </section>
 
         {product.faq?.length ? (
-          <section className="k-section">
-            <div className="k-wrap">
-              <p className="k-mono inline-block bg-white pr-2">Вопросы</p>
-              <h2 data-m="lines" className="k-h2 mt-5">
-                Что обычно спрашивают
-              </h2>
-              <div data-m="stagger" className="mt-12">
-                <Accordion items={faqItems} />
+          <section className="s-sec">
+            <div className="pr-in">
+              <h2 className="s-h2">Что обычно спрашивают</h2>
+              <div className="pr-faq">
+                {product.faq.map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p className="s-body">{f.a}</p>
+                  </details>
+                ))}
               </div>
             </div>
           </section>
         ) : null}
 
-        <section className="pk-final" data-sticky-hide>
-          <div className="k-wrap py-20 md:py-24">
-            <div data-m="reveal" className="grid gap-10 md:grid-cols-[1fr_1fr] md:items-end">
-              <div>
-                <h2 className="k-h2">{product.title}</h2>
-              </div>
-              <div className="pk-buy-sheet">
-                <p data-m="count" className="pk-price">
-                  {product.priceLabel}
-                </p>
-                <BuyAction product={product} />
+        <section className="s-sec">
+          <div className="pr-in">
+            <div className="s-card pr-final">
+              <h2 className="s-h2 pr-title">{product.title}</h2>
+              <div className="pr-buy">
+                <p className="s-price" style={{ margin: 0 }}>{product.priceLabel}</p>
+                {extra?.deal ? <p className="s-deal" style={{ margin: 0 }}>{extra.deal}</p> : null}
+                <div className="pr-buy-btns">
+                  <BuyAction product={product} />
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         {product.nextStep && (
-          <section className="k-section">
-            <div className="k-wrap">
-              <p className="k-mono !text-[#15161a]" data-m="reveal">
-                Что дальше
-              </p>
-              <div className="mt-6">
-                <TrackedLink
-                  href={product.nextStep.href ?? `/products/${product.nextStep.slug}`}
-                  event="funnel_bridge_click"
-                  eventProps={{ from: product.id, to: product.nextStep.slug }}
-                  className="pk-next"
-                >
-                  <span className="k-mono !text-[#15161a]">Дальше</span>
-                  <h3>{product.nextStep.label}</h3>
-                  <p>{product.nextStep.text}</p>
-                  <span className="pk-arrow" aria-hidden="true">
-                    &rarr;
-                  </span>
-                </TrackedLink>
-              </div>
+          <section className="s-sec">
+            <div className="pr-in">
+              <TrackedLink
+                href={product.nextStep.href ?? `/products/${product.nextStep.slug}`}
+                event="funnel_bridge_click"
+                eventProps={{ from: product.id, to: product.nextStep.slug }}
+                className="s-card pr-next"
+              >
+                <span className="s-small">Что дальше</span>
+                <h3 className="s-h3">{product.nextStep.label}</h3>
+                <p className="s-body">{product.nextStep.text}</p>
+                <span className="s-link" aria-hidden="true">Открыть &rarr;</span>
+              </TrackedLink>
             </div>
           </section>
         )}

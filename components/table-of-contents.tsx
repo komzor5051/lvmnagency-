@@ -55,31 +55,25 @@ export function TableOfContents({ html }: { html: string }) {
   return (
     <>
       {/* Mobile: collapsible */}
-      <nav className="lg:hidden mb-4" aria-label="Оглавление">
+      <nav className="blog-toc lg:hidden" aria-label="Оглавление">
         <button
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
-          className="k-mono flex min-h-11 w-full items-center gap-2 border border-[#15161a] rounded-[var(--k-r-md)] px-3 py-2.5 !text-[#15161a]"
+          className="blog-toc-btn"
         >
-          <svg className={`w-3.5 h-3.5 transition-transform ${isOpen ? "rotate-90" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className={`w-3.5 h-3.5 transition-transform ${isOpen ? "rotate-90" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
           Оглавление
         </button>
         {isOpen && (
-          <ul className="mt-1 space-y-0.5 border border-[#15161a] rounded-[var(--k-r-md)] px-3 py-2">
+          <ul className="blog-toc-list">
             {items.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   onClick={() => setIsOpen(false)}
-                  className={`block py-2 text-[13px] leading-snug transition-colors ${
-                    item.level === 3 ? "pl-3" : ""
-                  } ${
-                    activeId === item.id
-                      ? "font-medium text-[#15161a]"
-                      : "text-[#6b6e78] hover:text-[#15161a]"
-                  }`}
+                  className={`${item.level === 3 ? "is-l3" : ""} ${activeId === item.id ? "is-active" : ""}`}
                 >
                   {item.text}
                 </a>
@@ -90,25 +84,14 @@ export function TableOfContents({ html }: { html: string }) {
       </nav>
 
       {/* Desktop: sticky sidebar */}
-      <nav
-        className="hidden lg:block sticky top-24 self-start w-52 shrink-0 max-h-[calc(100vh-8rem)] overflow-y-auto"
-        aria-label="Оглавление"
-      >
-        <p className="k-mono mb-3">
-          <span aria-hidden>{"//"}</span> Оглавление
-        </p>
-        <ul className="space-y-0.5 border-l border-[#15161a]">
+      <nav className="blog-toc blog-toc-side hidden lg:block" aria-label="Оглавление">
+        <p className="s-small" style={{ margin: 0 }}>Оглавление</p>
+        <ul>
           {items.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className={`block py-1 text-[13px] leading-snug transition-all border-l-2 -ml-px ${
-                  item.level === 3 ? "pl-5" : "pl-3"
-                } ${
-                  activeId === item.id
-                    ? "border-[#c8f04c] font-medium text-[#15161a]"
-                    : "border-transparent text-[#6b6e78] hover:border-[#15161a] hover:text-[#15161a]"
-                }`}
+                className={`${item.level === 3 ? "is-l3" : ""} ${activeId === item.id ? "is-active" : ""}`}
               >
                 {item.text}
               </a>

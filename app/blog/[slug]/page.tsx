@@ -3,11 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { TableOfContents } from "@/components/table-of-contents";
-import { CopyableCode } from "@/components/copyable-code";
 import ReadingProgress from "@/components/motion/ReadingProgress";
+import { CopyableCode } from "@/components/copyable-code";
+import { getProduct, systemTile } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 import { jsonLd } from "@/lib/json-ld";
-import { Crosshair } from "@/components/kalka/Interactive";
 
 export const revalidate = 60;
 
@@ -56,6 +56,23 @@ function extractFaq(html: string): { question: string; answer: string }[] {
     if (question && answer) pairs.push({ question, answer });
   }
   return pairs;
+}
+
+// Хосты, которые не отвечают (старый Supabase и image.vladlyamin.ru): картинки
+// оттуда в рендере не показываем. Данные в базе и снимке не трогаем.
+const DEAD_IMAGE_HOSTS = ["gvlpjnuaaomllagcyqez.supabase.co", "image.vladlyamin.ru"];
+
+function isDeadImage(src: string | null | undefined): boolean {
+  if (!src) return false;
+  return DEAD_IMAGE_HOSTS.some((h) => src.includes(h));
+}
+
+function stripDeadImages(html: string): string {
+  const hosts = DEAD_IMAGE_HOSTS.map((h) => h.replace(/\./g, "\\."));
+  const hostRe = `[^>]*src=["']?https?:\\/\\/(?:${hosts.join("|")})[^>]*`;
+  return html
+    .replace(new RegExp(`<p>\\s*<img${hostRe}>\\s*</p>`, "gi"), "")
+    .replace(new RegExp(`<img${hostRe}>`, "gi"), "");
 }
 
 // The cover image is also the first inline image in content_html. When we show
@@ -108,7 +125,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       url: `${blogUrl}/blog/${post.slug}`,
       publishedTime: post.published_at,
-      ...(post.cover_image && {
+      ...(!isDeadImage(post.cover_image) && post.cover_image && {
         images: [{ url: post.cover_image, width: 1200, height: 630 }],
       }),
     },
@@ -116,7 +133,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: post.title,
       description: post.meta_desc ?? undefined,
-      ...(post.cover_image && { images: [post.cover_image] }),
+      ...(!isDeadImage(post.cover_image) && post.cover_image && { images: [post.cover_image] }),
     },
     alternates: {
       canonical: `${blogUrl}/blog/${post.slug}`,
@@ -124,20 +141,49 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// The end-of-article CTA. Most posts sell the audit, but a post that teases a
-// product has to point at that product instead — otherwise the button says
-// "write to Telegram" and lands on a sales page.
-function resolveCta(ctaUrl: string | null) {
-  const href = ctaUrl ?? "https://telegram.me/lyaminvl?text=Аудит";
+// Ссылка в конце статьи ведёт на продукт или в Telegram. Абсолютные адреса
+// vladlyamin.ru приводим к относительным, иначе блок выбирается неверно.
+// Скрытый /products/codex-content-os редиректит, поэтому ведём на гайд.
+function normalizeCtaHref(ctaUrl: string | null): string {
+  let href = ctaUrl ?? "https://telegram.me/lyaminvl?text=Аудит";
+  href = href.replace(/^https?:\/\/(?:www\.)?vladlyamin\.ru(?=\/|$)/i, "") || "/";
+  if (href.startsWith("/products/codex-content-os")) href = "/products/guide";
+  return href;
+}
 
-  if (href.includes("/products/guide")) {
+function resolveCta(ctaUrl: string | null) {
+  const href = normalizeCtaHref(ctaUrl);
+
+  if (href.startsWith("/products/consultation")) {
+    return {
+      href,
+      external: false,
+      eyebrow: "Консультация",
+      title: "Разобрать задачу за час",
+      text: `Час один на один: берём твою задачу и запускаем её в Claude на твоих файлах. ${getProduct("consultation")?.priceLabel ?? ""}.`,
+      label: "Разобрать задачу",
+    };
+  }
+
+  if (href.startsWith("/products/guide")) {
     return {
       href,
       external: false,
       eyebrow: "Гайд",
       title: "Claude как рабочий инструмент",
-      text: "128 страниц: контекст, база знаний, каскады моделей и хуки. Два трека — для тех, кто не открывал терминал, и для тех, кому нужен готовый код",
-      label: "Забрать гайд →",
+      text: `Системы, которые позволяют одному закрывать на Claude задачи, под которые обычно нанимают людей. ${getProduct("guide")?.priceLabel ?? ""}.`,
+      label: "Забрать гайд",
+    };
+  }
+
+  if (href.startsWith("/system")) {
+    return {
+      href,
+      external: false,
+      eyebrow: "Клуб",
+      title: "СИСТЕМА",
+      text: `Каждый месяц улучшаем один блок твоей работы с нейросетями. ${systemTile.priceLabel}.`,
+      label: "Узнать про клуб",
     };
   }
 
@@ -147,18 +193,18 @@ function resolveCta(ctaUrl: string | null) {
       external: false,
       eyebrow: "Продукт",
       title: "Посмотреть подробнее",
-      text: "Разбор задачи, решение и результат — на отдельной странице",
-      label: "Открыть →",
+      text: "Разбор задачи, решение и результат — на отдельной странице.",
+      label: "Открыть",
     };
   }
 
   return {
     href,
     external: true,
-    eyebrow: "AI-аудит",
-    title: "Автоматизируйте свой бизнес с AI",
-    text: "Напишите «Аудит» в Telegram — разберу ваши процессы и предложу конкретное решение",
-    label: "Написать в Telegram →",
+    eyebrow: "Telegram",
+    title: "Напиши мне в Telegram",
+    text: "Расскажи, что съедает твоё время. Отвечу, чем это можно закрыть.",
+    label: "Написать в Telegram",
   };
 }
 
@@ -180,143 +226,101 @@ export default async function ArticlePage({ params }: Props) {
   const blogUrl = SITE_URL;
 
   const cta = resolveCta(post.cta_url);
-  const rawHtml = post.content_html ?? "";
+  const cover = isDeadImage(post.cover_image) ? null : post.cover_image;
+  const rawHtml = stripDeadImages(post.content_html ?? "");
   // With a cover hero, drop the duplicate first inline image from the body.
   const contentHtml = demoteBodyH1(
     lazyLoadImages(
-      post.cover_image ? stripCoverImage(rawHtml, post.cover_image) : rawHtml,
+      cover ? stripCoverImage(rawHtml, cover) : rawHtml,
     ),
   );
   const faqItems = extractFaq(rawHtml);
   const howToSteps = extractHowToSteps(rawHtml);
 
   return (
-    <div className="k-page">
-      <Crosshair />
-      <ReadingProgress target=".k-article" />
-      <article className="k-article px-[6vw] pb-24 pt-[48px] max-md:px-4">
-        {/* Breadcrumbs — pt above is breathing room; the sticky nav reserves its own space in flow. */}
-        <nav className="k-mono mx-auto mb-8 max-w-[1200px] px-12 max-md:px-5">
-          <Link
-            href="/blog"
-            className="inline-block bg-white py-2 pr-2 transition-colors hover:text-[#15161a]"
-          >
-            &larr; Блог
+    <div>
+      <ReadingProgress target=".bl-article" />
+      <article className="s-sec bl-article" style={{ paddingTop: "48px", paddingBottom: "var(--s-gap)" }}>
+        <nav className="blog-col" style={{ maxWidth: "none", marginBottom: "32px" }}>
+          <Link href="/blog" className="s-link s-small">
+            &larr; Все заметки
           </Link>
         </nav>
 
-        {/* Статья — лист на кальке: заголовок, текст и CTA лежат на белой
-            подложке, TOC — на полях листа, как заметки на распечатке. */}
-        <div className="relative mx-auto max-w-[1200px] rounded-[var(--k-r-lg)] border border-[#15161a] bg-white px-12 pb-12 pt-14 max-md:px-5 max-md:pt-10">
-          {/* Header — заголовок Geologica на белом листе, обложка под ним
-              (обложки сохраняют свой кинематографичный стиль), моно-подпись/теги. */}
-          {/* Header column matches the centered 68ch text column, so the cover
-              image below the title is exactly text-width. */}
-          <header className="mx-auto mb-12 max-w-[68ch]">
-            <h1 className="font-heading text-balance text-[clamp(30px,4.4vw,52px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#15161a]">
-              {post.title}
-            </h1>
-            <div className="k-mono mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 normal-case !tracking-normal">
-              <Link
-                href="/about"
-                className="!text-[#15161a] transition-colors hover:!text-[#6b6e78]"
-              >
-                Влад Лямин
-              </Link>
-              <span aria-hidden>/</span>
-              <time dateTime={post.published_at}>{date}</time>
-              <span aria-hidden>/</span>
-              <span>{minutes} мин чтения</span>
-              {(post.tags ?? []).slice(0, 4).map((tag: string) => (
-                <span key={tag} className="inline-flex items-center gap-1">
-                  <span aria-hidden>/</span>
-                  {tag}
-                </span>
-              ))}
-            </div>
-            {post.cover_image && (
-              // Supabase public URLs — plain <img> avoids next/image remote config.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={post.cover_image}
-                alt={post.title}
-                width={1200}
-                height={630}
-                // The cover is the LCP element: load it eagerly at high priority
-                // while every in-body image below is deferred.
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="mt-8 aspect-[16/9] w-full rounded-[var(--k-r-md)] border border-[#15161a] object-cover sm:aspect-[2/1]"
-              />
+        <header className="blog-col" style={{ marginBottom: "48px" }}>
+          <h1 className="blog-title">{post.title}</h1>
+          <div className="blog-meta">
+            <Link href="/about" className="s-link">
+              Влад Лямин
+            </Link>
+            <span aria-hidden>/</span>
+            <time dateTime={post.published_at}>{date}</time>
+            <span aria-hidden>/</span>
+            <span>{minutes} мин чтения</span>
+            {(post.tags ?? []).slice(0, 4).map((tag: string) => (
+              <span key={tag}>
+                <span aria-hidden>/ </span>
+                {tag}
+              </span>
+            ))}
+          </div>
+          {cover && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={cover}
+              alt={post.title}
+              width={1200}
+              height={630}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              style={{ marginTop: "32px", width: "100%", height: "auto", borderRadius: "var(--s-r-md)", aspectRatio: "2 / 1", objectFit: "cover" }}
+            />
+          )}
+        </header>
+
+        <div className="blog-article-grid">
+          <TableOfContents html={contentHtml} />
+
+          <div className="blog-article-main min-w-0">
+            <CopyableCode html={contentHtml} />
+
+            {(prev || next) && (
+              <nav className="blog-pn" aria-label="Другие статьи">
+                {prev ? (
+                  <a href={`/blog/${prev.slug}`}>
+                    <span>&larr; Предыдущая</span>
+                    <strong className="line-clamp-2">{prev.title}</strong>
+                  </a>
+                ) : (
+                  <div className="max-sm:hidden" />
+                )}
+                {next ? (
+                  <a href={`/blog/${next.slug}`} style={{ textAlign: "right" }}>
+                    <span>Следующая &rarr;</span>
+                    <strong className="line-clamp-2">{next.title}</strong>
+                  </a>
+                ) : (
+                  <div className="max-sm:hidden" />
+                )}
+              </nav>
             )}
-          </header>
 
-          {/* Centered text column with symmetric side rails: TOC lives in the
-              left rail, the right rail stays empty — the 68ch content column
-              sits exactly in the page center, aligned with the header above. */}
-          <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[13rem_minmax(0,68ch)_13rem] lg:justify-center lg:gap-10">
-            {/* TOC (handles mobile/desktop internally) */}
-            <TableOfContents html={contentHtml} />
-
-            {/* Article content — col-start-2 keeps it centered even when the
-                TOC renders nothing (fewer than 3 headings). */}
-            <div className="min-w-0 lg:col-start-2">
-              <CopyableCode html={contentHtml} />
-
-              {/* Prev/Next */}
-              {(prev || next) && (
-                <nav className="mt-12 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
-                  {prev ? (
-                    <a
-                      href={`/blog/${prev.slug}`}
-                      className="group relative overflow-hidden rounded-[var(--k-r-md)] border border-[#15161a] bg-white p-4 transition-colors duration-200 hover:bg-[#f6f7f2]"
-                    >
-                      <span className="k-mono">&larr; Предыдущая</span>
-                      <p className="mt-1 line-clamp-2 font-medium text-[#15161a] group-hover:underline">
-                        {prev.title}
-                      </p>
-                    </a>
-                  ) : (
-                    <div className="max-sm:hidden" />
-                  )}
-                  {next ? (
-                    <a
-                      href={`/blog/${next.slug}`}
-                      className="group relative overflow-hidden rounded-[var(--k-r-md)] border border-[#15161a] bg-white p-4 text-right transition-colors duration-200 hover:bg-[#f6f7f2]"
-                    >
-                      <span className="k-mono">Следующая &rarr;</span>
-                      <p className="mt-1 line-clamp-2 font-medium text-[#15161a] group-hover:underline">
-                        {next.title}
-                      </p>
-                    </a>
-                  ) : (
-                    <div className="max-sm:hidden" />
-                  )}
-                </nav>
-              )}
-
-              {/* CTA. Copy follows the destination: posts that tease a product
-                  point at it, everything else keeps the default audit offer. */}
-              <div className="relative mt-10 overflow-hidden rounded-[var(--k-r-lg)] border border-[#15161a] bg-white p-6 text-center sm:p-8">
-                <span aria-hidden className="absolute left-0 right-0 top-0 h-[3px] bg-[#c8f04c]" />
-                <p className="k-mono mb-3">{cta.eyebrow}</p>
-                <p className="font-heading mb-2 text-xl font-extrabold tracking-[-0.02em] text-[#15161a]">
-                  {cta.title}
-                </p>
-                <p className="mx-auto mb-5 max-w-[48ch] text-sm text-[#6b6e78]">
-                  {cta.text}
-                </p>
-                <a
-                  href={cta.href}
-                  {...(cta.external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="k-btn k-btn--solid"
-                >
-                  {cta.label}
-                </a>
-              </div>
+            <div className="s-card blog-cta">
+              <p className="s-small">{cta.eyebrow}</p>
+              <p className="s-h3" style={{ marginTop: "8px" }}>
+                {cta.title}
+              </p>
+              <p className="s-body" style={{ margin: "12px 0 24px", maxWidth: "48ch" }}>
+                {cta.text}
+              </p>
+              <a
+                href={cta.href}
+                {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="s-btn s-btn--green"
+              >
+                {cta.label}
+              </a>
             </div>
           </div>
         </div>
@@ -337,7 +341,7 @@ export default async function ArticlePage({ params }: Props) {
             inLanguage: "ru",
             articleSection: (post.tags ?? [])[0] ?? "AI-автоматизация",
             keywords: (post.tags ?? []).join(", "),
-            ...(post.cover_image && { image: post.cover_image }),
+            ...(cover && { image: cover }),
             author: {
               "@type": "Person",
               "@id": `${blogUrl}/#person`,

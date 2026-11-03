@@ -4,8 +4,8 @@ import { YandexMetrika } from "@/components/YandexMetrika";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { TrafficSource } from "@/components/TrafficSource";
 import LenisProvider from "@/components/motion/LenisProvider";
-import StudioNav from "@/components/studio/StudioNav";
-import StudioFooter from "@/components/studio/StudioFooter";
+import SiteNav from "@/components/site/SiteNav";
+import SiteFooter from "@/components/site/SiteFooter";
 import MotionLayer from "@/components/motion/MotionLayer";
 import CookieNotice from "@/components/CookieNotice";
 import { SITE_URL } from "@/lib/site";
@@ -15,6 +15,7 @@ import "./personal.css";
 import "./razvorot.css";
 import "./kalka.css";
 import "./typography.css";
+import "./site.css";
 import { jsonLd } from "@/lib/json-ld";
 
 // Self-hosted fonts keep production builds independent from Google Fonts.
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s — Влад Лямин",
   },
   description:
-    "Учу экспертов и предпринимателей работать с нейросетями: гайды по Claude/Codex, консультации один на один и аудит. 200+ человек уже обучил.",
+    "Учу экспертов и предпринимателей работать с нейросетями: гайды по Claude/Codex, консультации один на один и аудит. 500+ человек уже обучил.",
   metadataBase: new URL(siteUrl),
   openGraph: {
     type: "website",
@@ -77,7 +78,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#ffffff",
+  themeColor: "#0b0b0b",
 };
 
 const personSchema = {
@@ -89,7 +90,7 @@ const personSchema = {
   url: siteUrl,
   image: `${siteUrl}/portrait.jpg`,
   description:
-    "Учу экспертов и предпринимателей работать с нейросетями и Claude/Codex: гайды, консультации, аудит. 200+ человек обучил, 40+ систем собрал с 2022 года.",
+    "Учу экспертов и предпринимателей работать с нейросетями и Claude/Codex: гайды, консультации, аудит. 500+ человек обучил, 40+ систем собрал с 2022 года.",
   jobTitle: "AI-консультант, автор гайдов по Claude/Codex",
   knowsAbout: [
     "Claude/Codex",
@@ -164,10 +165,10 @@ export default function RootLayout({
         className={`${handFont.variable} antialiased`}
       >
         <LenisProvider>
-          <StudioNav />
+          <SiteNav />
           <PostHogProvider>{children}</PostHogProvider>
           <MotionLayer />
-          <StudioFooter />
+          <SiteFooter />
           <YandexMetrika />
           <TrafficSource />
           <CookieNotice />

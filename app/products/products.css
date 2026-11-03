@@ -1,21 +1,103 @@
-/* ==========================================================================
-   /products — стили VSL-плеера (components/products/Vsl.tsx). Остальная
-   разметка каталога и страницы продукта живёт в app/razvorot.css (.rz-*).
-   ========================================================================== */
+/* Страницы продуктов: чёрный фон и токены из app/site.css. Здесь только
+   раскладка, цвета и размеры берутся из переменных --s-*. */
+
+.pr-page { padding-bottom: 0; }
+.pr-in { max-width: 1200px; margin: 0 auto; }
+.pr-top { padding-top: 32px; }
+.pr-back { display: inline-block; padding: 12px 0; color: var(--s-muted); font-size: var(--s-step-small); text-decoration: none; }
+.pr-back:hover { color: var(--s-ink); }
+.pr-kicker { margin: 0 0 16px; font-size: var(--s-step-small); color: var(--s-muted); }
+.pr-title { font-size: var(--s-step-h2); line-height: 0.95; overflow-wrap: anywhere; }
+.pr-title--page { font-size: var(--s-step-h1); }
+.pr-lead { margin-top: 24px; max-width: 52ch; }
+.pr-rows { display: grid; gap: 12px; margin-top: 40px; max-width: 760px; }
+.pr-rows p { margin: 0; }
+.pr-rows b { color: var(--s-ink); }
+
+/* Первый экран продукта */
+.pr-hero { display: grid; gap: 32px; margin-top: 24px; }
+.pr-hero .s-list { margin-top: 28px; }
+.pr-buy { display: grid; gap: 14px; align-content: start; }
+.pr-buy-btns { display: grid; gap: 10px; }
+.pr-buy-btns > a, .pr-buy-btns > iframe { width: 100%; }
+.pr-buy-btns .s-btn { white-space: normal; text-align: center; padding: 16px 20px; line-height: 1.2; }
+.pr-buy-btns .s-link { justify-self: start; padding: 8px 0; }
+.pr-buy .s-small { margin: 0; }
+.pr-cover { margin-top: 40px; }
+.pr-cover img { display: block; width: 100%; height: auto; border-radius: var(--s-r-lg); }
+.pr-vsl { margin-top: 40px; }
+@media (min-width: 900px) {
+  .pr-hero { grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: start; }
+  .pr-buy { position: sticky; top: 96px; }
+}
+
+/* Сетки блоков */
+.pr-cols { display: grid; gap: 40px; }
+.pr-cols .s-h3 { margin-bottom: 20px; }
+.pr-list-cols { gap: 14px; }
+.pr-split { display: grid; gap: 32px; }
+.pr-grid { display: grid; gap: 16px; margin-top: 40px; }
+.pr-sec-h { margin-top: 0; }
+.pr-sec-head { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .pr-cols { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .pr-list-cols { grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .pr-grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .pr-split { grid-template-columns: 1fr 1.5fr; gap: 64px; align-items: start; }
+}
+
+/* Карточки каталога */
+.pr-tile { display: grid; gap: 14px; align-content: start; height: 100%; color: inherit; text-decoration: none; }
+.pr-tile p { margin: 0; }
+.pr-tile-meta { display: grid; gap: 4px; margin-top: 8px; }
+.pr-tile .s-btn { margin-top: 8px; justify-self: start; }
+.pr-pick p { margin: 0; }
+.pr-pick { display: grid; gap: 14px; align-content: start; }
+
+/* Оглавление */
+.pr-toc { display: grid; gap: 16px; margin-top: 40px; }
+.pr-toc-part .s-h3 { margin: 4px 0 16px; }
+.pr-toc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.pr-toc-row { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: baseline; }
+.pr-toc-mark { font: 700 16px/1 var(--s-display); color: var(--s-ink); }
+.pr-toc-name { display: block; font-weight: 600; color: var(--s-ink); line-height: 1.3; }
+.pr-toc-desc { display: block; margin-top: 4px; font-size: var(--s-step-small); color: var(--s-muted); line-height: 1.4; }
+.pr-toc-page { font-size: var(--s-step-small); color: var(--s-muted); }
+
+/* Вопросы */
+.pr-faq { display: grid; gap: 8px; margin-top: 40px; }
+.pr-faq details { border-radius: var(--s-r-md); background: var(--s-soft); }
+.pr-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px; font-weight: 700; font-size: clamp(17px, 1vw + 14px, 21px); line-height: 1.3; color: var(--s-ink); }
+.pr-faq summary::-webkit-details-marker { display: none; }
+.pr-faq summary::after { content: "+"; flex: none; font: 400 28px/1 var(--s-display); color: var(--s-muted); }
+.pr-faq details[open] summary::after { content: "\2212"; }
+.pr-faq details p { margin: 0; padding: 0 20px 22px; max-width: 70ch; }
+
+/* Финальный блок и «Что дальше» */
+.pr-final { display: grid; gap: 28px; align-items: end; }
+@media (min-width: 900px) { .pr-final { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.pr-next { display: grid; gap: 10px; color: inherit; text-decoration: none; }
+.pr-next p { margin: 0; }
+.pr-text { display: grid; gap: 16px; }
+.pr-text p { margin: 0; }
+
+/* Карта содержания */
+.pr-map { margin-top: 40px; padding: 24px; border-radius: var(--s-r-lg); background: var(--s-soft); }
+.pr-map .mm-node { border: 0; background: var(--s-soft-2); color: var(--s-ink); border-radius: var(--s-r-md); box-shadow: none; }
+.pr-map .mm-node--branch { background: var(--s-green); color: #fff; }
+.pr-map .mm-center { border: 0; background: var(--s-green); color: #fff; border-radius: var(--s-r-md); box-shadow: none; }
+.pr-map .mm-links path { stroke: var(--s-muted); }
 
 /* VSL над описанием продукта */
-.bento-vsl { position: relative; width: 100%; background: #111; overflow: hidden; border-radius: var(--k-r-lg); }
+.bento-vsl { position: relative; width: 100%; background: var(--s-soft); overflow: hidden; border-radius: var(--s-r-lg); }
 .bento-vsl iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .bento-vsl-poster { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
-.bento-vsl-poster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.bento-vsl-poster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--s-ease); }
 .bento-vsl-poster:hover img { transform: scale(1.03); }
-.bento-vsl-play { position: absolute; left: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; background: #fff; color: #111; max-width: min(70%, 420px); border-radius: var(--k-r-md); }
-.bento-vsl-play .bento-mono { color: #111; }
-.bento-vsl-play .bento-mono::before { content: ""; display: inline-block; width: 0; height: 0; border-left: 9px solid #111; border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-right: 10px; vertical-align: -1px; }
-.bento-vsl-play strong { font-weight: 500; font-size: 1.05rem; line-height: 1.25; }
-.bento-vsl-poster:focus-visible { outline: 2px solid var(--color-lime); outline-offset: -2px; }
-@media (max-width: 760px) { .bento-vsl-play { left: 12px; bottom: 12px; right: 12px; max-width: none; } }
-
+.bento-vsl-play { position: absolute; left: 16px; bottom: 16px; right: 16px; display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; background: var(--s-bg); color: var(--s-ink); border-radius: var(--s-r-md); }
+.bento-vsl-play .bento-mono { color: var(--s-signal); font-size: var(--s-step-small); font-weight: 700; }
+.bento-vsl-play strong { font-weight: 600; font-size: 1.05rem; line-height: 1.25; }
+@media (min-width: 760px) { .bento-vsl-play { left: 24px; bottom: 24px; right: auto; max-width: 420px; } }
 @media (prefers-reduced-motion: reduce) {
   .bento-vsl-poster img { transition: none; }
   .bento-vsl-poster:hover img { transform: none; }

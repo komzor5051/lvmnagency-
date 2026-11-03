@@ -1,0 +1,408 @@
+/* Вариант 6F + 6G: чёрный фон, белые заглавные Jost, зелёный круг, фото
+   в арке, инструменты на орбите. Текст Onest. Глобальные шапка, подвал и
+   липкая кнопка на этой странице скрыты: у страницы свои. */
+
+.ob {
+  --bg: #0b0b0b;
+  --soft: #171717;
+  --soft-2: #222;
+  --ink: #fff;
+  --muted: #a3a3a3;
+  --green: #0a8043;
+  --green-dark: #086a37;
+  --m: 16px;
+  --gap: 96px;
+  --r-lg: 20px;
+  --r-md: 12px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --step-small: 14px;
+  --step-body: clamp(17px, 16px + 0.25vw, 19px);
+  --step-lead: clamp(20px, 17.6px + 0.7vw, 24px);
+  --step-head: clamp(40px, 6vw + 16px, 96px);
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: var(--step-body);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+@media (min-width: 900px) {
+  .ob { --m: 48px; --gap: 144px; }
+}
+.ob a { color: inherit; }
+.ob :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+.ob-h1,
+.ob-h2,
+.ob-cta-title,
+.ob-logo,
+.ob-price {
+  font-family: "Jost", "Onest", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+
+/* Кнопки и ссылки */
+.ob-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: var(--r-md);
+  background: var(--ink);
+  color: #0b0b0b !important;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 120ms ease-out, background-color 200ms ease;
+}
+.ob-btn:active { transform: scale(0.97); }
+.ob-btn--ink { background: #0b0b0b; color: #fff !important; }
+@media (hover: hover) and (pointer: fine) {
+  .ob-btn:hover { background: var(--green); color: #fff !important; }
+  .ob-btn--ink:hover { background: #262626; }
+}
+.ob-link,
+.ob-foot a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-link:hover,
+  .ob-foot a:hover { text-decoration-color: currentColor; }
+}
+
+/* Шапка */
+.ob-nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px var(--m);
+}
+.ob-logo { font-size: 18px; letter-spacing: 0; text-decoration: none; }
+.ob-nav nav { display: flex; align-items: center; gap: 24px; font-size: 16px; font-weight: 500; }
+.ob-nav nav a { text-decoration: none; }
+.ob-nav nav a:not(.ob-nav-tg) { display: none; }
+.ob-nav-tg { padding: 9px 16px; border-radius: 999px; background: var(--ink); color: #0b0b0b !important; font-weight: 700; }
+@media (min-width: 900px) {
+  .ob-nav nav a:not(.ob-nav-tg) { display: inline; }
+}
+
+/* Орбита: зелёный круг, фото в арке, инструменты по кругу */
+.ob-stage {
+  --s: min(64vw, 420px);
+  position: relative;
+  width: var(--s);
+  height: calc(var(--s) * 0.82);
+  /* место над кругом под внешнюю орбиту, чтобы значки не заходили на заголовок */
+  margin: calc(var(--s) * 0.26) auto 0;
+  clip-path: inset(-40% -40% 0 -40%);
+}
+.ob-disc {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--green);
+}
+.ob-arch {
+  position: absolute;
+  left: 19%;
+  bottom: 0;
+  width: 62%;
+  height: 66%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: calc(var(--s) * 0.31) calc(var(--s) * 0.31) 0 0;
+}
+.ob-ring {
+  position: absolute;
+  left: -9%;
+  top: calc(var(--s) * -0.09);
+  width: 118%;
+  height: calc(var(--s) * 1.18);
+  border-radius: 50%;
+  z-index: 2;
+}
+.ob-tool {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a)) translateX(calc(var(--s) * 0.59)) rotate(calc(-1 * var(--a)));
+}
+.ob-ring--outer { left: -20%; top: calc(var(--s) * -0.2); width: 140%; height: calc(var(--s) * 1.4); z-index: 1; }
+.ob-ring--outer .ob-tool { transform: rotate(var(--a)) translateX(calc(var(--s) * 0.7)) rotate(calc(-1 * var(--a))); }
+.ob-ring--outer .ob-tool-in {
+  left: calc(var(--s) * -0.054);
+  top: calc(var(--s) * -0.054);
+  width: calc(var(--s) * 0.108);
+  height: calc(var(--s) * 0.108);
+  min-width: 40px;
+  min-height: 40px;
+  background: #1c1c1c;
+}
+.ob-ring--outer .ob-tool-in svg { filter: brightness(0) invert(1); }
+.ob-tool-in {
+  position: absolute;
+  left: calc(var(--s) * -0.075);
+  top: calc(var(--s) * -0.075);
+  width: calc(var(--s) * 0.15);
+  height: calc(var(--s) * 0.15);
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ob-tool-in svg { width: 52%; height: 52%; }
+@media (prefers-reduced-motion: no-preference) {
+  .ob-ring { animation: ob-spin 48s linear infinite; }
+  .ob-tool-in { animation: ob-spin 48s linear infinite reverse; }
+  .ob-ring--outer { animation: ob-spin 80s linear infinite reverse; }
+  .ob-ring--outer .ob-tool-in { animation: ob-spin 80s linear infinite; }
+  .ob-hero .ob-arch { animation: ob-rise 1200ms var(--ease) both; }
+  .ob-hero .ob-disc { animation: ob-grow 1000ms var(--ease) both; }
+}
+@keyframes ob-spin { to { transform: rotate(360deg); } }
+@keyframes ob-rise { from { transform: translateY(18%); } to { transform: none; } }
+@keyframes ob-grow { from { transform: scale(0.86); } to { transform: none; } }
+
+/* 1. Герой */
+.ob-hero {
+  display: flex;
+  flex-direction: column;
+  padding: 24px var(--m) 0;
+}
+.ob-h1 {
+  margin: 0;
+  text-align: center;
+  /* «ИИ В ТВОЕЙ» = 6.2em по замеру в браузере: строка ровно в ширину полей */
+  font-size: min(168px, calc((100vw - 2 * var(--m)) / 6.35));
+  line-height: 0.86;
+}
+.ob-hero-foot {
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  text-align: center;
+  margin: 24px 0 56px;
+}
+.ob-lead { margin: 0; max-width: 32ch; font-size: var(--step-lead); line-height: 1.35; color: #e6e6e6; }
+.ob-hero .ob-stage { order: 3; }
+@media (min-width: 900px) {
+  .ob-hero { position: relative; min-height: calc(100svh - 82px); padding-top: 8px; }
+  .ob-h1 { font-size: min(168px, calc((100vw - 2 * var(--m)) / 6.35), 15svh); }
+  .ob-hero { --hs: min(46vw, calc((100svh - 330px) / 1.08), 640px); }
+  .ob-hero .ob-h1 { margin-top: 0.12em; margin-bottom: calc(var(--hs) * 0.26); }
+  .ob-hero .ob-stage { --s: var(--hs); margin-top: auto; }
+  .ob-hero-foot {
+    position: absolute;
+    left: var(--m);
+    right: var(--m);
+    bottom: 48px;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    text-align: left;
+    pointer-events: none;
+  }
+  .ob-hero-foot > * { pointer-events: auto; }
+  .ob-lead { max-width: 21ch; font-size: 20px; }
+}
+
+/* 2. Цифры */
+.ob-proof {
+  display: grid;
+  gap: 4px;
+  padding: 40px var(--m);
+  background: var(--soft);
+}
+.ob-proof p { margin: 0; font-size: 17px; color: var(--muted); }
+.ob-proof b { font-family: "Jost", sans-serif; font-size: clamp(36px, 9vw, 64px); color: var(--ink); letter-spacing: -0.03em; margin-right: 8px; }
+.ob-proof { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ob-proof p { font-size: 14px; line-height: 1.35; }
+.ob-proof b { display: block; margin: 0 0 4px; }
+@media (min-width: 600px) {
+  .ob-proof { gap: 24px; padding: 48px var(--m); }
+  .ob-proof p { font-size: 17px; }
+}
+
+/* Общие заголовки */
+.ob-sec { padding: var(--gap) var(--m) 0; }
+.ob-h2 { margin: 0; font-size: clamp(36px, 4.4vw + 14px, 80px); line-height: 0.92; }
+.ob-sub { margin: 16px 0 40px; font-size: var(--step-lead); line-height: 1.35; color: var(--muted); max-width: 40ch; }
+.ob-h3 { margin: 0; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; }
+.ob-sub--notes { margin-top: -16px; }
+.ob-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; margin-bottom: 40px; }
+
+/* 3. Терминал на зелёном поле */
+.ob-demo { padding: 72px var(--m) 80px; background: var(--green); }
+.ob-demo .ob-sub { color: #e7f6ee; }
+.ob-live { display: grid; gap: 20px; }
+.ob-roles { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--m)); padding: 0 var(--m); }
+.ob-roles::-webkit-scrollbar { display: none; }
+.ob-role {
+  appearance: none;
+  border: 0;
+  flex: none;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font: 700 16px/1 "Onest", sans-serif;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 120ms ease-out;
+}
+.ob-role:active { transform: scale(0.97); }
+.ob-role[aria-selected="true"] { background: #0b0b0b; }
+@media (hover: hover) and (pointer: fine) {
+  .ob-role:not([aria-selected="true"]):hover { background: rgba(255, 255, 255, 0.28); }
+}
+.ob-term { border-radius: var(--r-lg); background: #0b0b0b; color: #e9e9e4; overflow: hidden; min-height: 300px; }
+.ob-term-bar { display: flex; align-items: center; gap: 7px; padding: 14px 18px; background: #161616; }
+.ob-term-bar span { width: 11px; height: 11px; border-radius: 50%; background: #3a3a3a; }
+.ob-term-bar em { margin-left: 10px; font: 400 13px "JetBrains Mono", monospace; color: #8a8a85; font-style: normal; } /* taste-skill-ignore */
+.ob-term-body {
+  margin: 0;
+  padding: 20px 18px 24px;
+  display: grid;
+  gap: 10px;
+  font: 400 15px/1.55 "JetBrains Mono", ui-monospace, monospace; /* taste-skill-ignore */
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ob-term-body b { color: #3ddc84; font-weight: 700; }
+.ob-step { color: #b5b5ae; animation: ob-in 260ms var(--ease) both; }
+.ob-step.is-last { color: #3ddc84; }
+.ob-caret { display: inline-block; width: 0.55em; height: 1.1em; vertical-align: -0.2em; background: #3ddc84; animation: ob-blink 1s steps(2) infinite; }
+@keyframes ob-blink { 50% { opacity: 0; } }
+@keyframes ob-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.ob-teach { margin: 0; font-size: var(--step-lead); line-height: 1.35; max-width: 44ch; color: #fff; }
+@media (min-width: 900px) {
+  .ob-demo { padding: 112px var(--m) 120px; }
+  .ob-live { grid-template-columns: 7fr 4fr; column-gap: 48px; align-items: start; }
+  .ob-roles { grid-column: 1 / -1; margin: 0; padding: 0; }
+  .ob-term { grid-column: 1; min-height: 330px; }
+  .ob-term-body { font-size: 17px; padding: 28px 28px 32px; }
+  .ob-teach { grid-column: 2; grid-row: 2; padding-top: 8px; }
+}
+
+/* 5. Форматы */
+.ob-formats { display: grid; gap: 16px; margin-top: 40px; }
+.ob-format {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 16px 16px 24px;
+  border-radius: var(--r-lg);
+  background: var(--soft);
+}
+.ob-format p { margin: 0; color: #d4d4d4; }
+.ob-format .ob-h3,
+.ob-format p { padding: 0 8px; }
+.ob-format-pic { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-md); overflow: hidden; background: var(--soft-2); }
+.ob-format-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease); }
+.ob-blocks { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 20px; background: var(--green); }
+/* Логотип клуба как на /system: Unbounded, белая заливка, чёрный контур, серая тень со сдвигом */
+.ob-sys-logo {
+  margin: 0;
+  font: 900 clamp(34px, 9vw, 52px) / 1 "Unbounded", sans-serif;
+  letter-spacing: -0.01em;
+  color: #fff;
+  -webkit-text-stroke: 0.035em #15161a;
+  paint-order: stroke fill;
+  text-shadow: 0.06em 0.06em 0 #15161a;
+}
+.ob-blocks-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.ob-blocks-row span { padding: 7px 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.22); color: #fff; font-weight: 700; font-size: 15px; }
+.ob-blocks-row span.is-now { background: #fff; color: #0b0b0b; }
+
+.ob-format-foot > div { display: grid; }
+.ob-stack { list-style: none; margin: 0; padding: 0 8px; display: grid; gap: 8px; font-size: 16px; line-height: 1.4; color: #e6e6e6; }
+.ob-stack li { position: relative; padding-left: 22px; }
+.ob-stack li::before { content: ""; position: absolute; left: 2px; top: 0.5em; width: 9px; height: 9px; border-radius: 50%; background: #3ddc84; }
+.ob-format .ob-deal { margin: 4px 8px 0; padding: 12px 14px; border-radius: var(--r-md); background: var(--soft-2); color: #fff; font-weight: 600; font-size: 16px; line-height: 1.4; }
+.ob-format-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding: 20px 8px 0; }
+.ob-price { font-size: clamp(28px, 2.6vw, 36px); line-height: 1; letter-spacing: -0.02em; }
+.ob-price-note { display: block; margin-top: 6px; font-family: "Onest", sans-serif; font-size: var(--step-small); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) {
+  .ob-format:hover .ob-format-pic > img { transform: scale(1.04); }
+}
+@media (min-width: 900px) {
+  .ob-formats { grid-template-columns: repeat(3, 1fr); }
+  .ob-format { grid-template-rows: auto auto auto 1fr auto auto; }
+}
+
+/* 6. О себе */
+.ob-about { display: grid; gap: 40px; align-items: center; }
+.ob-about .ob-stage { --s: min(80vw, 440px); }
+.ob-about-text { display: grid; gap: 20px; }
+.ob-about-text p { margin: 0; font-size: var(--step-lead); line-height: 1.4; max-width: 38ch; color: #e6e6e6; }
+.ob-about-text .ob-link { justify-self: start; }
+@media (min-width: 900px) {
+  .ob-about { grid-template-columns: 5fr 7fr; column-gap: 64px; }
+}
+
+/* 7. Заметки */
+.ob-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ob-note {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: var(--r-md);
+  background: var(--soft);
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+.ob-note-title { font-weight: 600; line-height: 1.3; }
+.ob-note-date { color: var(--muted); font-size: var(--step-small); }
+@media (hover: hover) and (pointer: fine) {
+  .ob-note:hover { background: var(--green); }
+  .ob-note:hover .ob-note-date { color: #fff; }
+}
+@media (min-width: 900px) {
+  .ob-note { grid-template-columns: 1fr 10em; align-items: baseline; padding: 22px 28px; }
+  .ob-note-title { font-size: 20px; }
+  .ob-note-date { text-align: right; font-size: 16px; }
+}
+
+/* 8. Связь и подвал */
+.ob-cta {
+  margin: var(--gap) var(--m) 0;
+  padding: 56px 24px;
+  border-radius: var(--r-lg);
+  background: var(--green);
+  display: grid;
+  gap: 32px;
+}
+.ob-cta-title { margin: 0; font-size: clamp(36px, 9.6vw, 140px); line-height: 1; }
+.ob-cta-foot { display: grid; gap: 20px; justify-items: start; }
+.ob-cta-foot p { margin: 0; font-size: var(--step-lead); }
+.ob-foot { display: grid; gap: 16px; padding: 40px var(--m) 48px; font-size: var(--step-small); color: var(--muted); }
+.ob-foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--ink); font-size: 16px; }
+@media (min-width: 900px) {
+  .ob-cta { padding: 88px 64px 64px; min-height: 70svh; align-content: space-between; }
+  .ob-cta-foot { grid-auto-flow: column; justify-content: space-between; align-items: end; }
+  .ob-foot { grid-template-columns: 1fr auto; align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-btn, .ob-role, .ob-note, .ob-format-pic img { transition: none; }
+  .ob-step, .ob-caret { animation: none; }
+}

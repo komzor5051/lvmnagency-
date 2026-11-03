@@ -1,7 +1,7 @@
 "use client";
 
-// Buy action for /products — «Разворот» restyle: solid rz-btn for the primary
-// checkout, ink-underline rz-link for the Telegram fallback.
+// Buy action for /products: белая s-btn для оплаты, s-btn--ghost для второй
+// кнопки, s-link для запасного пути в Telegram.
 // Clicks that lead to lava.top fire checkout_redirect {product}.
 
 import Link from "next/link";
@@ -42,6 +42,7 @@ export function BuyAction({ product }: { product: Product }) {
             fallbackUrl={buy.url}
             section="product_page"
             currency="RUB"
+            className="s-btn"
             label={`Картой РФ · ${product.priceLabel}`}
           />
           <CheckoutButton
@@ -49,7 +50,7 @@ export function BuyAction({ product }: { product: Product }) {
             fallbackUrl={buy.url.replace(/currency=[A-Z]+/, `currency=${foreign.currency}`)}
             section="product_page"
             currency={foreign.currency}
-            className="rz-btn"
+            className="s-btn s-btn--ghost"
             label={`Зарубежной картой · ${foreign.label}`}
           />
         </>
@@ -61,7 +62,7 @@ export function BuyAction({ product }: { product: Product }) {
           href={buy.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="rz-btn rz-btn--solid"
+          className="s-btn"
           onClick={() => track("checkout_redirect", { product: product.id, currency: "RUB" })}
         >
           {`Картой РФ · ${product.priceLabel}`}
@@ -70,7 +71,7 @@ export function BuyAction({ product }: { product: Product }) {
           href={buy.url.replace(/currency=[A-Z]+/, `currency=${foreign.currency}`)}
           target="_blank"
           rel="noopener noreferrer"
-          className="rz-btn"
+          className="s-btn s-btn--ghost"
           onClick={() => track("checkout_redirect", { product: product.id, currency: foreign.currency })}
         >
           {`Зарубежной картой · ${foreign.label}`}
@@ -79,7 +80,7 @@ export function BuyAction({ product }: { product: Product }) {
           href={telegramHref(product)}
           target="_blank"
           rel="noopener noreferrer"
-          className="rz-link"
+          className="s-link"
           onClick={() => track("telegram_click", { product: product.id })}
         >
           Написать мне в Telegram
@@ -97,7 +98,7 @@ export function BuyAction({ product }: { product: Product }) {
             href={buy.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="rz-btn rz-btn--solid"
+            className="s-btn"
             onClick={() => track("checkout_redirect", { product: product.id })}
           >
             {product.cta?.buy ?? "Оформить"}
@@ -106,7 +107,7 @@ export function BuyAction({ product }: { product: Product }) {
             href={telegramHref(product)}
             target="_blank"
             rel="noopener noreferrer"
-            className="rz-btn"
+            className="s-btn s-btn--ghost"
             onClick={() => track("telegram_click", { product: product.id })}
           >
             Написать мне в Telegram
@@ -120,7 +121,7 @@ export function BuyAction({ product }: { product: Product }) {
         href={TELEGRAM_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="rz-link"
+        className="s-link"
       >
         {product.cta?.fallback ?? "Написать в Telegram"}
       </a>
@@ -129,7 +130,7 @@ export function BuyAction({ product }: { product: Product }) {
 
   if (buy.kind === "form") {
     return (
-      <Link href={buy.url} className="rz-btn rz-btn--solid">
+      <Link href={buy.url} className="s-btn">
         Оставить заявку
       </Link>
     );
