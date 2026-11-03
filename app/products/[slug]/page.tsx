@@ -50,7 +50,7 @@ function productSchema(product: Product) {
     "@context": "https://schema.org",
     "@type": isGoods ? "Product" : "Service",
     "@id": `${url}#offer`,
-    name: product.title,
+    name: product.seoTitle ?? product.title,
     description: product.tagline,
     url,
     inLanguage: "ru",
@@ -103,7 +103,7 @@ export async function generateMetadata({
   const product = getProduct(slug);
   if (!product) return {};
 
-  const title = product.title;
+  const title = product.seoTitle ?? product.title;
   const description = product.tagline;
   const url = `${siteUrl}/products/${product.id}`;
 

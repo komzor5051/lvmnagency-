@@ -52,7 +52,14 @@ export async function getPublishedPosts(): Promise<BlogPost[]> {
   } catch {
     // network unreachable / timeout — fall through to snapshot
   }
-  if (posts.length === 0) posts = await loadSnapshot();
+  // Union with the snapshot, not fallback-only: articles added straight to the
+  // snapshot never reach Supabase, and Next's fetch cache can replay an old
+  // Supabase response at build time — then those articles silently vanish from
+  // the sitemap and the blog index.
+  const snapshot = await loadSnapshot();
+  const known = new Set(posts.map((p) => p.slug));
+  posts = [...posts, ...snapshot.filter((p) => !known.has(p.slug) && p.status === "published")]
+    .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
   cachedPosts = { at: Date.now(), posts };
   return posts;
 }

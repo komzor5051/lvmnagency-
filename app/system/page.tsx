@@ -6,6 +6,7 @@ import { Accordion } from "@/components/kalka/Interactive";
 import { AssembleHero } from "@/components/system/AssembleHero";
 import { Countdown } from "@/components/system/Countdown";
 import { BlocksDiagram, type Block } from "@/components/system/BlocksDiagram";
+import { SystemJsonLd } from "@/components/seo/SystemJsonLd";
 import "./system.css";
 
 export const metadata: Metadata = {
@@ -614,6 +615,12 @@ export default function SystemPage() {
             </div>
           </div>
         </section>
+        <SystemJsonLd
+          description={String(metadata.description)}
+          price={Number(PRICE.replace(/\D/g, ""))}
+          unit="ANN"
+          faq={faq}
+        />
       </main>
     </div>
   );
