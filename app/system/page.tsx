@@ -500,6 +500,7 @@ export default function SystemPage() {
         <SystemJsonLd
           description={String(metadata.description)}
           price={Number(PRICE.replace(/\D/g, ""))}
+          unit="ANN"
           faq={faq}
         />
       </main>
