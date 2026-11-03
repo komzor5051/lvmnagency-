@@ -163,9 +163,9 @@ export default async function ProductPage({
                 <p
                   data-m="reveal"
                   data-m-delay="0.4"
-                  className={`k-lead mt-6 bg-white/85 py-1${extra?.heroPoints?.length ? " pk-tagline--long" : ""}`}
+                  className={`k-lead mt-6 bg-white/85 py-1${extra?.heroPoints?.length && !extra?.heroLead ? " pk-tagline--long" : ""}`}
                 >
-                  {product.tagline}
+                  {extra?.heroLead ?? product.tagline}
                 </p>
                 {extra?.heroPoints?.length ? (
                   <ul className="pk-hero-points">
@@ -208,7 +208,7 @@ export default async function ProductPage({
                   />
                 </picture>
               </div>
-            ) : (
+            ) : extra?.toc ? null : (
               product.cover && (
                 <div className="pk-cover-wrap">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -225,6 +225,37 @@ export default async function ProductPage({
             )}
           </div>
         </section>
+
+        {extra?.toc?.length ? (
+          <section className="k-section" id="toc">
+            <div className="k-wrap">
+              <p className="k-mono inline-block bg-white pr-2">Оглавление</p>
+              <h2 data-m="lines" className="k-h2 mt-5">
+                Что внутри по главам
+              </h2>
+              <div className="pk-toc mt-12">
+                {extra.toc.map((part, pi) => (
+                  <div key={part.title} data-m="reveal" className="pk-toc-part">
+                    <p className="k-mono">Часть {pi + 1}</p>
+                    <h3 className="pk-toc-title font-heading">{part.title}</h3>
+                    <ol className="pk-toc-list">
+                      {part.chapters.map((c) => (
+                        <li key={c.title} className="pk-toc-row">
+                          <span className="pk-toc-mark" aria-hidden="true">{c.mark}</span>
+                          <span className="pk-toc-body">
+                            <span className="pk-toc-name">{c.title}</span>
+                            <span className="pk-toc-desc">{c.desc}</span>
+                          </span>
+                          <span className="pk-toc-page">{c.page}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         {extra?.outcomes?.length ? (
           <section className="k-section">

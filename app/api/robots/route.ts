@@ -19,14 +19,29 @@ const aiCrawlers = [
   "Claude-Web", // legacy Anthropic UA, still seen in the wild
   "PerplexityBot",
   "Perplexity-User",
+  "Claude-SearchBot", // Claude web search index
+  "DuckAssistBot", // DuckDuckGo AI answers
+  "MistralAI-User", // Le Chat on-demand fetch
+  "YandexBot",
+  "YandexAdditional", // Yandex «Поиск с Алисой» answers
   "Google-Extended", // Gemini / AI Overviews grounding
   "Applebot-Extended",
   "Bingbot", // also feeds Copilot's index
   "CCBot", // Common Crawl — upstream corpus for several assistants
 ];
 
+// A bot with its own group ignores the wildcard one, so Yandex needs
+// Clean-param repeated here — otherwise every ?utm_ link from Telegram and
+// Instagram is crawled as a separate duplicate page.
+const cleanParam =
+  "Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&fbclid\n";
+
 const aiGroups = aiCrawlers
-  .map((ua) => `User-agent: ${ua}\nAllow: /\nDisallow: /api/\n`)
+  .map(
+    (ua) =>
+      `User-agent: ${ua}\nAllow: /\nDisallow: /api/\n` +
+      (ua.startsWith("Yandex") ? cleanParam : ""),
+  )
   .join("\n");
 
 const body = `User-agent: *

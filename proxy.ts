@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { getPostBySlug } from "@/lib/posts";
 
 // Markdown for Agents: requests with `Accept: text/markdown` against an
 // article page get the raw content_md instead of the rendered HTML page.
@@ -55,13 +55,10 @@ export async function proxy(req: NextRequest) {
   const accept = req.headers.get("accept") ?? "";
   if (!accept.includes("text/markdown")) return NextResponse.next();
 
+  // Through lib/posts, not Supabase directly: the VPS cannot reach Supabase,
+  // so a direct query hung for the full timeout and never returned markdown.
   const slug = req.nextUrl.pathname.split("/").pop();
-  const { data: post } = await supabase
-    .from("lvmn_blog_posts")
-    .select("title, meta_desc, content_md, published_at")
-    .eq("slug", slug)
-    .eq("status", "published")
-    .single();
+  const post = slug ? await getPostBySlug(slug) : null;
 
   if (!post) return NextResponse.next();
 

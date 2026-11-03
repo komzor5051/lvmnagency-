@@ -44,11 +44,11 @@ export function AssembleHero({ eyebrow, children }: { eyebrow: ReactNode; childr
       return;
     }
 
-    const amp = desk ? 0.85 : 0.6;
+    const amp = desk ? 0.45 : 0.35;
     const chaos: Chaos[] = LETTERS.map(() => ({
       x: (Math.random() - 0.5) * window.innerWidth * amp,
-      y: (Math.random() - 0.5) * window.innerHeight * (desk ? 0.7 : 0.45),
-      r: (Math.random() - 0.5) * 120,
+      y: (Math.random() - 0.5) * window.innerHeight * (desk ? 0.35 : 0.25),
+      r: (Math.random() - 0.5) * 70,
       s: 0.6 + Math.random() * 0.7,
     }));
 

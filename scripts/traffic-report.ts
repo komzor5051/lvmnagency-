@@ -40,6 +40,9 @@ const AI_CRAWLERS: [RegExp, string][] = [
   [/Amazonbot/i, "Amazonbot"],
   [/meta-externalagent|FacebookBot/i, "Meta AI"],
   [/YandexAdditional/i, "YandexAdditional (Нейро)"],
+  [/Claude-SearchBot/i, "Claude-SearchBot (индекс поиска Claude)"],
+  [/DuckAssistBot/i, "DuckAssistBot (ответы DuckDuckGo)"],
+  [/MistralAI-User/i, "MistralAI-User (запрос из чата)"],
   [/cohere-ai/i, "Cohere"],
   [/Diffbot/i, "Diffbot"],
 ];
@@ -321,8 +324,26 @@ function main() {
     aiPages.set(path, (aiPages.get(path) ?? 0) + 1);
   }
 
+  // *-User боты ходят не по расписанию, а в момент, когда человек задал вопрос
+  // и ассистент полез читать страницу. Это самый прямой признак «страница
+  // попала в ответ», поэтому считается отдельно от индексирующих краулеров.
+  const USER_FETCH = /ChatGPT-User|Claude-User|Perplexity-User|MistralAI-User/i;
+  const userFetchPages = new Map<string, number>();
+  for (const h of hits) {
+    if (!USER_FETCH.test(h.ua)) continue;
+    // Только отданные страницы: сканеры с подделанным UA бьют в несуществующие
+    // пути вроде /docker-compose.yaml и получают 404.
+    if (h.status !== 200 && h.status !== 304) continue;
+    if (NOT_A_PAGE.test(h.path) || PROBE.test(h.path)) continue;
+    const path = h.path.split("?")[0];
+    userFetchPages.set(path, (userFetchPages.get(path) ?? 0) + 1);
+  }
+
   if (asJson) {
     const payload = {
+      userFetchPages: [...userFetchPages.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([path, hits]) => ({ path, hits })),
       generatedFor: { days, from: dayList[dayList.length - 1], to: dayList[0] },
       lines: { parsed: hits.length, total: all.length },
       channels: [...byChannel.entries()].map(([channel, e]) => ({
@@ -357,6 +378,16 @@ function main() {
     };
     console.log(JSON.stringify(payload, null, 2));
     return;
+  }
+
+  say("СТРАНИЦЫ, КОТОРЫЕ ИИ ОТКРЫВАЛ ПО ЗАПРОСУ ЧЕЛОВЕКА (ChatGPT/Claude/Perplexity-User)");
+  if (userFetchPages.size === 0) say("  Ни одной.\n");
+  else {
+    table(
+      [...userFetchPages.entries()].sort((a, b) => b[1] - a[1]).slice(0, 25),
+      ["Страница", "запросов"],
+    );
+    say();
   }
 
   say("ТОП ИСТОЧНИКОВ");
