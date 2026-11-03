@@ -9,12 +9,12 @@ const siteUrl = SITE_URL;
 export const metadata: Metadata = {
   title: "Обо мне: личная система работы на Claude/Codex",
   description:
-    "Влад Лямин. Четвёртый год работаю с нейросетями каждый день: гайды, консультации и аудит для тех, кто собирает личную систему работы на нейросетях.",
+    "Влад Лямин. Четвёртый год с нейросетями: гайды, консультации и аудит для тех, кто собирает личную систему работы на нейросетях.",
   alternates: { canonical: `${siteUrl}/about` },
   openGraph: {
     title: "Обо мне — Влад Лямин",
     description:
-      "Влад Лямин. Четвёртый год работаю с нейросетями каждый день: гайды, консультации и аудит для тех, кто собирает личную систему работы на нейросетях.",
+      "Влад Лямин. Четвёртый год с нейросетями: гайды, консультации и аудит для тех, кто собирает личную систему работы на нейросетях.",
     type: "profile",
     url: `${siteUrl}/about`,
     locale: "ru_RU",
@@ -151,7 +151,7 @@ export default function AboutPage() {
           <div style={{ ...W, display: "grid", gap: 32, alignItems: "center", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))" }}>
             <div>
               <p className="s-small" style={{ margin: "0 0 16px" }}>Обо мне</p>
-              <h1 className="s-h2">Четвёртый год работаю с нейросетями каждый день</h1>
+              <h1 className="s-h2">Четвёртый год с нейросетями</h1>
               <p className="s-sub" style={{ maxWidth: "36ch" }}>
                 Я Влад Лямин. Внедряю AI в бизнесы, обучаю команды, а также показываю, как одному
                 человеку собрать систему, которая работает как команда.
@@ -224,7 +224,7 @@ export default function AboutPage() {
         {/* Траектория */}
         <section className="s-sec">
           <div style={W}>
-            <h2 className="s-h2" style={{ maxWidth: "14ch" }}>Как менялся фокус</h2>
+            <h2 className="s-h2">Как менялся фокус</h2>
             <p className="s-sub">От инструментов к личной системе</p>
             <div style={{ ...grid(260), marginTop: 32 }}>
               {timeline.map((row) => (
@@ -241,7 +241,7 @@ export default function AboutPage() {
         {/* Принципы */}
         <section className="s-sec">
           <div style={W}>
-            <h2 className="s-h2" style={{ maxWidth: "14ch" }}>По каким правилам работаю</h2>
+            <h2 className="s-h2">По каким правилам работаю</h2>
             <div style={{ ...grid(320), marginTop: 32 }}>
               {principles.map((p) => (
                 <article key={p.title} className="s-card">
@@ -256,7 +256,7 @@ export default function AboutPage() {
         {/* Вопросы */}
         <section className="s-sec">
           <div style={W}>
-            <h2 className="s-h2" style={{ maxWidth: "14ch" }}>Вопросы</h2>
+            <h2 className="s-h2">Вопросы</h2>
             <p className="s-sub">Кому подхожу и как со мной устроена работа</p>
             <div style={{ ...grid(320), marginTop: 32 }}>
               {faq.map((item) => (

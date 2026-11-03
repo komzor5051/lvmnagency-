@@ -269,7 +269,7 @@ export default function SystemPage() {
         {/* Главная идея */}
         <section className="s-sec sys-idea" style={{ paddingBottom: "var(--s-gap)" }}>
           <h2 data-m="reveal" className="s-h2">
-            Работа держится на силе воли, пока у тебя нет системы
+            Без системы всё держится на силе воли
           </h2>
           <p data-m="reveal" className="s-lead">
             Ты один отвечаешь за контент, заявки, клиентов и деньги. Неделю держишь всё, потом что-то проседает, и через

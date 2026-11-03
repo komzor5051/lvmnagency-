@@ -6,6 +6,7 @@ import { TrackedLink } from "@/components/bento/TrackedLink";
 import { Terminal, type Role } from "@/components/orbit/Terminal";
 import { inner, outer } from "@/components/orbit/tools";
 import { ConsultCover } from "@/components/site/ConsultCover";
+import { GuideCover } from "@/components/site/GuideCover";
 import "@/components/orbit/orbit.css";
 
 // Главная: чёрный фон, белые заглавные, зелёный круг. Моё фото в арке,
@@ -135,10 +136,7 @@ export default async function HomePage() {
           </p>
           <div className="ob-formats">
             <article className="ob-format" data-m="reveal">
-              <div className="ob-format-pic">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/claude-guide-toc.webp" alt="Разворот оглавления гайда" width="2160" height="1090" loading="lazy" />
-              </div>
+              <GuideCover className="ob-format-pic" />
               <h3 className="ob-h3">Гайд «{guide.title}»</h3>
               <p>Настроишь Claude под свою работу сам: файл гайда ведёт настройку по шагам.</p>
               <ul className="ob-stack">

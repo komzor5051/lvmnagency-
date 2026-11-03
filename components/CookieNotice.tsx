@@ -67,11 +67,11 @@ export default function CookieNotice() {
   return (
     <div ref={ref} className="ck" role="region" aria-label="Использование cookie">
       <p className="ck-text">
-        Мы используем cookie-файлы. Это нужно для лучшей работы сайта. Продолжая
-        пользоваться сайтом, вы соглашаетесь с этим.
+        Сайт использует cookie, чтобы работать лучше. Продолжая пользоваться сайтом, ты соглашаешься с
+        этим.
       </p>
       <button type="button" className="ck-btn" onClick={accept}>
-        OK
+        Понятно
       </button>
     </div>
   );

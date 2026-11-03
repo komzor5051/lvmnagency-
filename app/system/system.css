@@ -69,7 +69,7 @@
   .sys-two { grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
 }
 .sys-idea { background: var(--s-soft); }
-.sys-idea .s-h2 { max-width: 16ch; }
+.sys-idea .s-h2 { max-width: 22ch; }
 .sys-idea .s-lead { margin-top: 32px; max-width: 46ch; }
 .sys-txt { display: grid; gap: 14px; }
 .sys-txt p { margin: 0; color: var(--s-text); line-height: 1.55; }
