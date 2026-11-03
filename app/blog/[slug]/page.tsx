@@ -144,12 +144,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // Ссылка в конце статьи ведёт на продукт или в Telegram. Абсолютные адреса
 // vladlyamin.ru приводим к относительным, иначе блок выбирается неверно.
 // Скрытый /products/codex-content-os редиректит, поэтому ведём на гайд.
+// Аудит снят с продажи, а 100+ старых статей звали «написать "Аудит"» в
+// Telegram. Такие ссылки и статьи без cta_url ведём на консультацию.
 function normalizeCtaHref(ctaUrl: string | null): string {
-  let href = ctaUrl ?? "https://telegram.me/lyaminvl?text=Аудит";
+  let href = ctaUrl ?? "/products/consultation";
+  if (/^https?:\/\/(?:t|telegram)\.me\/lyaminvl\?text=/i.test(href) && /Аудит|%D0%90%D1%83%D0%B4%D0%B8%D1%82/i.test(href)) {
+    href = "/products/consultation";
+  }
   href = href.replace(/^https?:\/\/(?:www\.)?vladlyamin\.ru(?=\/|$)/i, "") || "/";
   if (href.startsWith("/products/codex-content-os")) href = "/products/guide";
   return href;
 }
+
+// Ссылки на все форматы под каждой статьёй. Боты ИИ-поиска находят страницы
+// по ссылкам из статей, которые и так часто читают; до этого блока страницы
+// продуктов почти не обходили ни PerplexityBot, ни Googlebot.
+const workWithMe = [
+  { href: "/products/consultation", label: "Консультация по Claude, час 1:1" },
+  { href: "/products/guide", label: "Гайд по Claude на русском" },
+  { href: "/system", label: "Клуб СИСТЕМА" },
+  { href: "/blog/kak-nauchitsya-rabotat-s-claude", label: "Что выбрать: сравнение форматов" },
+];
 
 function resolveCta(ctaUrl: string | null) {
   const href = normalizeCtaHref(ctaUrl);
@@ -322,6 +337,19 @@ export default async function ArticlePage({ params }: Props) {
                 {cta.label}
               </a>
             </div>
+
+            <nav className="blog-work" aria-label="Как работать со мной" style={{ marginTop: "24px" }}>
+              <p className="s-small">Как работать со мной</p>
+              <ul style={{ margin: "8px 0 0", padding: 0, listStyle: "none", display: "flex", flexWrap: "wrap", gap: "8px 20px" }}>
+                {workWithMe.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className="s-body" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </article>
