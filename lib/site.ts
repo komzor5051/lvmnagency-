@@ -17,3 +17,14 @@ export const SITE_URL = (
 export function absoluteUrl(path = "/"): string {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
+
+/**
+ * Profiles that belong to the same person, for JSON-LD sameAs. Answer engines
+ * use these links to tie the site to the author's social accounts.
+ */
+export const SAME_AS = [
+  "https://telegram.me/lyaminvl",
+  "https://t.me/lvmnaboutAi",
+  "https://www.instagram.com/vladlyamin/",
+  "https://www.threads.com/@vladlyamin",
+];

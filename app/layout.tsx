@@ -8,7 +8,7 @@ import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import MotionLayer from "@/components/motion/MotionLayer";
 import CookieNotice from "@/components/CookieNotice";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SAME_AS } from "@/lib/site";
 import "./globals.css";
 import "./studio.css";
 import "./personal.css";
@@ -99,7 +99,7 @@ const personSchema = {
     "Обучение работе с AI",
     "AI-автоматизация для одного человека",
   ],
-  sameAs: ["https://telegram.me/lyaminvl"],
+  sameAs: SAME_AS,
 };
 
 // Organization, not LocalBusiness/ProfessionalService: those are LocalBusiness
@@ -120,7 +120,7 @@ const organizationSchema = {
   employee: { "@id": `${siteUrl}/#person` },
   areaServed: "Worldwide",
   availableLanguage: ["ru", "en"],
-  sameAs: ["https://telegram.me/lyaminvl"],
+  sameAs: SAME_AS,
   knowsAbout: [
     "Claude/Codex",
     "Claude Code",

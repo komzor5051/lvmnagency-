@@ -6,7 +6,7 @@ import { TableOfContents } from "@/components/table-of-contents";
 import ReadingProgress from "@/components/motion/ReadingProgress";
 import { CopyableCode } from "@/components/copyable-code";
 import { getProduct, systemTile } from "@/lib/products";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SAME_AS } from "@/lib/site";
 import { jsonLd } from "@/lib/json-ld";
 import { extractFaq } from "@/lib/faq";
 
@@ -354,7 +354,7 @@ export default async function ArticlePage({ params }: Props) {
               "@id": `${blogUrl}/#person`,
               name: "Влад Лямин",
               url: `${blogUrl}/about`,
-              sameAs: ["https://telegram.me/lyaminvl"],
+              sameAs: SAME_AS,
             },
             publisher: {
               "@type": "Person",

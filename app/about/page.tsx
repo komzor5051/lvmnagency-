@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SAME_AS } from "@/lib/site";
 import { jsonLd } from "@/lib/json-ld";
 import { TELEGRAM_URL } from "@/lib/products";
 
@@ -119,7 +119,7 @@ const aboutSchema = {
     "Обучение работе с AI",
     "AI-автоматизация для одного человека",
   ],
-  sameAs: ["https://telegram.me/lyaminvl"],
+  sameAs: SAME_AS,
   mainEntityOfPage: {
     "@type": "WebPage",
     "@id": `${siteUrl}/about`,
