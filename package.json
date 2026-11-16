@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test components/motion/logic.test.ts"
+    "test": "tsx --test components/motion/logic.test.ts lib/faq.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.2.0",
