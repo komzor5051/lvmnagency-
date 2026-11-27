@@ -46,7 +46,16 @@ Hosted on a Timeweb cloud server, region Novosibirsk. NOT Vercel.
   nginx reverse-proxies 80/443 → localhost:3000 (`/etc/nginx/sites-available/lvmn`).
 - **Secrets**: `/var/www/lvmn-site/.env.local` on the server (not in git).
 
-**Deploy an update** (from `~/Desktop/Бизнес/lvmn-site` on the Mac):
+**Deploy an update** — only from `~/lvmn-site-redesign`, branch `main`, after
+`git pull`. This is the single source of truth since 2026-11-27. The old copy
+`~/Desktop/Бизнес/lvmn-site` was stale (old prices, older blog code) and is
+archived as `lvmn-site-old-2026-11-27` — never deploy from it. Commit and push
+before deploying, so the server never runs code that is not in git. Check what
+would change first: `rsync -azn --checksum --itemize-changes ...` with the same
+excludes. If `export-posts.ts` cannot reach Supabase, do not run it: edit
+`data/posts-snapshot.json` directly (`JSON.stringify(posts, null, 1)`).
+
+Commands:
 
 ```bash
 rsync -az --exclude node_modules --exclude .next --exclude .git \
