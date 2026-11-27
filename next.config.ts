@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
         permanent: false,
       })),
       { source: "/guides/codex-content-os", destination: "/products", permanent: false },
+      // Продажи практикума закрыты; временный, чтобы адрес можно было вернуть под следующий поток.
+      { source: "/workshop", destination: "/", permanent: false },
       {
         // www served a full 200 copy of the site — a duplicate of every URL.
         // Collapse it onto the bare domain so link equity lands in one place.
