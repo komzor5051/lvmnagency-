@@ -57,14 +57,14 @@ before every deploy** — otherwise new articles won't appear on the site
 npx tsx scripts/export-posts.ts
 ```
 
-**Deploy an update** — only from `~/lvmn-site-redesign`, branch `main`, after
-`git pull`. This is the single source of truth since 2026-11-27. The old copy
-`~/Desktop/Бизнес/lvmn-site` was stale (old prices, older blog code) and is
-archived as `lvmn-site-old-2026-11-27` — never deploy from it. Commit and push
-before deploying, so the server never runs code that is not in git. Check what
-would change first: `rsync -azn --checksum --itemize-changes ...` with the same
-excludes. If `export-posts.ts` cannot reach Supabase, do not run it: edit
-`data/posts-snapshot.json` directly (`JSON.stringify(posts, null, 1)`).
+**Deploy an update** — only from `~/Desktop/Бизнес/lvmn-site` on branch `main`,
+after `git pull`. Since 2026-11-27 `main` = production. Other folders
+(`~/lvmn-site-redesign` and the `.claude/worktrees/*`) are worktrees of this
+repo: build features there, merge into `main`, deploy from here. Commit and
+push before deploying, so the server never runs code that is not in git.
+Check what would change first: `rsync -azn --checksum --itemize-changes ...`
+with the same excludes. If `export-posts.ts` cannot reach Supabase, do not run
+it: edit `data/posts-snapshot.json` directly (`JSON.stringify(posts, null, 1)`).
 
 Commands:
 
