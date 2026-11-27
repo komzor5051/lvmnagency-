@@ -70,7 +70,7 @@ Commands:
 
 ```bash
 npx tsx scripts/export-posts.ts   # refresh article snapshot
-rsync -az --exclude node_modules --exclude .next --exclude .git --exclude .env.local \
+rsync -az --exclude-from=.rsync-exclude \
   ./ root@5.42.111.39:/var/www/lvmn-site/
 ssh root@5.42.111.39 'cd /var/www/lvmn-site \
   && NODE_OPTIONS="--max-old-space-size=2048" npm run build \

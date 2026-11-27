@@ -1,0 +1,16 @@
+# Что не уезжает на VPS при деплое: rsync -az --exclude-from=.rsync-exclude ./ root@5.42.111.39:/var/www/lvmn-site/
+node_modules
+.next
+.git
+.env.local
+.env.local
+.claude
+.superpowers
+.vercel
+.worktrees
+.gstack
+.code-review-graph
+.taste-skill*
+.DS_Store
+tsconfig.tsbuildinfo
+*.bak-*

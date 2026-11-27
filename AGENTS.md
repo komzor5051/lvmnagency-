@@ -58,7 +58,7 @@ it: edit `data/posts-snapshot.json` directly (`JSON.stringify(posts, null, 1)`).
 Commands:
 
 ```bash
-rsync -az --exclude node_modules --exclude .next --exclude .git \
+rsync -az --exclude-from=.rsync-exclude \
   ./ root@5.42.111.39:/var/www/lvmn-site/
 ssh root@5.42.111.39 'cd /var/www/lvmn-site \
   && NODE_OPTIONS="--max-old-space-size=2048" npm run build \
