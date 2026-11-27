@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { TableOfContents } from "@/components/table-of-contents";
 import ReadingProgress from "@/components/motion/ReadingProgress";
 import { CopyableCode } from "@/components/copyable-code";
+import { AiContentArticleAnalytics } from "@/components/AiContentArticleAnalytics";
+import { AI_CONTENT_ARTICLE_SLUG } from "@/lib/ai-content-campaign";
 import { getProduct, systemTile } from "@/lib/products";
 import { SITE_URL, SAME_AS } from "@/lib/site";
 import { jsonLd } from "@/lib/json-ld";
@@ -278,6 +280,7 @@ export default async function ArticlePage({ params }: Props) {
 
           <div className="blog-article-main min-w-0">
             <CopyableCode html={contentHtml} />
+            {post.slug === AI_CONTENT_ARTICLE_SLUG && <AiContentArticleAnalytics />}
 
             {(prev || next) && (
               <nav className="blog-pn" aria-label="Другие статьи">
@@ -300,7 +303,7 @@ export default async function ArticlePage({ params }: Props) {
               </nav>
             )}
 
-            <div className="s-card blog-cta">
+            {post.slug !== AI_CONTENT_ARTICLE_SLUG && <div className="s-card blog-cta">
               <p className="s-small">{cta.eyebrow}</p>
               <p className="s-h3" style={{ marginTop: "8px" }}>
                 {cta.title}
@@ -315,7 +318,7 @@ export default async function ArticlePage({ params }: Props) {
               >
                 {cta.label}
               </a>
-            </div>
+            </div>}
 
             <nav className="blog-work" aria-label="Как работать со мной" style={{ marginTop: "24px" }}>
               <p className="s-small">Как работать со мной</p>

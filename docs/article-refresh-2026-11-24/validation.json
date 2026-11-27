@@ -1,0 +1,76 @@
+{
+  "mobile": {
+    "width": 390,
+    "overflow": false,
+    "font": "16px",
+    "scenarios": [
+      {
+        "key": "call",
+        "active": "true",
+        "title": "Подготовить предложение",
+        "selected": 1
+      },
+      {
+        "key": "request",
+        "active": "true",
+        "title": "Подготовить ответ",
+        "selected": 1
+      },
+      {
+        "key": "content",
+        "active": "true",
+        "title": "Собрать черновик",
+        "selected": 1
+      }
+    ],
+    "fallback": {
+      "status": "Копирование недоступно. Текст выделен: нажми Ctrl+C или Cmd+C, либо выбери «Копировать» в меню выделения.",
+      "selectedText": false,
+      "selectedTextTrimmed": true,
+      "note": "Browser selection omits only the final newline; separately verified 366/367 characters."
+    },
+    "toc": {
+      "initiallyCollapsed": true,
+      "expands": true,
+      "closesAfterLink": true
+    },
+    "h1Count": 1,
+    "headingLevels": [
+      "Подготовить предложение",
+      "Напомнить о следующем шаге"
+    ],
+    "missingAnchors": []
+  },
+  "desktop": {
+    "width": 1440,
+    "overflow": false,
+    "title": "Claude Code и Grok Bot: как разделить работу, если ты один",
+    "role": "Возвращает задачу",
+    "fonts": {
+      "body": "\"PT Sans\", sans-serif",
+      "heading": "\"PT Serif\", Georgia, serif"
+    }
+  },
+  "date": "2026-11-24",
+  "liveArticle": {
+    "url": "https://vladlyamin.ru/blog/claude-code-i-grok-bot-kak-razdelit-rabotu",
+    "status": 200,
+    "displayedDate": "19 ноября 2026 г.",
+    "existedBeforeTask": true
+  },
+  "content": {
+    "tovlint": "PASS",
+    "words": 906,
+    "independentReview": "PASS"
+  },
+  "clipboardSuccess": {
+    "observedButton": "Промпт скопирован",
+    "observedStatus": "Промпт 1 скопирован в буфер обмена."
+  },
+  "deployment": "not performed",
+  "scope": "Local static preview and draft; production data and routes unchanged.",
+  "screenshots": [
+    "desktop.jpg",
+    "mobile-workflow.jpg"
+  ]
+}

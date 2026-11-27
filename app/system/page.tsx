@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TELEGRAM_URL } from "@/lib/products";
 import { AssembleHero } from "@/components/system/AssembleHero";
-import { Countdown } from "@/components/system/Countdown";
 import { SystemJsonLd } from "@/components/seo/SystemJsonLd";
 import "./system.css";
 
 export const metadata: Metadata = {
-  title: "СИСТЕМА — клуб по нейросетям, 9 990 ₽ за год",
+  title: "СИСТЕМА — клуб по нейросетям, 10 000 ₽ навсегда",
   alternates: { canonical: "https://vladlyamin.ru/system" },
   description:
-    "Каждый месяц собираем один блок твоей работы, следующий выбираем голосованием участников. Месяц 1 — настройка Claude Code под твою работу: четыре урока, онлайн-эфир по воскресеньям, записи в канале. Следующий поток стартует 23 ноября с месяца 2, челленджа «Следующая тысяча»; уроки месяца 1 в записях. Вход на год — 9 990 ₽ одним платежом.",
+    "Каждый месяц собираем один блок твоей работы, следующий выбираем голосованием участников. Месяц 1 — Claude на компьютере: Claude работает с твоими файлами и папками прямо на компьютере, четыре урока в записях. Урок каждый понедельник, онлайн-эфир по воскресеньям, записи в канале. Вход в любой день — 10 000 ₽ один раз, доступ навсегда.",
 };
 
 // Landing for the paid club «СИСТЕМА» (renamed from «Лаборатория» 2026-10-11,
@@ -22,16 +21,8 @@ export const metadata: Metadata = {
 // never «пишет за тебя»).
 
 
-// Даты текущего набора. Меняются раз в месяц вместе с челленджем.
-// Второй поток (решение Влада 24.10): новые участники заходят 23 ноября сразу
-// в месяц 2 «Внимание» вместе с первым потоком, месяц 1 проходят по записям.
-const ENROLL_UNTIL = "22 ноября";
-const START = "23 ноября";
-const MONTH2_START = START;
-const ENROLL_DEADLINE = "2026-11-22T23:59:00+03:00";
-
-// Сколько человек в клубе. Первый поток (с 19 октября) — 5 оплат.
-const MEMBERS = 5;
+// Набора по датам, таймера и счётчика участников нет (решение Влада 27.11):
+// вход в любой день, 10 000 ₽ один раз, доступ навсегда.
 
 // Месяц 2, челлендж «Следующая тысяча» (с 23 ноября): большая цель — ближайшая
 // круглая тысяча у каждого, цель месяца — MONTH_GOAL к своей цифре.
@@ -45,7 +36,7 @@ const blocks: Block[] = [
     n: "01",
     name: "Время",
     what: "Рутина уходит в нейросети.",
-    goal: "Claude Code настроен под твою работу",
+    goal: "Claude работает с твоими файлами на компьютере",
     status: "в записях",
   },
   {
@@ -53,7 +44,7 @@ const blocks: Block[] = [
     name: "Внимание",
     what: "Соцсети, охват, подписчики.",
     goal: "Следующая тысяча подписчиков, +10% за месяц",
-    status: `с ${START}`,
+    status: "челлендж",
     current: true,
   },
 ];
@@ -72,13 +63,11 @@ const VSL_SRC = "";
 const VSL_POSTER = "";
 const VSL_RATIO: "16/9" | "9/16" = "16/9";
 
-// Цена (решение Влада 03.11): вход на 12 месяцев одним платежом 9 990 ₽ вместо
-// подписки 3500 ₽/мес. Помесячная цена осталась только якорем на странице.
+// Цена (решение Влада 27.11): 10 000 ₽ одним платежом, доступ навсегда.
+// Зачёта других покупок в цену клуба нет.
 // Оплата идёт через бота @Systemaiclubbot: цену и срок доступа держит бот
 // (~/system-bot), в lava — отдельный оффер на разовый платёж. Менять вместе.
-const PRICE = "9 990 ₽";
-const MONTHS = 12;
-const MONTHLY = 3500;
+const PRICE = "10 000 ₽";
 
 // Неделя в клубе: три дня с событиями, остальные — работа над уроком.
 const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
@@ -103,24 +92,24 @@ const week = [
 
 // Короткая сводка сразу под первым экраном.
 const facts = [
-  { k: "Старт", v: START, sub: "месяц «Внимание»" },
+  { k: "Сейчас", v: "«Внимание»", sub: "блок месяца" },
   { k: "Формат", v: "Блок в месяц", sub: "следующий выбираем вместе" },
   { k: "Ритм", v: "Пн · Пт · Вс", sub: "урок, отчёт, эфир" },
-  { k: "Цена", v: PRICE, sub: `за ${MONTHS} месяцев` },
+  { k: "Цена", v: PRICE, sub: "один раз, навсегда" },
 ];
 
 // Подробности четырёх уроков месяца 1.
 const lessons = [
-  { n: "1", title: "Claude Code на компьютере", body: "Ставим Claude Code на Mac или Windows, по шагам. Первая команда в тот же день." },
-  { n: "2", title: "Проекты и CLAUDE.md", body: "Раскладываем работу по папкам и пишем файл CLAUDE.md «Обо мне», чтобы Claude Code знал твой контекст." },
+  { n: "1", title: "Claude на компьютере", body: "Ставим Claude на Mac или Windows, по шагам. Claude работает с твоими файлами и папками прямо на компьютере. Первая задача в тот же день." },
+  { n: "2", title: "Проекты и файл «Обо мне»", body: "Раскладываем работу по папкам и пишем файл «Обо мне», чтобы Claude знал твой контекст." },
   { n: "3", title: "Скиллы и автоматизация", body: "Повторяющиеся задачи уходят в одну команду. Одна задача запускается по расписанию." },
   { n: "4", title: "Голос и база знаний", body: "Claude пишет как ты. Собираем банк из 30 тем к месяцу 2." },
 ];
 
 // Четыре урока месяца 1 — для списка в финале.
 const weeks = [
-  { name: "Запись урока 1. Claude Code на компьютере" },
-  { name: "Запись урока 2. Проекты и CLAUDE.md" },
+  { name: "Запись урока 1. Claude на компьютере" },
+  { name: "Запись урока 2. Проекты и файл «Обо мне»" },
   { name: "Запись урока 3. Скиллы и автоматизация" },
   { name: "Запись урока 4. Голос и база знаний" },
 ];
@@ -130,51 +119,51 @@ const stack = [
   "Эфир по воскресеньям в 12:00 МСК, 1,5–2 часа: разбираем твою работу",
   "Записи всех эфиров в канале, если пропустил",
   "Чат клуба и отчёт по пятницам",
-  "Четыре урока месяца 1 по Claude Code в записях",
+  "Четыре урока месяца 1 «Claude на компьютере» в записях",
   "Голос за следующий блок программы в конце каждого месяца",
   "Гайд «Claude как рабочий инструмент» входит",
 ];
 
-// Вопросы делятся на две группы: первые FAQ_SPLIT — про Claude Code и старт,
+// Вопросы делятся на две группы: первые FAQ_SPLIT — про Claude и старт,
 // остальные — про вход и оплату. Порядок в массиве держит группировку.
 const FAQ_SPLIT = 8;
 const faq = [
   {
     title: "Мне нужен мощный компьютер?",
-    body: "Нет. Claude Code работает на обычном Mac или Windows. Тяжёлую работу делает сервер Anthropic.",
+    body: "Нет. Claude работает на обычном Mac или Windows. Тяжёлую работу делает сервер Anthropic.",
   },
   {
-    title: "Я никогда не открывал терминал",
-    body: "Урок 1 из записей начинается с установки, по шагам. Кто застрял, разбираем в чате и на эфире.",
+    title: "Я не технарь. Разберусь?",
+    body: "Да. Урок 1 из записей начинается с установки, по шагам. Кто застрял, разбираем в чате и на эфире.",
   },
   {
     title: "Нужна платная подписка Claude?",
-    body: "Для Claude Code нужен тариф Pro, 20 долларов в месяц. Как оплатить из России, есть в чек-листе в канале и в гайде по Claude.",
+    body: "Для уроков месяца 1 нужен тариф Claude Pro, 20 долларов в месяц. Как оплатить из России, есть в чек-листе в канале и в гайде по Claude.",
   },
   {
     title: "Нужен ли опыт с нейросетями?",
     body: "Опыт не нужен. В канале есть чек-лист, как настроить доступ из России и начать.",
   },
   {
-    title: "Я захожу сразу в месяц 2. Как же Claude Code?",
-    body: `Четыре урока месяца 1 и записи эфиров открываются сразу после оплаты. Проходишь их в своём темпе, вопросы задаёшь в чате. С ${MONTH2_START} идёт челлендж «Следующая тысяча»: цель месяца — ${MONTH_GOAL} к своей цифре подписчиков.`,
+    title: "Я захожу в середине. Что с прошлыми блоками?",
+    body: `Четыре урока месяца 1 и записи эфиров открываются сразу после оплаты. Проходишь их в своём темпе, вопросы задаёшь в чате. Сейчас идёт челлендж «Следующая тысяча»: цель месяца — ${MONTH_GOAL} к своей цифре подписчиков.`,
   },
   {
     title: "У меня нет Instagram, только Threads или Telegram",
     body: `Цель та же, ${MONTH_GOAL} к своей цифре, только на твоей площадке.`,
   },
   {
-    title: "Это клуб про Claude Code?",
-    body: "Месяц 1 — да, он в записях: настраиваешь Claude Code под свою работу. Месяц 2 — блок «Внимание». Дальше каждый месяц один блок работы, какой — выбираем голосованием.",
+    title: "Это клуб только про Claude?",
+    body: "Нет. Месяц 1 в записях: Claude на компьютере, работа с твоими файлами и папками. Месяц 2 — блок «Внимание». Дальше каждый месяц один блок работы, какой — выбираем голосованием.",
   },
   { title: "Я пропущу эфир, что тогда?", body: "Запись появится в канале, а вопросы можно задать в чате." },
   {
     title: "Когда можно зайти?",
-    body: `Только к старту месяца, все начинают в один день. Набор в следующий поток идёт до ${ENROLL_UNTIL}, старт ${START}. Кто опоздал, заходит в следующий.`,
+    body: "В любой день, набора по датам нет. Сразу после оплаты открываются записи прошлых блоков, к текущему подключаешься с ближайшего урока.",
   },
   {
-    title: "Почему один платёж за год?",
-    body: `Чтобы не продлевать доступ каждый месяц и пройти блок за блоком вместе с клубом. Платишь ${PRICE} один раз, доступ открыт ${MONTHS} месяцев.`,
+    title: "Почему один платёж?",
+    body: `Чтобы не продлевать доступ каждый месяц и пройти блок за блоком вместе с клубом. Платишь ${PRICE} один раз, доступ навсегда.`,
   },
   {
     title: "Как оплатить?",
@@ -186,7 +175,7 @@ const faq = [
 // Telegram-аккаунту и выдаёт ссылки в канал и чат. start=site — метка источника.
 const PAY_URL = "https://t.me/Systemaiclubbot?start=site";
 
-function PayButton({ label = `Войти на год · ${PRICE}` }: { label?: string }) {
+function PayButton({ label = `Войти в клуб · ${PRICE}` }: { label?: string }) {
   return (
     <a href={PAY_URL} target="_blank" rel="noopener noreferrer" className="s-btn">
       {label}
@@ -195,8 +184,6 @@ function PayButton({ label = `Войти на год · ${PRICE}` }: { label?: s
 }
 
 export default function SystemPage() {
-  const total = (MONTHLY * MONTHS).toLocaleString("ru-RU");
-  const perMonth = Math.round(9990 / MONTHS).toLocaleString("ru-RU");
 
   return (
     <div className="sys" data-motion-page>
@@ -208,18 +195,18 @@ export default function SystemPage() {
               <Link href="/products" className="s-link">
                 Все продукты
               </Link>{" "}
-              · клуб · следующий старт {START}
+              · клуб · вход открыт
             </span>
           }
         >
           <p className="s-lead" style={{ color: "#fff" }}>
-            Клуб специалистов и предпринимателей, которые выстраивают свою работу с нейросетями. Один платёж — год в клубе.
+            Клуб специалистов и предпринимателей, которые выстраивают свою работу с нейросетями. Один платёж — доступ навсегда.
           </p>
           <div style={{ marginTop: 28 }}>
             <PayButton />
           </div>
           <p style={{ marginTop: 16, color: "#e7f6ee", fontSize: 15 }}>
-            {PRICE} за {MONTHS} месяцев · набор до {ENROLL_UNTIL} · в клубе {MEMBERS} участников
+            {PRICE} один раз · доступ навсегда
           </p>
         </AssembleHero>
 
@@ -329,7 +316,7 @@ export default function SystemPage() {
               Твой путь в клубе
             </h2>
             <p data-m="reveal" className="s-sub">
-              Заходишь сейчас — получаешь записи месяца 1 и {MONTH2_START} стартуешь вместе со всеми в месяце 2.
+              Заходишь в любой день: сразу открываются записи месяца 1, к текущему блоку подключаешься с ближайшего урока.
             </p>
           </div>
 
@@ -338,10 +325,10 @@ export default function SystemPage() {
               <p className="sys-when">Сразу после оплаты</p>
               <div className="s-card">
                 <p className="sys-tag">Месяц 1 · Время · в записях</p>
-                <h3 className="s-h3">Claude Code под твою работу</h3>
+                <h3 className="s-h3">Claude на компьютере</h3>
                 <p className="s-body sys-path-sum">
-                  Ставим Claude Code на твой компьютер, собираем под него твои проекты и учим работать так, как работаешь
-                  ты. Проходишь в своём темпе, вопросы задаёшь в чате.
+                  Claude работает с твоими файлами и папками прямо на компьютере. Собираем под него твои проекты и учим
+                  работать так, как работаешь ты. Проходишь в своём темпе, вопросы задаёшь в чате.
                 </p>
                 <ul className="sys-lessons">
                   {lessons.map((l) => (
@@ -358,7 +345,7 @@ export default function SystemPage() {
             </li>
 
             <li data-m="reveal" className="is-now">
-              <p className="sys-when">С {MONTH2_START} · ты заходишь здесь</p>
+              <p className="sys-when">Сейчас · ты заходишь здесь</p>
               <div className="s-card s-card--green">
                 <p className="sys-tag">Месяц 2 · Внимание · челлендж</p>
                 <h3 className="s-h3">Следующая тысяча подписчиков</h3>
@@ -419,37 +406,21 @@ export default function SystemPage() {
           </div>
         </section>
 
-        {/* Цена: вход на год */}
+        {/* Цена: вход навсегда */}
         <section className="s-sec" id="price">
           <div className="sys-head">
             <h2 data-m="reveal" className="s-h2">
-              Вход на год
+              Вход навсегда
             </h2>
             <p data-m="reveal" className="s-sub">
-              Платишь один раз и год работаешь в клубе. Без продлений каждый месяц.
+              Платишь один раз и остаёшься в клубе. Без продлений.
             </p>
           </div>
           <div className="sys-price">
             <div data-m="reveal" className="s-card s-card--green">
               <p className="s-logo-sys">СИСТЕМА</p>
               <p className="sys-price-num">{PRICE}</p>
-              <p className="sys-price-per">один платёж · {MONTHS} месяцев доступа</p>
-              <div className="sys-math">
-                <div>
-                  <span>
-                    Помесячно: {MONTHLY.toLocaleString("ru-RU")} ₽ × {MONTHS}
-                  </span>
-                  <s>{total} ₽</s>
-                </div>
-                <div className="is-win">
-                  <span>Разом за год</span>
-                  <span>{PRICE}</span>
-                </div>
-                <div>
-                  <span>Выходит в месяц</span>
-                  <span>{perMonth} ₽</span>
-                </div>
-              </div>
+              <p className="sys-price-per">один платёж · доступ навсегда</p>
               <div className="sys-pay">
                 <PayButton />
                 <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="s-link">
@@ -458,14 +429,14 @@ export default function SystemPage() {
               </div>
             </div>
             <div data-m="reveal" className="s-card">
-              <h3 className="s-h3">Что входит на все {MONTHS} месяцев</h3>
+              <h3 className="s-h3">Что входит</h3>
               <ul className="s-list" style={{ marginTop: 20 }}>
                 {stack.map((it) => (
                   <li key={it}>{it}</li>
                 ))}
               </ul>
               <p className="s-deal" style={{ marginTop: 24 }}>
-                Час консультации со мной стоит 3 850 ₽. Год в клубе — как два с половиной таких часа.
+                Час консультации со мной стоит 3 850 ₽. Клуб навсегда стоит меньше трёх таких часов.
               </p>
             </div>
           </div>
@@ -502,7 +473,7 @@ export default function SystemPage() {
             </h2>
             <div className="sys-faq-groups">
               {[
-                { name: "Про Claude Code и уроки", items: faq.slice(0, FAQ_SPLIT) },
+                { name: "Про Claude и уроки", items: faq.slice(0, FAQ_SPLIT) },
                 { name: "Про вход и оплату", items: faq.slice(FAQ_SPLIT) },
               ].map((g) => (
                 <div key={g.name}>
@@ -521,33 +492,23 @@ export default function SystemPage() {
           </div>
         </section>
 
-        {/* Финал: дедлайн и участники */}
+        {/* Финал: цена и что открывается сразу */}
         <section className="s-sec" style={{ paddingBottom: "var(--s-gap)" }}>
           <div className="sys-final">
             <div data-m="reveal" className="s-card s-card--green">
-              <p style={{ margin: 0, fontWeight: 600 }}>Набор закрывается {ENROLL_UNTIL}</p>
-              <div style={{ marginTop: 16 }}>
-                <Countdown until={ENROLL_DEADLINE} />
-              </div>
-              <h2 className="s-h2" style={{ marginTop: 32, fontSize: "clamp(32px, 4vw, 56px)" }}>
-                Год в клубе за {PRICE}
+              <h2 className="s-h2" style={{ marginTop: 0, fontSize: "clamp(32px, 4vw, 56px)" }}>
+                Клуб СИСТЕМА за {PRICE} навсегда
               </h2>
               <p className="s-body" style={{ margin: "16px 0 0", color: "#fff" }}>
                 Жмёшь кнопку, бот @Systemaiclubbot присылает ссылку на оплату, а после неё — личные ссылки в канал и чат.
-                Записи месяца 1 открываются сразу. {START} стартует челлендж «Следующая тысяча».
+                Записи месяца 1 открываются сразу. Сейчас в клубе идёт челлендж «Следующая тысяча».
               </p>
               <div className="sys-pay">
                 <PayButton />
               </div>
             </div>
             <div data-m="reveal" className="s-card">
-              <p style={{ margin: 0, fontWeight: 600 }}>В клубе {MEMBERS} участников первого потока</p>
-              <div className="sb-seats" role="img" aria-label={`В клубе ${MEMBERS} участников`}>
-                {Array.from({ length: MEMBERS }, (_, i) => (
-                  <span key={i} className="sb-seat" />
-                ))}
-              </div>
-              <ul className="s-list" style={{ marginTop: 28 }}>
+              <ul className="s-list" style={{ marginTop: 0 }}>
                 <li>Челлендж «Следующая тысяча»</li>
                 {weeks.map((w) => (
                   <li key={w.name}>{w.name}</li>
@@ -560,7 +521,7 @@ export default function SystemPage() {
         <SystemJsonLd
           description={String(metadata.description)}
           price={Number(PRICE.replace(/\D/g, ""))}
-          unit="ANN"
+          unit="ONCE"
           faq={faq}
         />
       </main>

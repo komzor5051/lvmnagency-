@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "incremental": false },
+  "include": [
+    "../../lib/ai-content-campaign.ts",
+    "../../lib/ai-content-campaign.test.ts",
+    "../../lib/posts.ts",
+    "../../components/AiContentArticleAnalytics.tsx",
+    "../../app/blog/[slug]/page.tsx",
+    "../../scripts/prepare-ai-content-draft.ts",
+    "../../scripts/prepare-ai-content-release.ts",
+    "../../scripts/prepare-ai-content-release.test.ts"
+  ],
+  "exclude": ["../../node_modules"]
+}

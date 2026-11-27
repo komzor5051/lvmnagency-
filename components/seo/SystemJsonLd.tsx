@@ -12,8 +12,8 @@ export function SystemJsonLd({
 }: {
   description: string;
   price: number;
-  // UN/CEFACT: MON — в месяц, ANN — за год.
-  unit?: "MON" | "ANN";
+  // UN/CEFACT: MON — в месяц, ANN — за год. ONCE — разовый платёж, без unitText.
+  unit?: "MON" | "ANN" | "ONCE";
   faq: { title: string; body: string }[];
 }) {
   const url = `${SITE_URL}/system`;
@@ -35,12 +35,14 @@ export function SystemJsonLd({
       priceCurrency: "RUB",
       availability: "https://schema.org/InStock",
       seller: { "@id": `${SITE_URL}/#business` },
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price,
-        priceCurrency: "RUB",
-        unitText: unit,
-      },
+      ...(unit !== "ONCE" && {
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price,
+          priceCurrency: "RUB",
+          unitText: unit,
+        },
+      }),
     },
   };
   const faqPage = {

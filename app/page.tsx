@@ -131,7 +131,7 @@ export default async function HomePage() {
             Три способа <span className="s-kw">начать</span>
           </h2>
           <p className="ob-sub" data-m="reveal" data-m-delay="0.1">
-            Самостоятельно за 590 ₽, вместе со мной за час или в клубе на целый год, где каждый месяц доводим до цифры один
+            Самостоятельно за 590 ₽, вместе со мной за час или в клубе — один раз и навсегда, где каждый месяц доводим до цифры один
             участок работы.
           </p>
           <div className="ob-formats">
@@ -185,7 +185,7 @@ export default async function HomePage() {
                   ))}
                 </div>
               </div>
-              <h3 className="ob-h3">Клуб {systemTile.title}: год работы с нейросетями</h3>
+              <h3 className="ob-h3">Клуб {systemTile.title}: доступ навсегда</h3>
               <p>Каждый месяц доводим до цифры один блок: внимание, заявки, время, деньги или голову.</p>
               <ul className="ob-stack">
                 <li>Задание каждую неделю под цель месяца</li>
@@ -194,11 +194,11 @@ export default async function HomePage() {
                 <li>Первым десяти — разбор твоей системы со мной, 30 минут</li>
                 <li>Записи всех эфиров и чат клуба</li>
               </ul>
-              <p className="ob-deal">Платишь один раз — доступ открыт 12 месяцев. Помесячно было бы 42 000 ₽.</p>
+              <p className="ob-deal">Платишь один раз — доступ навсегда, без продлений.</p>
               <div className="ob-format-foot">
                 <div>
-                  <span className="ob-price">9 990 ₽</span>
-                  <span className="ob-price-note">за 12 месяцев, выходит 833 ₽ в месяц</span>
+                  <span className="ob-price">10 000 ₽</span>
+                  <span className="ob-price-note">один раз, доступ навсегда</span>
                 </div>
                 <Link href={systemTile.href} className="ob-btn">
                   В клуб
