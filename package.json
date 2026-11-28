@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
     "lint": "eslint",
-    "test": "tsx --test components/motion/logic.test.ts lib/faq.test.ts lib/ai-content-campaign.test.ts lib/content-order.test.ts lib/server/content-checkout.test.ts scripts/prepare-ai-content-release.test.ts"
+    "test": "tsx --test components/motion/logic.test.ts lib/faq.test.ts lib/ai-content-campaign.test.ts lib/content-order.test.ts lib/content-checkout-client.test.ts lib/server/content-checkout.test.ts scripts/prepare-ai-content-release.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.2.0",
