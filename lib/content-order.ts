@@ -38,12 +38,40 @@ export function replaceUnpaidOrder(order: ContentOrder, state: CheckoutState): v
   if (readSavedOrder()?.orderId === order.orderId) localStorage.removeItem(CONTENT_ORDER_KEY);
 }
 
+function createOrder(): ContentOrder {
+  const accessToken = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return { orderId: crypto.randomUUID(), accessToken };
+}
+
+export class ContentOrderChangedError extends Error {
+  constructor() {
+    super("Заказ в браузере изменился в другой вкладке. Обнови страницу и повтори попытку.");
+  }
+}
+
+// Only the checkout conflict flow may call this after an explicit choice and
+// a fresh status check. It does not weaken the receipt's terminal-state guard.
+export function replaceConflictingOrder(previous: ContentOrder): ContentOrder {
+  const assertCurrent = () => {
+    const current = readSavedOrder();
+    if (current?.orderId !== previous.orderId || current.accessToken !== previous.accessToken) {
+      throw new ContentOrderChangedError();
+    }
+  };
+  assertCurrent();
+  localStorage.setItem(`${CONTENT_ORDER_KEY}:${previous.orderId}`, JSON.stringify(previous));
+  const replacement = createOrder();
+  localStorage.setItem(`${CONTENT_ORDER_KEY}:${replacement.orderId}`, JSON.stringify(replacement));
+  assertCurrent();
+  localStorage.setItem(CONTENT_ORDER_KEY, JSON.stringify(replacement));
+  return replacement;
+}
+
 export function prepareOrder(): ContentOrder {
   const previous = readSavedOrder();
   if (previous) return previous;
-  const accessToken = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
-    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  const order = { orderId: crypto.randomUUID(), accessToken };
+  const order = createOrder();
   // Persist before the first request. A lost response must reuse this order.
   saveOrder(order);
   return order;

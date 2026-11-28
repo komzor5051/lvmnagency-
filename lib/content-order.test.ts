@@ -1,6 +1,6 @@
 import test, { type TestContext } from "node:test";
 import assert from "node:assert/strict";
-import { canReplaceOrder, CONTENT_ORDER_KEY, orderFromFragment, parseContentOrder, prepareOrder, readSavedOrder, receiveHref, replaceUnpaidOrder, saveOrder } from "./content-order";
+import { canReplaceOrder, CONTENT_ORDER_KEY, orderFromFragment, parseContentOrder, prepareOrder, readSavedOrder, receiveHref, replaceConflictingOrder, replaceUnpaidOrder, saveOrder } from "./content-order";
 
 const order = { orderId: "95587534-7861-43f7-9cd3-5338642dd0e0", accessToken: "a".repeat(43) };
 
@@ -113,4 +113,37 @@ test("corrupt storage fails closed and a valid explicit receipt remains recovera
   assert.equal(readSavedOrder(), null);
   assert.deepEqual(readSavedOrder(order.orderId), order);
   assert.equal(readSavedOrder("unknown-order"), null);
+});
+
+test("explicit conflict replacement retains the old receipt and persists a reusable new order", (t) => {
+  mockStorage(t);
+  const previous = prepareOrder();
+  const replacement = replaceConflictingOrder(previous);
+  assert.notEqual(replacement.orderId, previous.orderId);
+  assert.notEqual(replacement.accessToken, previous.accessToken);
+  assert.deepEqual(readSavedOrder(previous.orderId), previous);
+  assert.deepEqual(readSavedOrder(replacement.orderId), replacement);
+  assert.deepEqual(prepareOrder(), replacement);
+});
+
+test("a conflict confirmation cannot overwrite an order selected by another tab", (t) => {
+  mockStorage(t);
+  const previous = prepareOrder();
+  saveOrder(order);
+  assert.throws(() => replaceConflictingOrder(previous), /другой вкладке/);
+  assert.deepEqual(readSavedOrder(), order);
+  assert.deepEqual(readSavedOrder(previous.orderId), previous);
+});
+
+test("replacement storage failure preserves the active old order", (t) => {
+  const { storage } = mockStorage(t);
+  const previous = prepareOrder();
+  const write = storage.setItem;
+  storage.setItem = (key, value) => {
+    if (key === CONTENT_ORDER_KEY) throw new Error("storage quota");
+    write(key, value);
+  };
+  assert.throws(() => replaceConflictingOrder(previous), /storage quota/);
+  assert.deepEqual(readSavedOrder(), previous);
+  assert.deepEqual(readSavedOrder(previous.orderId), previous);
 });
