@@ -6,7 +6,7 @@ import { TrackedLink } from "@/components/bento/TrackedLink";
 import { Terminal, type Role } from "@/components/orbit/Terminal";
 import { inner, outer } from "@/components/orbit/tools";
 import { ConsultCover } from "@/components/site/ConsultCover";
-import { GuideCover } from "@/components/site/GuideCover";
+import { ContentGuideCover } from "@/components/site/ContentGuideCover";
 import "@/components/orbit/orbit.css";
 
 // Главная: чёрный фон, белые заглавные, зелёный круг. Моё фото в арке,
@@ -22,7 +22,7 @@ const roles: Role[] = [
     tool: "claude",
     task: "Собери контент-план на неделю из моих заметок в Obsidian",
     steps: ["Читаю заметки за неделю", "Выбираю темы, где есть цифры", "Пишу сценарии рилсов и посты", "Готово: plan-week.md"],
-    teach: "Этому учит гайд: скиллы и база знаний в Claude, чтобы контент собирался из твоих заметок.",
+    teach: "В гайде «Контент с ИИ за вечер» — профиль голоса, 14 команд и план на 4 недели.",
   },
   {
     role: "Менеджер по заявкам",
@@ -77,7 +77,7 @@ function Orbit({ photo, small }: { photo: string; small?: boolean }) {
 export default async function HomePage() {
   const posts = await getPublishedPosts();
   const notes = posts.slice(0, 5);
-  const guide = getProduct("guide")!;
+  const guide = getProduct("kontent-za-vecher")!;
   const consultation = getProduct("consultation")!;
 
   return (
@@ -131,32 +131,27 @@ export default async function HomePage() {
             Три способа <span className="s-kw">начать</span>
           </h2>
           <p className="ob-sub" data-m="reveal" data-m-delay="0.1">
-            Самостоятельно за 590 ₽, вместе со мной за час или в клубе — один раз и навсегда, где каждый месяц доводим до цифры один
-            участок работы.
-          </p>
-          <p className="ob-sub" data-m="reveal">
-            Для работы с контентом — <Link href="/products/kontent-za-vecher" className="ob-link">«Контент с ИИ за вечер» за 790 ₽</Link>.
-            {" "}PDF и папка для ChatGPT или Claude, выдача в @lyaminvaibot.
+            Гайд за {guide.priceLabel}, час консультации или клуб СИСТЕМА. Выбери формат под свою задачу.
           </p>
           <div className="ob-formats">
             <article className="ob-format" data-m="reveal">
-              <GuideCover className="ob-format-pic" />
+              <ContentGuideCover className="ob-format-pic" />
               <h3 className="ob-h3">Гайд «{guide.title}»</h3>
-              <p>Настроишь Claude под свою работу сам: файл гайда ведёт настройку по шагам.</p>
+              <p>37 страниц и папка для ChatGPT или Claude. Собери профиль голоса по своим текстам, план и черновики публикаций.</p>
               <ul className="ob-stack">
-                <li>11 готовых систем с командами: скиллы, база знаний, автоматизации, голос</li>
-                <li>AI-версия файла: Claude читает её и настраивает всё под тебя</li>
-                <li>Два трека: База без жаргона и Про</li>
-                <li>Приложение «Доступ из России»: оплата и запасной путь через API</li>
-                <li>Словарь терминов и каталог скиллов</li>
+                <li>Профиль голоса на основе твоих текстов</li>
+                <li>14 команд с примерами: идеи, сценарии, посты и редактура</li>
+                <li>Контент-план на 4 недели и сценарий серии роликов</li>
+                <li>ZIP с 12 файлами для проекта</li>
+                <li>Вариант «Всё в одном файле» для обычного чата</li>
               </ul>
               <div className="ob-format-foot">
                 <div>
                   <span className="ob-price">{guide.priceLabel}</span>
-                  <span className="ob-price-note">файл сразу после оплаты</span>
+                  <span className="ob-price-note">один платёж · PDF и ZIP</span>
                 </div>
-                <Link href="/products/guide" className="ob-btn">
-                  Открыть гайд
+                <Link href="/products/kontent-za-vecher" className="ob-btn">
+                  Посмотреть состав
                 </Link>
               </div>
             </article>
