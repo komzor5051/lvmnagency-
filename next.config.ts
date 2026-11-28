@@ -44,6 +44,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/products/kontent-za-vecher/receive",
+        headers: [
+          { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      {
         // RFC 8288 Link header: points agents at the llms.txt discovery doc.
         source: "/",
         headers: [

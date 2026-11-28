@@ -43,6 +43,7 @@
   .pr-cols { grid-template-columns: 1fr 1fr; gap: 64px; }
   .pr-list-cols { grid-template-columns: 1fr 1fr; column-gap: 48px; }
   .pr-grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .pr-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pr-split { grid-template-columns: 1fr 1.5fr; gap: 64px; align-items: start; }
 }
 

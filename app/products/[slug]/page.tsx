@@ -179,7 +179,7 @@ export default async function ProductPage({
                   </ul>
                 ) : null}
               </header>
-              <aside className="s-card pr-buy">
+              <aside className="s-card pr-buy" id={product.id === "kontent-za-vecher" ? "content-checkout" : undefined}>
                 <span className="s-small">Стоимость</span>
                 <p className="s-price" style={{ margin: 0 }}>{product.priceLabel}</p>
                 {extra?.deal ? <p className="s-deal" style={{ margin: 0 }}>{extra.deal}</p> : null}

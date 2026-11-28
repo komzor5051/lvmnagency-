@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import posthog from "posthog-js";
 import { classifyTraffic } from "@/lib/traffic-source";
 import { YM_COUNTER_ID } from "@/lib/metrika";
+import { CONTENT_RECEIVE_PATH } from "@/lib/content-order";
 
 const SESSION_KEY = "lvmn:traffic-source";
 
@@ -26,6 +27,7 @@ const SESSION_KEY = "lvmn:traffic-source";
  */
 export function TrafficSource() {
   useEffect(() => {
+    if (window.location.pathname === CONTENT_RECEIVE_PATH) return;
     let already: string | null = null;
     try {
       already = sessionStorage.getItem(SESSION_KEY);

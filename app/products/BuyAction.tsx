@@ -10,9 +10,12 @@ import { WaitlistForm } from "@/components/products/WaitlistForm";
 import { track } from "@/lib/analytics";
 import { CheckoutButton } from "@/components/checkout/CheckoutButton";
 import { LAVA_OFFERS } from "@/lib/lava-offers";
+import { ContentCheckout } from "@/components/checkout/ContentCheckout";
 
 export function BuyAction({ product }: { product: Product }) {
   const { buy } = product;
+
+  if (product.id === "kontent-za-vecher") return <ContentCheckout />;
 
   if (buy.kind === "lava-widget") {
     // lava.top embedded pay button — buyer pays without leaving the site.

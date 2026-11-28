@@ -4,6 +4,7 @@ import { useEffect, Suspense } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import Script from "next/script";
 import { YM_COUNTER_ID } from "@/lib/metrika";
+import { CONTENT_RECEIVE_PATH } from "@/lib/content-order";
 
 // App Router does client-side navigation (no full reload), so Metrika's initial
 // hit covers only the first page. Send a manual hit on every route change so
@@ -13,6 +14,7 @@ function MetrikaHits() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
+    if (pathname === CONTENT_RECEIVE_PATH) return;
     const ym = (window as unknown as { ym?: (...args: unknown[]) => void }).ym;
     if (!ym) return;
     const qs = searchParams.toString();
@@ -24,6 +26,8 @@ function MetrikaHits() {
 }
 
 export function YandexMetrika() {
+  const pathname = usePathname();
+  if (pathname === CONTENT_RECEIVE_PATH) return null;
   return (
     <>
       <Script id="yandex-metrika" strategy="afterInteractive">

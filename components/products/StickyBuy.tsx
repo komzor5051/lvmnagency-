@@ -17,6 +17,7 @@ type Props = {
 
 export function StickyBuy({ href, label, price, product }: Props) {
   const [show, setShow] = useState(false);
+  const contentProduct = product === "kontent-za-vecher";
 
   useEffect(() => {
     const targets = Array.from(document.querySelectorAll("[data-sticky-hide], footer"));
@@ -48,12 +49,12 @@ export function StickyBuy({ href, label, price, product }: Props) {
     <div className={`sb${show ? " is-on" : ""}`} aria-hidden={!show}>
       <p className="sb-price">{price}</p>
       <a
-        href={href}
-        target="_blank"
+        href={contentProduct ? "#content-checkout" : href}
+        target={contentProduct ? undefined : "_blank"}
         rel="noopener noreferrer"
         className="sb-btn"
         tabIndex={show ? 0 : -1}
-        onClick={() => track("checkout_redirect", { product, source: "sticky" })}
+        onClick={() => track(contentProduct ? "checkout_click" : "checkout_redirect", { product, source: "sticky" })}
       >
         {label}
       </a>

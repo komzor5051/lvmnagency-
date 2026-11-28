@@ -134,6 +134,10 @@ export default async function HomePage() {
             Самостоятельно за 590 ₽, вместе со мной за час или в клубе — один раз и навсегда, где каждый месяц доводим до цифры один
             участок работы.
           </p>
+          <p className="ob-sub" data-m="reveal">
+            Для работы с контентом — <Link href="/products/kontent-za-vecher" className="ob-link">«Контент с ИИ за вечер» за 790 ₽</Link>.
+            {" "}PDF и папка для ChatGPT или Claude, выдача в @lyaminvaibot.
+          </p>
           <div className="ob-formats">
             <article className="ob-format" data-m="reveal">
               <GuideCover className="ob-format-pic" />

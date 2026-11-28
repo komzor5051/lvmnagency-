@@ -10,11 +10,11 @@ const siteUrl = SITE_URL;
 
 // One catalogue entry per format, so an assistant asked "what does Влад Лямин
 // sell and for how much" can answer from a single page.
-// В линейке три формата (решение 11.10): клуб СИСТЕМА, гайд и консультация.
 // Клуб живёт на /system, поэтому в каталоге он отдельной плиткой systemTile.
 const products = [
   { ...systemTile, url: systemTile.href },
   { ...getProduct("guide")!, url: "/products/guide" },
+  { ...getProduct("kontent-za-vecher")!, url: "/products/kontent-za-vecher" },
   { ...getProduct("consultation")!, url: "/products/consultation" },
 ];
 
@@ -40,13 +40,13 @@ const catalogSchema = {
 };
 
 export const metadata: Metadata = {
-  title: "Продукты: клуб СИСТЕМА, гайд по Claude и консультация",
+  title: "Продукты: гайды по Claude и контенту, клуб СИСТЕМА, консультация",
   description:
-    "Три формата: клуб СИСТЕМА за 10 000 ₽ один раз (доступ навсегда), гайд «Claude как рабочий инструмент» за 590 ₽ и консультация 1:1 за 3850 ₽. Начать можно с любого.",
+    "Гайд по Claude за 590 ₽, «Контент с ИИ за вечер» за 790 ₽, клуб СИСТЕМА за 10 000 ₽ один раз и консультация 1:1 за 3850 ₽.",
   alternates: { canonical: `${siteUrl}/products` },
   openGraph: {
     title: "Продукты — Влад Лямин",
-    description: "Клуб СИСТЕМА, гайд по Claude за 590 ₽ и консультация 1:1 за 3850 ₽.",
+    description: "Гайд по Claude — 590 ₽, «Контент с ИИ за вечер» — 790 ₽, клуб СИСТЕМА и консультация 1:1.",
     type: "website",
     url: `${siteUrl}/products`,
     locale: "ru_RU",
@@ -58,6 +58,7 @@ export const metadata: Metadata = {
 const spreads = [
   { id: "system", type: "Клуб", href: "/system", cta: "Занять место", solid: true },
   { id: "guide", type: "Гайд", href: "/products/guide", cta: "Получить гайд", solid: true },
+  { id: "kontent-za-vecher", type: "PDF и папка", href: "/products/kontent-za-vecher", cta: "Посмотреть состав", solid: true },
   {
     id: "consultation",
     type: "1:1",
@@ -68,6 +69,13 @@ const spreads = [
 ] as const;
 
 const pick = [
+  {
+    tag: "Ведёшь свой контент",
+    title: "Контент с ИИ за вечер — 790 ₽",
+    text: "Профиль голоса, 14 команд и план на 4 недели. PDF и папка для ChatGPT или Claude приходят в @lyaminvaibot.",
+    href: "/products/kontent-za-vecher",
+    label: "К составу продукта",
+  },
   {
     tag: "Хочешь расти не один",
     title: "СИСТЕМА",
@@ -92,6 +100,7 @@ const pick = [
 ];
 
 const start = [
+  { title: "Собираешь контент в ChatGPT или Claude", text: "«Контент с ИИ за вечер»: PDF и папка за 790 ₽." },
   { title: "Хочешь расти вместе с людьми", text: `клуб СИСТЕМА, ${systemTile.priceLabel}, доступ навсегда.` },
   { title: "Не знаешь, с чего начать", text: "бери гайд за 590 ₽, это самый дешёвый способ проверить." },
   { title: "Есть конкретная задача", text: "час консультации, запускаем её на созвоне." },
@@ -100,7 +109,7 @@ const start = [
 const faq = [
   {
     title: "Как проходит оплата?",
-    body: "Всё оплачивается картой через lava.top. Гайд приходит сразу после оплаты. После оплаты клуба бот автоматически выдаёт доступ в канал и чат. После оплаты консультации пишешь мне в Telegram: согласуем время.",
+    body: "Всё оплачивается картой через lava.top. Гайд по Claude приходит после оплаты. «Контент с ИИ за вечер» выдаёт @lyaminvaibot: после подтверждения оплаты открой бота по кнопке на странице получения и нажми Start. После оплаты клуба бот выдаёт доступ в канал и чат. После оплаты консультации пишешь мне в Telegram: согласуем время.",
   },
   {
     title: "Что если задача окажется не твоей?",
@@ -136,7 +145,7 @@ export default function ProductsPage() {
 
         <section className="s-sec">
           <div className="pr-in">
-            <div className="pr-grid pr-grid--3" style={{ marginTop: 0 }}>
+            <div className="pr-grid pr-grid--2" style={{ marginTop: 0 }}>
               {spreads.map((cfg, i) => {
                 const product = cfg.id === "system" ? systemTile : getProduct(cfg.id)!;
                 return (
@@ -164,8 +173,8 @@ export default function ProductsPage() {
 
         <section className="s-sec">
           <div className="pr-in">
-            <h2 className="s-h2">Три <span className="s-kw">ситуации</span> и что брать в каждой</h2>
-            <div className="pr-grid pr-grid--3">
+            <h2 className="s-h2">Четыре <span className="s-kw">ситуации</span> и что брать в каждой</h2>
+            <div className="pr-grid pr-grid--2">
               {pick.map((item) => (
                 <div key={item.tag} className="s-card pr-pick">
                   <span className="s-small">{item.tag}</span>

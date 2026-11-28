@@ -191,7 +191,18 @@ TELEGRAM_BOT_TOKEN         # Telegram bot
 TELEGRAM_CHANNEL_ID        # Target channel
 CRON_SECRET                # cron endpoint auth (used by scripts/cron-runner.sh)
 BLOG_URL                   # https://vladlyamin.ru
+CONTENT_WEB_CHECKOUT_URL   # https://lvmn-leadbot-production-705f.up.railway.app
+CONTENT_WEB_CHECKOUT_SECRET # server-only shared secret, >=32 chars; same value in leadbot
 ```
+
+The 790 RUB content product lives at `/products/kontent-za-vecher`. Its checkout
+uses the site's server proxy, then Lava, then a verified Telegram claim. The
+receipt route `/products/kontent-za-vecher/receive` must remain noindex, without
+analytics or session replay, with full document navigation in and out. Recovery
+credentials live in the buyer's browser; missing credentials require support
+with a receipt, never a claim based only on an email address. `npm test` covers
+the proxy and order persistence. Production `npm start` binds to 127.0.0.1 so
+only nginx can supply the trusted `X-Real-IP` used by checkout rate limits.
 
 On Vercel these were managed in the dashboard; now they live in
 `/var/www/lvmn-site/.env.local` on the server. EXA_API_KEY on the VPS returns 403
