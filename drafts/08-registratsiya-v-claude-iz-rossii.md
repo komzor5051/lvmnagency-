@@ -1,12 +1,28 @@
 # Claude из России: регистрация, оплата и новый аккаунт после бана
 
+<div class="claude-access-guide">
+
 Россия не входит в список стран Claude. Поэтому для доступа из РФ приходится отдельно разбираться с подключением, регистрацией и оплатой. А после блокировки — ещё и с тем, что осталось в браузере и приложении.
 
-Ниже порядок действий: проверяем VPN или прокси → создаём Google и Claude → проверяем аккаунт 1–2 дня → оплачиваем → при необходимости переносим Claude Code на сервер. В конце — действия после бана и промпт для очистки устройства.
+<nav class="access-route" aria-label="Маршрут по статье">
+  <p class="access-eyebrow">Маршрут по статье</p>
+  <ol role="list">
+    <li><a href="#1-nastraivaem-podklyuchenie-do-vkhoda-v-claude"><span class="access-route__number" aria-hidden="true">01</span><span><strong>Подключение</strong><small>VPN или прокси</small></span></a></li>
+    <li><a href="#2-sozdaem-google-i-registriruem-claude"><span class="access-route__number" aria-hidden="true">02</span><span><strong>Регистрация</strong><small>Google и Claude</small></span></a></li>
+    <li><a href="#3-proveryaem-akkaunt-1-2-dnya-zatem-oplachivaem"><span class="access-route__number" aria-hidden="true">03</span><span><strong>Проверка и оплата</strong><small>1–2 дня до подписки</small></span></a></li>
+    <li><a href="#4-stavim-claude-code-na-zarubezhnyy-server"><span class="access-route__number" aria-hidden="true">04</span><span><strong>Claude Code на VPS</strong><small>При необходимости</small></span></a></li>
+    <li><a href="#5-esli-zabanili-sokhranyaem-rabotu-i-ochishchaem-lokalnuyu-sessiyu"><span class="access-route__number" aria-hidden="true">05</span><span><strong>После блокировки</strong><small>Работа и локальная сессия</small></span></a></li>
+    <li><a href="#6-kak-sozdat-novyy-akkaunt-claude-posle-bana-iz-rf"><span class="access-route__number" aria-hidden="true">06</span><span><strong>Новый аккаунт</strong><small>Порядок повторного входа</small></span></a></li>
+  </ol>
+</nav>
+
+<aside class="access-note access-note--intro">
 
 Доступ из РФ противоречит [региональным правилам Anthropic](https://www.anthropic.com/legal/supported-regions). Иностранный IP не отменяет это ограничение и риск блокировки.
 
 Ссылки и документация проверены 1 декабря 2026 года. Полный маршрут регистрации и оплаты из РФ для этой статьи не тестировался.
+
+</aside>
 
 ## 1. Настраиваем подключение до входа в Claude
 
@@ -25,13 +41,26 @@
 
 Для дальнейших входов сохрани одну настройку подключения. Это позволит не перенастраивать сеть каждый раз и понимать, что именно изменилось при ошибке. Доказанной формулы «один IP — никаких банов» нет.
 
+<aside class="access-note">
+
 **Проверь, что именно проходит через VPN.** Расширение Chrome обычно относится к браузеру. Claude Desktop и Claude Code могут выходить в сеть отдельно. Для приложения нужен настроенный маршрут на уровне системы либо самого клиента.
+
+</aside>
 
 ## 2. Создаём Google и регистрируем Claude
 
 Открой отдельный профиль браузера. В Chrome это меню профиля справа сверху → добавление профиля. Для разового входа подойдёт инкогнито, но отдельный профиль удобнее сохранить для дальнейшей работы.
 
 Проверь IP ещё раз уже в этом профиле. В частности, расширение прокси может быть отключено в инкогнито. Сам режим инкогнито [не скрывает подключение от сайта](https://support.google.com/chrome/answer/95464?hl=ru).
+
+<figure class="access-registration">
+  <p class="access-eyebrow">Телефонная проверка</p>
+  <ol role="list">
+    <li><a href="#sozdaem-google">Google<span>Google/Gmail в каталоге номеров</span></a><p>Если Google запросит телефон</p></li>
+    <li><a href="#sozdaem-claude">Claude<span>Claude в каталоге номеров</span></a><p>Отдельная проверка</p></li>
+  </ol>
+  <figcaption>Номер для активации Google не нужно считать автоматически подходящим для Claude: это отдельный сервис и отдельная проверка.</figcaption>
+</figure>
 
 ### Создаём Google
 
@@ -50,7 +79,7 @@
 
 Оставаясь в том же профиле и с тем же подключением, открой [claude.ai](https://claude.ai/). Выбери вход через Google и только что созданную учётную запись. Проверь адрес почты перед подтверждением.
 
-Затем пройди телефонную проверку Claude. У CyberYozh есть [отдельная страница номеров для Claude](https://app.cyberyozh.com/ru/reception-sms/virtual/claude/). Номер для активации Google не нужно считать автоматически подходящим для Claude: это отдельный сервис и отдельная проверка.
+Затем пройди телефонную проверку Claude. У CyberYozh есть [отдельная страница номеров для Claude](https://app.cyberyozh.com/ru/reception-sms/virtual/claude/).
 
 Порядок такой: выбрал Claude → выбрал страну и тип номера → проверил условия → получил номер → вставил его в Claude → получил SMS в «Моих номерах» → ввёл код.
 
@@ -62,9 +91,19 @@
 
 ## 3. Проверяем аккаунт 1–2 дня, затем оплачиваем
 
+<figure class="access-timeline">
+  <div class="access-timeline__duration"><span>1–2</span><span>дня на проверку</span></div>
+  <ol role="list">
+    <li><span>После регистрации</span><strong>Бесплатный чат</strong></li>
+    <li><span>До оплаты</span><strong>Повторный вход</strong></li>
+    <li><span>Затем</span><strong>Оплата подписки</strong></li>
+  </ol>
+  <figcaption>Смысл паузы — проверить доступ до оплаты.</figcaption>
+</figure>
+
 После регистрации начни с бесплатного чата. Проверь, что можешь выйти и снова войти через выбранное подключение, отправить запрос и получить ответ. Проверь доступ к почте и сохранённым способам восстановления.
 
-На это можно выделить 1–2 дня. Смысл паузы — проверить доступ до оплаты. Подтверждения, что аккаунт за это время «отлежится» и станет устойчивее к банам, нет. Платить за подписку, пока вход работает через раз, я бы не стал.
+На это можно выделить 1–2 дня. Подтверждения, что аккаунт за это время «отлежится» и станет устойчивее к банам, нет. Платить за подписку, пока вход работает через раз, я бы не стал.
 
 Для оплаты есть два варианта:
 
@@ -83,7 +122,16 @@
 
 Для примера можно взять сервер в Германии с Ubuntu 24.04 и минимум 4 ГБ памяти. [Требования Claude Code](https://code.claude.com/docs/en/setup) включают Ubuntu 20.04+, Debian 10+ и 4 ГБ RAM. До аренды проверь способ оплаты хостинга и наличие адреса для подключения.
 
-На сервер ставится клиент Claude Code. Сама модель остаётся у Anthropic. Вход в Claude через браузер на ноутбуке по-прежнему требует отдельной настройки подключения.
+<figure class="access-architecture">
+  <p class="access-eyebrow">Где работает Claude Code</p>
+  <ol class="access-network" role="list">
+    <li><strong>Ноутбук</strong><span>Терминал</span><span class="access-network__link" aria-label="подключение по SSH">SSH</span></li>
+    <li class="access-network__server"><strong>VPS</strong><span>Клиент Claude Code</span><span class="access-network__link" aria-label="запросы к Anthropic">Запросы</span></li>
+    <li><strong>Anthropic</strong><span>Модель</span></li>
+  </ol>
+  <figcaption>На сервер ставится клиент Claude Code. Сама модель остаётся у Anthropic.</figcaption>
+  <div class="access-browser"><span class="access-eyebrow">Отдельно: браузер на ноутбуке</span><p>Вход в Claude через браузер на ноутбуке по-прежнему требует отдельной настройки подключения.</p></div>
+</figure>
 
 В панели хостинга найди IP сервера и имя пользователя для SSH. Подключись из терминала, заменив `USER` и `SERVER_IP` своими значениями:
 
@@ -124,11 +172,21 @@ claude
 
 Затем выйди из старого аккаунта в браузере, Desktop и Claude Code. Для Claude Code используй выход из аккаунта в самом клиенте. Закрой приложение, прежде чем удалять его кеш.
 
-Если готовишь устройство к новой сессии, можно удалить cookies сайта Claude, кеш и сохранённую авторизацию соответствующего клиента. Рабочие файлы и инструкции сохрани отдельно. Не удаляй всю папку `.claude` без разбора.
+<figure class="access-cleanup">
+  <figcaption class="access-eyebrow">Границы очистки</figcaption>
+  <dl>
+    <div><dt>Сохрани</dt><dd>Рабочие файлы и инструкции сохрани отдельно. Не удаляй всю папку <code>.claude</code> без разбора.</dd></div>
+    <div><dt>На устройстве</dt><dd>Если готовишь устройство к новой сессии, можно удалить cookies сайта Claude, кеш и сохранённую авторизацию соответствующего клиента.</dd></div>
+    <div><dt>У Anthropic</dt><dd>Такая очистка касается твоего устройства. Она не удаляет сведения, уже отправленные Anthropic, и сама не меняет внешний IP.</dd></div>
+  </dl>
+</figure>
 
 ### Промпт для очистки устройства
 
 Вставь этот запрос в доступного агента с доступом к компьютеру. Он сначала покажет, что нашёл, затем выполнит согласованную очистку. Обычный чат сможет только написать инструкцию.
+
+<details class="access-prompt">
+  <summary><span>Показать полный текст промпта</span><span class="access-prompt__toggle" aria-hidden="true">+</span></summary>
 
 ```text
 Помоги убрать локальную сессию Claude с моего устройства перед новым входом.
@@ -157,7 +215,9 @@ claude
 Не утверждай, что удалена история на серверах Anthropic или снят бан.
 ```
 
-Такая очистка касается твоего устройства. Она не удаляет сведения, уже отправленные Anthropic, и сама не меняет внешний IP. [Политика хранения Anthropic](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data) отдельно описывает серверные данные. Поэтому обещать «промпт сотрёт все следы и отвяжет устройство» нельзя.
+</details>
+
+[Политика хранения Anthropic](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data) отдельно описывает серверные данные. Поэтому обещать «промпт сотрёт все следы и отвяжет устройство» нельзя.
 
 ## 6. Как создать новый аккаунт Claude после бана из РФ
 
@@ -173,3 +233,5 @@ claude
 8) В Claude Code на сервере выйди из старой учётной записи и авторизуйся в новой. Перед работой проверь выбранный аккаунт.
 
 Новая регистрация не переносит старую подписку, переписки и проекты. Рабочие инструкции, документы и код держи отдельными файлами. Сохранённая у тебя копия остаётся доступной при потере аккаунта.
+
+</div>

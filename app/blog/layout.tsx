@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./blog.css";
+import "./claude-access.css";
 
 export const metadata: Metadata = {
   title: "Блог Влада Лямина — AI для фаундеров",

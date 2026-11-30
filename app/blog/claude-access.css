@@ -1,0 +1,426 @@
+/* Editorial figures for the Claude access article. All styles stay in its wrapper. */
+.claude-access-guide {
+  --access-rule: color-mix(in srgb, var(--s-ink) 22%, transparent);
+  min-width: 0;
+}
+
+.prose.blog-prose .claude-access-guide > p:first-child {
+  font-size: 1.13em;
+  line-height: 1.55;
+  color: var(--s-ink);
+}
+
+.prose.blog-prose .claude-access-guide > h2 {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--access-rule);
+  margin-top: 3.5rem;
+  text-wrap: balance;
+}
+
+.prose.blog-prose .claude-access-guide .access-eyebrow {
+  margin: 0 0 1rem;
+  color: var(--s-muted);
+  font: 500 12px/1.4 var(--s-body);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.prose.blog-prose .claude-access-guide figure {
+  margin: 2rem 0;
+}
+
+.prose.blog-prose .claude-access-guide figcaption {
+  margin-top: 1rem;
+  color: var(--s-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.claude-access-guide :where(a, summary, button):focus-visible {
+  outline: 2px solid var(--s-signal);
+  outline-offset: 5px;
+}
+
+/* Route: open rows, with a quiet second line rather than six boxed cards. */
+.prose.blog-prose .claude-access-guide .access-route { margin: 2.25rem 0; }
+.prose.blog-prose .claude-access-guide .access-route ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1.25rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.prose.blog-prose .claude-access-guide .access-route li {
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--access-rule);
+}
+.prose.blog-prose .claude-access-guide .access-route a {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-height: 108px;
+  padding: 1rem 0;
+  text-decoration: none;
+  hyphens: none;
+}
+.claude-access-guide .access-route__number {
+  flex: 0 0 auto;
+  color: var(--s-signal);
+  font: 500 1.65rem/1.05 var(--s-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+}
+.prose.blog-prose .claude-access-guide .access-route strong {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.claude-access-guide .access-route small {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--s-muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+.prose.blog-prose .claude-access-guide .access-route a:hover strong {
+  color: var(--s-signal);
+}
+
+/* Existing caveats are set apart without introducing another panel. */
+.prose.blog-prose .claude-access-guide .access-note {
+  margin: 1.75rem 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 2px solid var(--s-signal);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.prose.blog-prose .claude-access-guide .access-note p { margin: 0; }
+.prose.blog-prose .claude-access-guide .access-note p + p { margin-top: 0.75rem; }
+.prose.blog-prose .claude-access-guide .access-note--intro {
+  border-color: var(--access-rule);
+}
+.prose.blog-prose .claude-access-guide .access-note--intro p { color: var(--s-muted); }
+
+/* Registration: two distinct services and their own phone checks. */
+.prose.blog-prose .claude-access-guide .access-registration ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.prose.blog-prose .claude-access-guide .access-registration li {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  margin: 0;
+  border-top: 1px solid var(--access-rule);
+}
+.prose.blog-prose .claude-access-guide .access-registration li:last-child {
+  border-bottom: 1px solid var(--access-rule);
+}
+.prose.blog-prose .claude-access-guide .access-registration a {
+  font: 600 1.65rem/1.2 var(--s-display);
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+.prose.blog-prose .claude-access-guide .access-registration a:hover {
+  color: var(--s-signal);
+}
+.claude-access-guide .access-registration a span {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--s-muted);
+  font: 400 0.8125rem/1.4 var(--s-body);
+  letter-spacing: 0;
+}
+.prose.blog-prose .claude-access-guide .access-registration li p {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--s-signal);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* A waiting period is a practical check, not an account-age guarantee. */
+.prose.blog-prose .claude-access-guide .access-timeline {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem 1.75rem;
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--access-rule);
+}
+.claude-access-guide .access-timeline__duration { grid-row: 1 / span 2; }
+.claude-access-guide .access-timeline__duration > span:first-child {
+  display: block;
+  color: var(--s-signal);
+  font: 500 4.5rem/0.95 var(--s-display);
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+}
+.claude-access-guide .access-timeline__duration > span:last-child {
+  display: block;
+  margin-top: 0.6rem;
+  color: var(--s-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.prose.blog-prose .claude-access-guide .access-timeline ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0 0;
+}
+.prose.blog-prose .claude-access-guide .access-timeline li {
+  position: relative;
+  border-top: 1px solid var(--access-rule);
+  margin: 0;
+  padding: 1rem 0.75rem 0 0;
+}
+.claude-access-guide .access-timeline li::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--s-signal);
+  background: var(--s-bg);
+}
+.claude-access-guide .access-timeline li > span {
+  display: block;
+  color: var(--s-muted);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+.prose.blog-prose .claude-access-guide .access-timeline li strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.prose.blog-prose .claude-access-guide .access-timeline figcaption {
+  grid-column: 2;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+/* The SSH route and the browser login are deliberately separate lines. */
+.prose.blog-prose .claude-access-guide .access-architecture {
+  padding: 1.5rem;
+  background: var(--s-soft);
+  border-top: 2px solid var(--s-signal);
+}
+.prose.blog-prose .claude-access-guide .access-network {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  list-style: none;
+  margin: 1.75rem 0 1.5rem;
+  padding: 0;
+}
+.prose.blog-prose .claude-access-guide .access-network li {
+  position: relative;
+  padding: 0 0 2.3rem;
+  margin: 0;
+}
+.prose.blog-prose .claude-access-guide .access-network strong {
+  display: block;
+  font: 600 1.5rem/1.2 var(--s-display);
+  letter-spacing: -0.03em;
+}
+.prose.blog-prose .claude-access-guide .access-network__server strong {
+  color: var(--s-signal);
+}
+.claude-access-guide .access-network li > span:not(.access-network__link) {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--s-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.claude-access-guide .access-network__link {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(100% + 0.75rem);
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--access-rule);
+  color: var(--s-muted);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+.claude-access-guide .access-network__link::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  right: 0;
+  width: 5px;
+  height: 5px;
+  border-top: 1px solid var(--s-signal);
+  border-right: 1px solid var(--s-signal);
+  transform: rotate(45deg);
+}
+.claude-access-guide .access-browser {
+  padding-top: 1.25rem;
+  margin-top: 1.25rem;
+  border-top: 1px dashed var(--access-rule);
+}
+.prose.blog-prose .claude-access-guide .access-browser .access-eyebrow {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.6875rem;
+}
+.prose.blog-prose .claude-access-guide .access-browser p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+/* The preserved work, local session and server data have separate scopes. */
+.prose.blog-prose .claude-access-guide .access-cleanup > figcaption { margin: 0 0 1rem; }
+.prose.blog-prose .claude-access-guide .access-cleanup dl { margin: 0; }
+.claude-access-guide .access-cleanup dl > div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--access-rule);
+}
+.claude-access-guide .access-cleanup dl > div:last-child {
+  border-bottom: 1px solid var(--access-rule);
+}
+.prose.blog-prose .claude-access-guide .access-cleanup dt {
+  margin: 0;
+  color: var(--s-ink);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  font-weight: 600;
+}
+.prose.blog-prose .claude-access-guide .access-cleanup dl > div:first-child dt {
+  color: var(--s-signal);
+}
+.prose.blog-prose .claude-access-guide .access-cleanup dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* All four existing copy controls have their own space above the text. */
+.prose.blog-prose .claude-access-guide pre {
+  padding: 3.25rem 1.25rem 1.25rem;
+  border: 1px solid var(--access-rule);
+  border-radius: 0;
+}
+.prose.blog-prose .claude-access-guide pre code {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 400;
+}
+.claude-access-guide .blog-copy {
+  top: 0.5rem;
+  right: 0.5rem;
+  min-height: 36px;
+  border-radius: 0;
+}
+.prose.blog-prose .claude-access-guide .access-prompt {
+  margin: 1.75rem 0;
+  border-block: 1px solid var(--access-rule);
+}
+.claude-access-guide .access-prompt summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  padding: 1rem 0;
+  color: var(--s-ink);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.claude-access-guide .access-prompt summary::-webkit-details-marker { display: none; }
+.claude-access-guide .access-prompt summary::marker { content: ""; }
+.claude-access-guide .access-prompt__toggle {
+  flex: 0 0 1.5rem;
+  color: var(--s-signal);
+  font: 400 1.75rem/1 var(--s-body);
+  text-align: center;
+  transition: transform 160ms ease;
+}
+.claude-access-guide .access-prompt[open] .access-prompt__toggle { transform: rotate(45deg); }
+.prose.blog-prose .claude-access-guide .access-prompt pre {
+  margin: 0 0 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.prose.blog-prose .claude-access-guide .access-prompt pre code {
+  font-family: var(--s-body);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  white-space: inherit;
+  hyphens: none;
+}
+
+@media (max-width: 640px) {
+  .prose.blog-prose .claude-access-guide > h2 { margin-top: 2.75rem; padding-top: 1.35rem; }
+  .prose.blog-prose .claude-access-guide .access-route ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+  .prose.blog-prose .claude-access-guide .access-route a { min-height: 112px; }
+  .prose.blog-prose .claude-access-guide .access-route strong { font-size: 0.8125rem; }
+  .claude-access-guide .access-route__number { font-size: 1.4rem; }
+  .prose.blog-prose .claude-access-guide .access-registration li { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .prose.blog-prose .claude-access-guide .access-registration a { font-size: 1.45rem; }
+  .prose.blog-prose .claude-access-guide .access-registration li p { font-size: 0.8125rem; padding-left: 0.75rem; }
+  .prose.blog-prose .claude-access-guide .access-timeline { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .claude-access-guide .access-timeline__duration { display: flex; align-items: baseline; gap: 1rem; grid-row: auto; }
+  .claude-access-guide .access-timeline__duration > span:first-child { font-size: 4rem; }
+  .prose.blog-prose .claude-access-guide .access-timeline figcaption { grid-column: 1; }
+  .prose.blog-prose .claude-access-guide .access-timeline li strong { font-size: 0.8125rem; }
+  .prose.blog-prose .claude-access-guide .access-architecture { padding: 1.25rem; }
+  .prose.blog-prose .claude-access-guide .access-network { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 1.5rem 0; }
+  .prose.blog-prose .claude-access-guide .access-network li { padding: 0 0 3.4rem 1.35rem; }
+  .prose.blog-prose .claude-access-guide .access-network li:last-child { padding-bottom: 0; }
+  .claude-access-guide .access-network li::before {
+    content: "";
+    position: absolute;
+    top: 0.55rem;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background: var(--s-signal);
+  }
+  .claude-access-guide .access-network__link {
+    top: 2.1rem;
+    bottom: 0.5rem;
+    left: 2px;
+    width: auto;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 0 0.25rem 1.15rem;
+    border-bottom: 0;
+    border-left: 1px solid var(--access-rule);
+  }
+  .claude-access-guide .access-network__link::after {
+    top: auto;
+    bottom: 0;
+    right: auto;
+    left: -3px;
+    transform: rotate(135deg);
+  }
+  .claude-access-guide .access-cleanup dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+  .prose.blog-prose .claude-access-guide .access-cleanup dt { font-size: 0.8125rem; }
+  .prose.blog-prose .claude-access-guide .access-cleanup dd { font-size: 0.875rem; }
+  .prose.blog-prose .claude-access-guide pre { padding-inline: 1rem; font-size: 0.8125rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .claude-access-guide .access-prompt__toggle { transition: none; }
+}
