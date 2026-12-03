@@ -29,13 +29,19 @@ function post(slug: string, overrides: Partial<BlogPost> = {}): BlogPost {
   };
 }
 
-async function fixture(t: TestContext, database: BlogPost[], existing?: string) {
+async function fixture(t: TestContext, database: BlogPost[], existing?: string, editorial?: string) {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), "export-posts-test-"));
   t.after(() => fs.rm(directory, { recursive: true, force: true }));
   const snapshotPath = path.join(directory, "data/posts-snapshot.json");
-  if (existing !== undefined) {
+  const editorialPath = path.join(directory, "data/editorial-posts.json");
+  if (existing !== undefined || editorial !== undefined) {
     await fs.mkdir(path.dirname(snapshotPath));
+  }
+  if (existing !== undefined) {
     await fs.writeFile(snapshotPath, existing);
+  }
+  if (editorial !== undefined) {
+    await fs.writeFile(editorialPath, editorial);
   }
 
   const requests: { method: string | undefined; url: URL }[] = [];
@@ -62,6 +68,7 @@ async function fixture(t: TestContext, database: BlogPost[], existing?: string) 
 
   return {
     snapshotPath,
+    editorialPath,
     async run() {
       // An empty temporary cwd prevents dotenv from reading project secrets.
       // Deliberately do not inherit the parent's environment or Node preload flags.
@@ -154,3 +161,52 @@ test("export creates a snapshot when no previous snapshot exists", async (t) => 
   assert.deepEqual(JSON.parse(await fs.readFile(f.snapshotPath, "utf8")), [newest, older]);
   assert.deepEqual(await fs.readdir(path.dirname(f.snapshotPath)), ["posts-snapshot.json"]);
 });
+
+test("canonical editorial records survive a stale unflagged snapshot and keep newer DB articles first", async (t) => {
+  const stale = post("claude-access", { published_at: "2026-09-22T10:00:00Z" });
+  const staleSnapshot = post(stale.slug, {
+    title: "Old snapshot title without override flag",
+    published_at: "2026-09-22T10:00:00Z",
+  });
+  const canonical = post(stale.slug, {
+    title: "Approved canonical title",
+    meta_desc: "Approved canonical description",
+    content_md: "Approved complete canonical Markdown",
+    content_html: "<p>Approved complete canonical HTML</p>",
+    cover_image: "/images/canonical-cover.webp",
+    tags: ["Claude", "Account access"],
+    cta_url: "/products/canonical-guide",
+    published_at: "2026-12-02T10:00:00Z",
+  });
+  const newest = post("new-database-article", { published_at: "2026-12-03T10:00:00Z" });
+  const rawEditorial = JSON.stringify([canonical], null, 2);
+  const f = await fixture(t, [stale, newest], JSON.stringify([staleSnapshot]), rawEditorial);
+
+  const result = await f.run();
+  assert.equal(result.code, 0, result.stderr);
+  assert.deepEqual(JSON.parse(await fs.readFile(f.snapshotPath, "utf8")), [newest, canonical]);
+  assert.equal(await fs.readFile(f.editorialPath, "utf8"), rawEditorial);
+  assert.deepEqual(await fs.readdir(path.dirname(f.snapshotPath)), [
+    "editorial-posts.json", "posts-snapshot.json",
+  ]);
+});
+
+for (const [label, rawEditorial] of [
+  ["malformed JSON", '[\n  {"slug": "canonical-article",\n'],
+  ["non-array JSON", '{"slug":"canonical-article"}\n'],
+] as const) {
+  test(`export refuses canonical ${label} without changing existing snapshot bytes`, async (t) => {
+    const existing = JSON.stringify([post("snapshot-article")], null, 2) + "\n";
+    const f = await fixture(t, [post("database-article")], existing, rawEditorial);
+    const before = await fs.readFile(f.snapshotPath);
+
+    const result = await f.run();
+    assert.notEqual(result.code, 0);
+    assert.match(result.stderr, label === "malformed JSON" ? /SyntaxError/ : /must be an array/i);
+    assert.deepEqual(await fs.readFile(f.snapshotPath), before);
+    assert.equal(await fs.readFile(f.editorialPath, "utf8"), rawEditorial);
+    assert.deepEqual(await fs.readdir(path.dirname(f.snapshotPath)), [
+      "editorial-posts.json", "posts-snapshot.json",
+    ]);
+  });
+}

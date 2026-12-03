@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { supabase } from "@/lib/supabase";
 import { mergePostSources } from "@/lib/post-sources";
+import editorialPosts from "@/data/editorial-posts.json";
 
 // Supabase availability on the Timeweb VPS varies. Merge its response with the
 // deployed snapshot; explicitly reviewed local edits take precedence even when
@@ -54,7 +55,7 @@ export async function getPublishedPosts(): Promise<BlogPost[]> {
     // network unreachable / timeout — fall through to snapshot
   }
   const snapshot = await loadSnapshot();
-  posts = mergePostSources(posts, snapshot).filter((post) => post.status === "published");
+  posts = mergePostSources(posts, snapshot, editorialPosts).filter((post) => post.status === "published");
   cachedPosts = { at: Date.now(), posts };
   return posts;
 }

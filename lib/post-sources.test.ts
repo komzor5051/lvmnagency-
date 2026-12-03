@@ -44,6 +44,16 @@ test("export and reload cycles retain the override and snapshot-only articles", 
   assert.deepEqual(exported.find((post) => post.slug === slug), reviewed);
 });
 
+test("canonical editorial content survives an automated snapshot replacement without override metadata", () => {
+  const automatedSnapshot = [stale, snapshot[1]];
+  const newArticle = { ...stale, slug: "newly-published", published_at: "2026-12-03T02:26:26.466Z" };
+  const canonical = { ...reviewed, editorial_override: undefined };
+  const result = mergePostSources([newArticle, stale], automatedSnapshot, [canonical]);
+  assert.equal(result[0].slug, newArticle.slug);
+  assert.deepEqual(result[1], canonical);
+  assert.equal(result.filter((post) => post.slug === slug).length, 1);
+});
+
 test("unmarked posts still use DB updates and new DB posts are included", () => {
   const local = { slug: "ordinary", status: "published", published_at: "2026-11-01", title: "Old" };
   const remote = { ...local, title: "Updated" };

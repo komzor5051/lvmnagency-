@@ -31,7 +31,14 @@ async function run() {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
   }
   if (!Array.isArray(snapshot)) throw new Error("Existing snapshot must be an array — refusing to overwrite it");
-  const merged = mergePostSources(posts as BlogPost[], snapshot);
+  let editorial: BlogPost[] = [];
+  try {
+    editorial = JSON.parse(await fs.readFile(path.join(outDir, "editorial-posts.json"), "utf8")) as BlogPost[];
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+  }
+  if (!Array.isArray(editorial)) throw new Error("Editorial posts must be an array — refusing to overwrite the snapshot");
+  const merged = mergePostSources(posts as BlogPost[], snapshot, editorial);
   const temporary = `${outFile}.tmp`;
   await fs.writeFile(temporary, JSON.stringify(merged, null, 1), "utf8");
   await fs.rename(temporary, outFile);
