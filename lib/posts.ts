@@ -1,11 +1,11 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { supabase } from "@/lib/supabase";
+import { mergePostSources } from "@/lib/post-sources";
 
-// The Timeweb VPS cannot reach *.supabase.co (TCP block on the DC's IP range),
-// so every server-side read goes through this layer: try Supabase with a hard
-// timeout, fall back to data/posts-snapshot.json shipped with each deploy
-// (regenerate with `npx tsx scripts/export-posts.ts` before rsync).
+// Supabase availability on the Timeweb VPS varies. Merge its response with the
+// deployed snapshot; explicitly reviewed local edits take precedence even when
+// Supabase (or its fetch cache) returns an older version of the same article.
 
 export interface BlogPost {
   id: string;
@@ -19,6 +19,7 @@ export interface BlogPost {
   cta_url: string | null;
   status: string;
   published_at: string;
+  editorial_override?: boolean;
 }
 
 const SNAPSHOT_PATH = path.join(process.cwd(), "data", "posts-snapshot.json");
@@ -52,14 +53,8 @@ export async function getPublishedPosts(): Promise<BlogPost[]> {
   } catch {
     // network unreachable / timeout — fall through to snapshot
   }
-  // Union with the snapshot, not fallback-only: articles added straight to the
-  // snapshot never reach Supabase, and Next's fetch cache can replay an old
-  // Supabase response at build time — then those articles silently vanish from
-  // the sitemap and the blog index.
   const snapshot = await loadSnapshot();
-  const known = new Set(posts.map((p) => p.slug));
-  posts = [...posts, ...snapshot.filter((p) => !known.has(p.slug) && p.status === "published")]
-    .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
+  posts = mergePostSources(posts, snapshot).filter((post) => post.status === "published");
   cachedPosts = { at: Date.now(), posts };
   return posts;
 }

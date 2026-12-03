@@ -1,9 +1,10 @@
 import { config } from "dotenv";
+import { mergePostSources } from "../lib/post-sources";
+import type { BlogPost } from "../lib/posts";
 config({ path: ".env.local" });
 
-// Exports all published posts to data/posts-snapshot.json.
-// The VPS cannot reach Supabase, so the site falls back to this snapshot
-// (see lib/posts.ts). Run before every deploy:
+// Exports published DB posts while preserving snapshot-only articles and local
+// editorial overrides, including unpublished overrides. Run before every deploy:
 //   npx tsx scripts/export-posts.ts
 
 async function run() {
@@ -23,8 +24,18 @@ async function run() {
   const outDir = path.join(process.cwd(), "data");
   await fs.mkdir(outDir, { recursive: true });
   const outFile = path.join(outDir, "posts-snapshot.json");
-  await fs.writeFile(outFile, JSON.stringify(posts, null, 1), "utf8");
-  console.log(`Snapshot written: ${outFile} (${posts.length} posts)`);
+  let snapshot: BlogPost[] = [];
+  try {
+    snapshot = JSON.parse(await fs.readFile(outFile, "utf8")) as BlogPost[];
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+  }
+  if (!Array.isArray(snapshot)) throw new Error("Existing snapshot must be an array — refusing to overwrite it");
+  const merged = mergePostSources(posts as BlogPost[], snapshot);
+  const temporary = `${outFile}.tmp`;
+  await fs.writeFile(temporary, JSON.stringify(merged, null, 1), "utf8");
+  await fs.rename(temporary, outFile);
+  console.log(`Snapshot written: ${outFile} (${merged.length} posts)`);
 }
 
 run().catch((e) => {
