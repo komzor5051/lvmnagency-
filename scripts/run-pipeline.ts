@@ -54,7 +54,11 @@ async function run() {
   console.log(`   Image placeholders found: ${placeholders}`);
 
   console.log("4. Editing (4 passes)...");
-  const edited = await runAllEditors(draft);
+  const reference = [
+    topic.research_md ?? "",
+    ...sources.map((s: { title: string; url: string; summary: string }) => `[${s.title}](${s.url}): ${s.summary}`),
+  ].filter(Boolean).join("\n\n");
+  const edited = await runAllEditors(draft, reference);
   console.log(`   Edited: ${edited.length} chars`);
 
   const placeholdersAfterEdit = (edited.match(/!\[IMG:/g) || []).length;

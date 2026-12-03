@@ -97,9 +97,16 @@ ${IMAGE_PRESERVATION}
 
 export async function editArticle(
   content: string,
-  role: EditorRole
+  role: EditorRole,
+  reference?: string
 ): Promise<string> {
-  const prompt = `${EDITOR_PROMPTS[role]}
+  // Without the material the fact-checker judges by its own training data and
+  // deletes anything newer than it, e.g. a product launched last month.
+  const refBlock =
+    role === "factcheck" && reference
+      ? `\n\nМАТЕРИАЛ, ПО КОТОРОМУ НАПИСАНА СТАТЬЯ. Сверяй факты с ним, а не со своими знаниями: всё, что в нём подтверждено (названия продуктов, фич, цены, даты), оставляй как есть, даже если тебе это незнакомо. Убирай только то, чего нет ни в материале, ни в источниках.\n--- МАТЕРИАЛ ---\n${reference.slice(0, 20_000)}\n--- КОНЕЦ МАТЕРИАЛА ---`
+      : "";
+  const prompt = `${EDITOR_PROMPTS[role]}${refBlock}
 
 --- СТАТЬЯ ---
 ${content}
@@ -108,7 +115,7 @@ ${content}
   return generateFlash(prompt);
 }
 
-export async function runAllEditors(content: string): Promise<string> {
+export async function runAllEditors(content: string, reference?: string): Promise<string> {
   // Extract image placeholders before editing — LLMs often remove them despite instructions
   const imgRegex = /!\[IMG:\s*.+?\]\(placeholder\)/g;
   const imgPlaceholders = content.match(imgRegex) ?? [];
@@ -116,7 +123,7 @@ export async function runAllEditors(content: string): Promise<string> {
   const roles: EditorRole[] = ["structure", "coherence", "anti-slop", "factcheck"];
   let result = content;
   for (const role of roles) {
-    result = await editArticle(result, role);
+    result = await editArticle(result, role, reference);
   }
 
   // Re-insert lost placeholders after H2 headings
