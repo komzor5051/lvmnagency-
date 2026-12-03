@@ -34,6 +34,9 @@ jobs:
       EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+      # OpenRouter account is gone (401), so text goes to Google AI Studio directly
+      # and articles ship without images. Remove once OPENROUTER_API_KEY works again.
+      LLM_PROVIDER: gemini
       NEXT_PUBLIC_SITE_URL: https://vladlyamin.ru
       BLOG_URL: https://vladlyamin.ru
     steps:
