@@ -20,6 +20,17 @@ export class DuplicateArticleError extends Error {
   }
 }
 
+async function loadSnapshotTitles(): Promise<{ title: string; slug: string }[]> {
+  try {
+    const fs = await import("node:fs/promises");
+    const path = await import("node:path");
+    const raw = await fs.readFile(path.join(process.cwd(), "data", "posts-snapshot.json"), "utf8");
+    return (JSON.parse(raw) as { title: string; slug: string }[]).map(({ title, slug }) => ({ title, slug }));
+  } catch {
+    return [];
+  }
+}
+
 export async function publishPost(input: PublishInput): Promise<string> {
   // Shorten title if > 55 chars (SEO best practice)
   let title = input.title;
@@ -38,10 +49,13 @@ export async function publishPost(input: PublishInput): Promise<string> {
   // Refuse to publish a rewording of something already live. Suffixing the
   // slug (below) only ever hid this: it produced -2/-3/-4 twins for identical
   // titles, and did nothing at all when the wording differed slightly.
-  const { data: published } = await supabase
+  const { data: fromDb } = await supabase
     .from("lvmn_blog_posts")
     .select("title, slug")
     .eq("status", "published");
+  // Articles added straight to the live snapshot never reach Supabase; the
+  // GitHub pipeline pulls that snapshot first, so check against it too.
+  const published = [...(fromDb ?? []), ...(await loadSnapshotTitles())];
 
   const clash = findDuplicate(title, (published ?? []).map((p) => p.title).filter(Boolean));
   if (clash) {
@@ -52,13 +66,14 @@ export async function publishPost(input: PublishInput): Promise<string> {
   // 80 chars). Suffix those so a collision doesn't crash the run.
   const baseSlug = slugify(title);
   let slug = baseSlug;
+  const snapshotSlugs = new Set(published.map((p) => p.slug));
   for (let n = 2; ; n++) {
     const { data: clash } = await supabase
       .from("lvmn_blog_posts")
       .select("id")
       .eq("slug", slug)
       .maybeSingle();
-    if (!clash) break;
+    if (!clash && !snapshotSlugs.has(slug)) break;
     slug = `${baseSlug}-${n}`;
   }
   // Cross-links to invented slugs are the single largest source of 404s on the

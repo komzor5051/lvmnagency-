@@ -1,9 +1,12 @@
 # Daily blog pipeline. Runs on GitHub's non-RU runners because the Timeweb VPS
-# cannot reach api.exa.ai or *.supabase.co (see CLAUDE.md, Deployment section).
-#   1. refills the topic queue when it runs low (Exa + Gemini)
-#   2. generates and publishes one article to Supabase
-#   3. exports the posts snapshot and ships it to the VPS
-#      (the live site reads data/posts-snapshot.json — lib/posts.ts fallback)
+# cannot reach api.exa.ai, *.supabase.co or openrouter.ai (geo blocks).
+#   1. pulls the live posts snapshot from the VPS (it holds articles that
+#      exist only there — never overwrite it with a plain Supabase export)
+#   2. refills the topic queue when it runs low (Exa + Gemini via OpenRouter)
+#   3. generates and publishes one article to Supabase
+#   4. merges new Supabase posts into the snapshot, mirrors their images to
+#      /var/www/static/blog-images on the VPS and ships the snapshot back
+#   5. announces new articles in Telegram (skipped while the bot secrets are unset)
 name: blog-pipeline
 
 on:
@@ -15,6 +18,10 @@ concurrency:
   group: blog-pipeline
   cancel-in-progress: false
 
+env:
+  VPS: root@5.42.111.39
+  SITE_DIR: /var/www/lvmn-site
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -22,8 +29,12 @@ jobs:
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
       EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+      NEXT_PUBLIC_SITE_URL: https://vladlyamin.ru
       BLOG_URL: https://vladlyamin.ru
     steps:
       - uses: actions/checkout@v4
@@ -35,16 +46,7 @@ jobs:
 
       - run: npm ci
 
-      - name: Mine topics if queue is low
-        run: npx tsx scripts/mine-topics.ts --if-low
-
-      - name: Generate and publish article
-        run: npx tsx scripts/run-pipeline.ts
-
-      - name: Export posts snapshot
-        run: npx tsx scripts/export-posts.ts
-
-      - name: Deploy snapshot to VPS
+      - name: SSH access to VPS
         env:
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
         run: |
@@ -52,4 +54,37 @@ jobs:
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           echo "5.42.111.39 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGQulEXaiYZwgc6ugq+FqXAvXhxzEHN9h3m1QjKzM9sq" >> ~/.ssh/known_hosts
-          scp data/posts-snapshot.json root@5.42.111.39:/var/www/lvmn-site/data/posts-snapshot.json
+
+      - name: Pull live snapshot from VPS
+        run: scp "$VPS:$SITE_DIR/data/posts-snapshot.json" data/posts-snapshot.json
+
+      - name: Mine topics if queue is low
+        run: npx tsx scripts/mine-topics.ts --if-low
+
+      - name: Generate and publish article
+        run: npx tsx scripts/run-pipeline.ts
+
+      - name: Merge new posts into snapshot and mirror images
+        run: npx tsx scripts/sync-snapshot.ts
+
+      - name: Ship images and snapshot to VPS
+        run: |
+          if [ -d mirror/blog-images ]; then
+            ssh "$VPS" 'mkdir -p /var/www/static/blog-images'
+            rsync -a mirror/blog-images/ "$VPS:/var/www/static/blog-images/"
+          fi
+          scp data/posts-snapshot.json "$VPS:$SITE_DIR/data/posts-snapshot.json.new"
+          ssh "$VPS" "cp $SITE_DIR/data/posts-snapshot.json /root/posts-snapshot.prev.json && mv $SITE_DIR/data/posts-snapshot.json.new $SITE_DIR/data/posts-snapshot.json"
+
+      - name: Wait until new articles are live
+        run: |
+          for slug in $(cat new-slugs.txt); do
+            for i in $(seq 1 12); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 "$BLOG_URL/blog/$slug")
+              [ "$code" = 200 ] && echo "live: $slug" && break
+              sleep 15
+            done
+          done
+
+      - name: Announce in Telegram
+        run: npx tsx scripts/announce-new.ts
