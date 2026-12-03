@@ -7,7 +7,7 @@
   <array>
     <string>/bin/zsh</string>
     <string>-c</string>
-    <string>exec "$HOME/lvmn-site-jobs/scripts/launchd/run-mac-images.sh"</string>
+    <string>cd "$HOME/lvmn-site-jobs" &amp;&amp; /usr/bin/git fetch -q origin &amp;&amp; /usr/bin/git checkout -q --detach origin/main &amp;&amp; exec ./scripts/launchd/run-mac-images.sh</string>
   </array>
   <!-- Local time. The GitHub run is 05:00 UTC; two slots so a sleeping Mac catches up. Missed slots fire on wake. -->
   <key>StartCalendarInterval</key>
