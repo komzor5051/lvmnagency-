@@ -100,7 +100,7 @@ Since 2026-12-03 the OpenRouter key is dead (401), so the workflow sets
 left as `<!-- IMG: ... -->` markers and drawn later on Влад's Mac by
 `scripts/mac-images.ts` through Codex CLI (`image_gen` on his ChatGPT plan, no
 API key), launchd `ru.vladlyamin.blog-images` at 13:00 and 20:00 local, from a
-detached worktree `~/lvmn-site-jobs` on origin/main (log
+standalone clone `~/lvmn-site-jobs` detached on origin/main — not a worktree of the Desktop repo, launchd cannot read ~/Desktop (log
 `~/Library/Logs/lvmn-blog-images.log`). Telegram
 announcements are skipped until `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHANNEL_ID`
 GitHub secrets are set. Supabase project `personal` is free tier and pauses
