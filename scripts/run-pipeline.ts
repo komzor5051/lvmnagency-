@@ -27,7 +27,16 @@ async function run() {
   await supabase.from("lvmn_blog_topics").update({ status: "writing" }).eq("id", topic.id);
 
   console.log("2. Researching...");
-  const sources = await searchSources(`${topic.title} ${(topic.keywords ?? []).join(" ")}`, 6);
+  // Obsidian topics bring their own material; web search only adds links, so
+  // fewer results and a failed search is not fatal for them.
+  const query = `${topic.title} ${(topic.keywords ?? []).join(" ")}`;
+  const sources = topic.research_md
+    ? await searchSources(query, 3).catch((e) => {
+        console.warn(`   Search failed, writing from the note only: ${e.message}`);
+        return [];
+      })
+    : await searchSources(query, 6);
+  if (topic.research_md) console.log(`   Material: Obsidian note ${topic.source_ref} (${topic.research_md.length} chars)`);
   console.log(`   Found ${sources.length} sources`);
 
   console.log("3. Writing draft (with image placeholders)...");
@@ -36,6 +45,7 @@ async function run() {
     angle: topic.angle ?? "",
     keywords: topic.keywords ?? [],
     sources,
+    research: topic.research_md,
   });
   console.log(`   Draft: ${draft.length} chars`);
 
@@ -44,7 +54,11 @@ async function run() {
   console.log(`   Image placeholders found: ${placeholders}`);
 
   console.log("4. Editing (4 passes)...");
-  const edited = await runAllEditors(draft);
+  const reference = [
+    topic.research_md ?? "",
+    ...sources.map((s: { title: string; url: string; summary: string }) => `[${s.title}](${s.url}): ${s.summary}`),
+  ].filter(Boolean).join("\n\n");
+  const edited = await runAllEditors(draft, reference);
   console.log(`   Edited: ${edited.length} chars`);
 
   const placeholdersAfterEdit = (edited.match(/!\[IMG:/g) || []).length;

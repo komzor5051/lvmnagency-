@@ -10,6 +10,8 @@ interface WriterInput {
   angle: string;
   keywords: string[];
   sources: Source[];
+  /** Влад's own note from Obsidian (topics with source "obsidian"): the article's primary material. */
+  research?: string | null;
 }
 
 async function getExistingArticles(): Promise<string> {
@@ -62,7 +64,11 @@ ${existingArticles}
 Угол раскрытия: ${input.angle}
 SEO-ключевые слова (встрой естественно): ${input.keywords.join(", ")}
 
-Источники для фактов и ссылок:
+${input.research ? `ОСНОВНОЙ МАТЕРИАЛ — заметка Влада из его базы знаний. Статья строится на ней: факты, цифры, приёмы, примеры и выводы бери отсюда, это его собственный ресерч и опыт. Ничего не добавляй сверх неё как факт. Ссылки на внешние источники из заметки сохраняй. Не упоминай клиентов, их имена и названия проектов, внутренние дела бизнеса, служебные пометки заметки (статусы, теги, «идея для СИСТЕМЫ», ссылки вида [[...]]).
+
+${input.research}
+
+` : ""}Источники для фактов и ссылок${input.research ? " (дополнительные, найдены поиском)" : ""}:
 ${sourcesContext}
 
 ${LVMN_STYLE_GUIDE}
