@@ -8,7 +8,9 @@ CREATE TABLE lvmn_blog_topics (
   search_volume INT DEFAULT 0,
   status      TEXT DEFAULT 'pending',
   created_at  TIMESTAMPTZ DEFAULT now(),
-  used_at     TIMESTAMPTZ
+  used_at     TIMESTAMPTZ,
+  research_md TEXT,  -- source note text for Obsidian topics (scripts/obsidian-topics.ts)
+  source_ref  TEXT   -- vault-relative path of that note
 );
 
 CREATE TABLE lvmn_blog_posts (
