@@ -96,7 +96,12 @@ always wins, it holds snapshot-only articles), mirrors their images to
 snapshot back and announces new articles via `scripts/announce-new.ts`.
 Never overwrite the server snapshot with a plain `export-posts.ts` result.
 Since 2026-12-03 the OpenRouter key is dead (401), so the workflow sets
-`LLM_PROVIDER=gemini` (free Google AI Studio text, no images). Telegram
+`LLM_PROVIDER=gemini` (free Google AI Studio text, no image model): images are
+left as `<!-- IMG: ... -->` markers and drawn later on Влад's Mac by
+`scripts/mac-images.ts` through Codex CLI (`image_gen` on his ChatGPT plan, no
+API key), launchd `ru.vladlyamin.blog-images` at 13:00 and 20:00 local, from a
+detached worktree `~/lvmn-site-jobs` on origin/main (log
+`~/Library/Logs/lvmn-blog-images.log`). Telegram
 announcements are skipped until `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHANNEL_ID`
 GitHub secrets are set. Supabase project `personal` is free tier and pauses
 when idle; the daily run keeps it awake.
