@@ -68,6 +68,17 @@ export async function generateArticleImages(
   let result = markdown;
   let coverImage: string | null = null;
 
+  // No image model in the GitHub run (LLM_PROVIDER=gemini): leave an invisible
+  // marker instead. scripts/mac-images.ts draws them later via Codex/ChatGPT on
+  // Влад's Mac and swaps the markers for real images.
+  if (process.env.LLM_PROVIDER === "gemini") {
+    for (const { full, description } of matches) {
+      result = result.replace(full, `<!-- IMG: ${description.replace(/-->/g, "").trim()} -->`);
+    }
+    console.log(`[image-gen] Deferred ${matches.length} image(s) to the Mac (markers left in text)`);
+    return { markdown: result, coverImage: null };
+  }
+
   for (let i = 0; i < matches.length; i++) {
     const { full, description } = matches[i];
     // First image is the cover (subject right, empty dark left for the title

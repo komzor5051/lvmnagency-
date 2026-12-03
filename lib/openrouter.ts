@@ -56,6 +56,9 @@ export async function chatCompletion(
     temperature: options?.temperature ?? 0.7,
     max_tokens: options?.maxTokens ?? 8192,
   };
+  if (process.env.LLM_PROVIDER === "gemini") {
+    return stripArtifacts(await geminiDirect(prompt, options));
+  }
   if (options?.reasoning) body.reasoning = options.reasoning;
   if (options?.responseFormat) body.response_format = options.responseFormat;
 
@@ -79,7 +82,50 @@ export async function chatCompletion(
   return stripArtifacts(content);
 }
 
+// Direct Google AI Studio call, used by the GitHub blog pipeline when
+// LLM_PROVIDER=gemini (the OpenRouter account is gone since Dec 2026). Not for
+// the VPS: Google refuses Russian IPs. Thinking is off: hidden thinking tokens
+// would eat maxOutputTokens, the same trap as with OpenRouter reasoning.
+async function geminiDirect(
+  prompt: string,
+  options?: { model?: string; temperature?: number; maxTokens?: number; responseFormat?: { type: "json_object" } },
+): Promise<string> {
+  const model = (options?.model ?? "google/gemini-2.5-flash").replace(/^google\//, "");
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const body = JSON.stringify({
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    generationConfig: {
+      temperature: options?.temperature ?? 0.7,
+      maxOutputTokens: options?.maxTokens ?? 8192,
+      thinkingConfig: { thinkingBudget: 0 },
+      ...(options?.responseFormat ? { responseMimeType: "application/json" } : {}),
+    },
+  });
+  // Free tier allows ~10 requests/minute: back off on 429/503 instead of failing the run.
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GOOGLE_AI_API_KEY ?? "" },
+      body,
+    });
+    if ((res.status === 429 || res.status === 503) && attempt < 5) {
+      await new Promise((r) => setTimeout(r, 15_000 * (attempt + 1)));
+      continue;
+    }
+    if (!res.ok) throw new Error(`Gemini error ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    const data = await res.json();
+    const text = (data.candidates?.[0]?.content?.parts ?? [])
+      .map((p: { text?: string }) => p.text ?? "")
+      .join("");
+    if (!text) throw new Error(`Empty response from Gemini (finishReason ${data.candidates?.[0]?.finishReason})`);
+    return text;
+  }
+}
+
 export async function generateImage(prompt: string): Promise<Buffer> {
+  if (process.env.LLM_PROVIDER === "gemini") {
+    throw new Error("Image generation is unavailable with LLM_PROVIDER=gemini (free tier has no image quota)");
+  }
   const res = await fetch(`${BASE_URL}/chat/completions`, {
     method: "POST",
     headers: {

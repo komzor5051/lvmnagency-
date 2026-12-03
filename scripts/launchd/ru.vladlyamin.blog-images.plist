@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ru.vladlyamin.blog-images</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-c</string>
+    <string>cd "$HOME/lvmn-site-jobs" &amp;&amp; /usr/bin/git fetch -q origin &amp;&amp; /usr/bin/git checkout -q --detach origin/main &amp;&amp; exec ./scripts/launchd/run-mac-images.sh</string>
+  </array>
+  <!-- Local time. The GitHub run is 05:00 UTC; two slots so a sleeping Mac catches up. Missed slots fire on wake. -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/Users/lvmn/Library/Logs/lvmn-blog-images.log</string>
+  <key>StandardErrorPath</key><string>/Users/lvmn/Library/Logs/lvmn-blog-images.log</string>
+</dict>
+</plist>

@@ -84,17 +84,27 @@ ssh root@5.42.111.39 'cd /var/www/lvmn-site \
 Claude.ai for non-technical users, Claude Code for developers, business automation
 via Claude, comparisons/news. Old AI-automation/n8n-generic topics were retired.
 
-**Automated cron is currently BROKEN — generate articles manually instead.**
-`api.exa.ai` (used for research) blocks the VPS's Russian IP at the Cloudflare
-level (403, confirmed via `curl` with full browser headers — it's a geo/IP block,
-not an expired key). Vercel Cron itself was already retired for this exact
-reason. Until a non-RU proxy is set up for Exa requests, `mine-topics` and
-`generate` fail silently on the server. **To publish an article right now:**
-run `npx tsx scripts/run-pipeline.ts` from a non-RU machine (this repo checked
-out locally works — Exa returns 200 there) against the same Supabase project;
-it writes straight to `lvmn_blog_posts`, so the live site picks it up immediately
-with no deploy needed. Run `npx tsx scripts/seed-topic.ts`-style inserts (or edit
-`lvmn_blog_topics` directly) first if you need a specific topic queued.
+**Daily generation runs in GitHub Actions** (`.github/workflows/blog-pipeline.yml`,
+05:00 UTC, also `gh workflow run blog-pipeline.yml`). The VPS cannot do it:
+`api.exa.ai`, `*.supabase.co` and `openrouter.ai` all block its Russian IP. The
+server crontab entries for `cron-runner.sh` are dead (the script is gone since
+July 2026). The workflow pulls the live `data/posts-snapshot.json` from the VPS,
+mines topics if fewer than 5 are pending, generates one article into Supabase,
+merges new posts into the snapshot (`scripts/sync-snapshot.ts` — the server copy
+always wins, it holds snapshot-only articles), mirrors their images to
+`/var/www/static/blog-images/` (nginx `location ^~ /blog-images/`), ships the
+snapshot back and announces new articles via `scripts/announce-new.ts`.
+Never overwrite the server snapshot with a plain `export-posts.ts` result.
+Since 2026-12-03 the OpenRouter key is dead (401), so the workflow sets
+`LLM_PROVIDER=gemini` (free Google AI Studio text, no image model): images are
+left as `<!-- IMG: ... -->` markers and drawn later on Влад's Mac by
+`scripts/mac-images.ts` through Codex CLI (`image_gen` on his ChatGPT plan, no
+API key), launchd `ru.vladlyamin.blog-images` at 13:00 and 20:00 local, from a
+detached worktree `~/lvmn-site-jobs` on origin/main (log
+`~/Library/Logs/lvmn-blog-images.log`). Telegram
+announcements are skipped until `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHANNEL_ID`
+GitHub secrets are set. Supabase project `personal` is free tier and pauses
+when idle; the daily run keeps it awake.
 
 ```
 System cron (server crontab, CRON_TZ=UTC — replaces the old Vercel Cron)
@@ -113,7 +123,7 @@ System cron (server crontab, CRON_TZ=UTC — replaces the old Vercel Cron)
         ├── 4 sequential editors (structure → coherence → anti-slop → factcheck)
         ├── image-generator (cinematic editorial covers via lib/pipeline/cover-style.ts → Supabase Storage)
         ├── publisher (slug, meta_desc, MD→HTML, save to lvmn_blog_posts)
-        └── [telegram not wired in cron yet]
+        └── telegram announce (scripts/announce-new.ts in the GitHub workflow)
 
 Next.js frontend
   ├── /            — home (Hero, ProofStrip, TeachingStrip, ProductsSection,
