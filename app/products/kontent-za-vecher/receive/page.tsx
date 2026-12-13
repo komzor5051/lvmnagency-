@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ContentReceivePage() {
-  return <main className="s-sec"><ContentReceipt /></main>;
+  return <main className="ed-service ed-wrap s-sec"><ContentReceipt /></main>;
 }

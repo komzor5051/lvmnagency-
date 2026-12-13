@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL, SAME_AS } from "@/lib/site";
 import { jsonLd } from "@/lib/json-ld";
-import { TELEGRAM_URL } from "@/lib/products";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { inner, outer } from "@/components/orbit/tools";
+import "./about.css";
+import { getProduct, TELEGRAM_URL } from "@/lib/products";
 
 const siteUrl = SITE_URL;
 
@@ -23,77 +26,43 @@ export const metadata: Metadata = {
 };
 
 const facts = [
-  { n: "2022", text: "с этого года AI стал основной рабочей средой" },
-  { n: "40+", text: "систем собрал руками на своих и чужих данных" },
-  { n: "500+", text: "человек научил работать с Claude/Codex" },
+  ["2022", "начал работать с нейросетями"],
+  ["40+", "систем собрал для себя и клиентов"],
+  ["500+", "человек научил работать с Claude и Codex"],
 ];
 
 const timeline = [
-  {
-    year: "2022",
-    title: "Первые системы",
-    text: "Бот на Claude/Codex API, контентные процессы, личные помощники. AI стал рабочей средой, а не игрушкой.",
-    now: false,
-  },
-  {
-    year: "2023–24",
-    title: "От промптов к процессам",
-    text: "Разрозненные инструменты превратились в связки: база знаний, автоматизации по расписанию, голос бренда.",
-    now: false,
-  },
-  {
-    year: "2025",
-    title: "40+ систем, 500+ учеников",
-    text: "Продажи, маркетинг, поддержка, контент. Стало видно, что держится без меня, а что нет.",
-    now: false,
-  },
-  {
-    year: "Сейчас",
-    title: "Личная система на Claude/Codex",
-    text: "Гайды, консультации и аудит для тех, кто хочет закрывать одному задачи, под которые обычно нанимают людей.",
-    now: true,
-  },
-] as const;
-
-const principles = [
-  {
-    title: "Сначала замер, потом инструмент",
-    text: "Пока не названа цифра, которую меняем, обсуждать нечего. Часы, заявки, рубли.",
-  },
-  {
-    title: "Первый результат за день",
-    text: "Рабочий сценарий на твоих данных за 1–3 дня, а не курс на три месяца.",
-  },
-  {
-    title: "Всё остаётся у тебя",
-    text: "Подписки, доступы и знания твои. Система должна работать, когда меня рядом нет.",
-  },
-  {
-    title: "Проверяю на себе",
-    text: "Не советую то, чем не пользуюсь сам. Каждый приём из гайдов стоит в моей ежедневной работе.",
-  },
+  ["2022", "Первые боты", "Начал с Telegram. Собирал ботов и подключал их к заявкам клиентов."],
+  ["2023–24", "Базы знаний и контент", "Связал заметки, голосовые и публикации. Настроил запуск по расписанию."],
+  ["2025", "Продажи и поддержка", "Собирал системы для отделов продаж и поддержки на трёх языках."],
+  ["Сейчас", "Гайды и консультации", "Показываю, как собрать свою систему и менять её, когда меняется задача."],
 ];
-
+const principles = [
+  ["Сначала замер", "Сколько часов уходит на отчёт? Сколько заявок осталось без ответа? Выбираем одну цифру и замеряем её до старта."],
+  ["Пример из твоей работы", "Приноси таблицу, текст или запись встречи. На них разберём задачу и проверим результат."],
+  ["Доступы остаются у тебя", "Работаем в твоих аккаунтах. Ты сможешь сам поправить инструкцию или заменить файл."],
+  ["Проверяю на себе", "Для примера открой блог. Статьи для него готовит система, которую я собрал и использую сам."],
+];
 const faq = [
   {
     q: "С кем ты работаешь?",
-    a: "С фаундерами, соло-предпринимателями и экспертами, которые сами принимают решения и отвечают за деньги. Не с теми, кто «просто изучает AI».",
+    a: "С основателями компаний, предпринимателями и экспертами. Обычно приходят с задачей, которую приходится повторять каждую неделю.",
   },
   {
-    q: "Ты агентство?",
-    a: "Нет. Гайды, консультации и аудит веду сам: ты разговариваешь с тем же человеком, который это всё собрал.",
+    q: "Кто проведёт консультацию?",
+    a: "Созвонишься со мной. Гайды тоже написал я.",
   },
   {
-    q: "Ты разработчик?",
-    a: "Пишу код, когда он нужен: Node.js, Supabase, Claude/Codex API. Но продаю не код, а понимание, как выстроить работу с Claude. Если задаче нужна отдельная разработка, скажу до старта.",
+    q: "Ты пишешь код?",
+    a: "Да, использую Node.js и Supabase. Если твоя задача требует отдельной разработки, скажу до старта.",
   },
   {
-    q: "Можно задать вопрос, ничего не покупая?",
-    a: "Да. Бесплатный аудит на сайте: 7 вопросов, 5 минут, карта точек, где Claude/Codex окупится. Если нужен разбор конкретной задачи, есть час один на один за 3850 ₽.",
+    q: "Можно задать вопрос до покупки?",
+    a: "Напиши мне в Telegram. Если пока выбираешь, с чего начать, на сайте есть бесплатный аудит.",
   },
   {
-    q: "Работаешь с теми, кто не в России?",
-    a: "Да, всё онлайн. Гайды и консультации на русском и английском, отдельное приложение в гайде разбирает доступ и оплату Claude/Codex из России.",
+    q: "Работаешь с теми, кто живёт за пределами России?",
+    a: "Работаю онлайн. Консультацию можно провести на русском или английском.",
   },
 ];
 
@@ -126,10 +95,6 @@ const aboutSchema = {
   },
 };
 
-const W = { maxWidth: 1200, margin: "0 auto" } as const;
-const grid = (min: number) =>
-  ({ display: "grid", gap: 10, gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}px), 1fr))` }) as const;
-
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -145,142 +110,72 @@ const faqSchema = {
 export default function AboutPage() {
   return (
     <>
-      <main>
-        {/* Герой: фото в арке на зелёном круге */}
-        <section className="s-sec" style={{ paddingTop: 32 }}>
-          <div style={{ ...W, display: "grid", gap: 32, alignItems: "center", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))" }}>
-            <div>
-              <p className="s-small" style={{ margin: "0 0 16px" }}>Обо мне</p>
-              <h1 className="s-h2">Четвёртый год с <span className="s-kw">нейросетями</span></h1>
-              <p className="s-sub" style={{ maxWidth: "36ch" }}>
-                Я Влад Лямин. Внедряю AI в бизнесы, обучаю команды, а также показываю, как одному
-                человеку собрать систему, которая работает как команда.
-              </p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 28 }}>
-                <Link href="/products" className="s-btn">Смотреть продукты</Link>
-                <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="s-btn s-btn--ghost">
-                  Написать в Telegram
-                </a>
-              </div>
-            </div>
-            <div style={{ position: "relative", width: "min(80vw, 400px)", aspectRatio: "1 / 0.9", margin: "0 auto", overflow: "hidden" }}>
-              <div style={{ position: "absolute", inset: "0 0 auto 0", aspectRatio: "1", borderRadius: "50%", background: "var(--s-green)" }} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/portrait-editorial.jpg"
-                alt="Влад Лямин"
-                width="1012"
-                height="1350"
-                style={{ position: "absolute", left: "19%", bottom: 0, width: "62%", height: "72%", objectFit: "cover", objectPosition: "50% 18%", borderRadius: "999px 999px 0 0" }}
-              />
+      <main className="ed-wrap bio">
+        <section className="bio-hero">
+          <div>
+            <p className="bio-label">Обо мне</p>
+            <h1>Влад <em>Лямин</em></h1>
+            <p>С 2022 года собираю системы для бизнеса. Сейчас учу работать с Claude и Codex на твоих задачах — от монтажа рилсов до разбора заявок в Telegram.</p>
+            <div className="bio-links">
+              <Link href="/products" className="bio-btn">Смотреть продукты <ArrowUpRight size={19} /></Link>
+              <a href={TELEGRAM_URL} target="_blank" rel="noreferrer">Написать в Telegram <ArrowUpRight size={18} /></a>
             </div>
           </div>
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/portrait-editorial.jpg" width={1012} height={1350} alt="Влад Лямин" fetchPriority="high" />
+            <figcaption aria-hidden>Влад Лямин</figcaption>
+          </figure>
         </section>
-
-        {/* Факты */}
-        <section className="s-sec">
-          <div style={{ ...W, ...grid(240) }}>
-            {facts.map((f) => (
-              <div key={f.n} className="s-card">
-                <p className="s-price" style={{ margin: 0, fontSize: "clamp(48px, 6vw, 80px)" }}>{f.n}</p>
-                <p className="s-body" style={{ margin: "12px 0 0" }}>{f.text}</p>
-              </div>
+        <dl className="bio-facts">
+          {facts.map(([n, text]) => <div key={n}><dt>{n}</dt><dd>{text}</dd></div>)}
+        </dl>
+        <section className="bio-section">
+          <div>
+            <h2>С чего <em>начинал</em></h2>
+            <p>Я собирал ботов и автоматизировал продажи. Через месяц клиенту нужно было поменять пару условий, и он снова шёл ко мне.</p>
+            <p>Теперь на консультации ты сам открываешь свои файлы и запускаешь задачу. Я рядом.</p>
+            <ul className="bio-tools" aria-label="Мои инструменты">
+              {[...inner, ...outer].filter(({name}) => ["Claude", "Codex", "Telegram", "Supabase", "Obsidian"].includes(name)).map(({name, color, d}) => (
+                <li key={name}>
+                  <svg viewBox="0 0 24 24" width="31" height="31" fill={color} role="img" aria-label={name}><title>{name}</title><path d={d} /></svg>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ol className="bio-list">
+            {timeline.map(([year, title, text]) => (
+              <li key={year}><span>{year}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+            ))}
+          </ol>
+        </section>
+        <section className="bio-section">
+          <h2>Как я <em>работаю</em></h2>
+          <ol className="bio-list">
+            {principles.map(([title, text], i) => (
+              <li key={title}><span>0{i + 1}</span><div><h3>{title}</h3><p>{text}</p>{i === 3 && <Link href="/blog">Открыть блог <ArrowUpRight size={18} /></Link>}</div></li>
+            ))}
+          </ol>
+        </section>
+        <section className="bio-section" id="faq">
+          <div>
+            <h2>Частые <em>вопросы</em></h2>
+            <Link href="/audit">Пройти бесплатный аудит <ArrowUpRight size={18} /></Link>
+          </div>
+          <div>
+            {faq.map(({q,a}) => (
+              <details key={q}>
+                <summary>{q}<Plus size={21} /></summary>
+                <p>{a}</p>
+              </details>
             ))}
           </div>
         </section>
-
-        {/* История */}
-        <section className="s-sec">
-          <div style={W}>
-            <p className="s-small" style={{ margin: "0 0 16px" }}>Как я к этому пришёл</p>
-            <div style={{ ...grid(340), gap: 32 }}>
-              <div>
-                <p className="s-lead" style={{ color: "var(--s-ink)" }}>
-                  Начинал с ботов и автоматизаций для чужого бизнеса. Через три года понял,
-                  что продаю не код, а способ думать.
-                </p>
-                <p className="s-body" style={{ margin: "20px 0 0" }}>
-                  В 2022 году собрал первого бота на Claude/Codex API и подключил его к Telegram.
-                  Потом были воронки, парсеры, поддержка на трёх языках, контент-фабрика из
-                  созвона в четыре артефакта.
-                </p>
-              </div>
-              <div>
-                <p className="s-body" style={{ margin: 0 }}>
-                  Каждый раз повторялось одно. Система работала, а человек рядом с ней не
-                  понимал, как её менять. Через месяц она стояла.
-                </p>
-                <p className="s-body" style={{ margin: "20px 0 0" }}>
-                  Поэтому сменил формат. Теперь не собираю системы за людей, а показываю, как
-                  собрать свою: гайды с готовым кодом, час один на один, аудит того, что уже
-                  есть. Всё, что советую, сначала проверяю на себе: этот сайт, блог и контент
-                  к нему собирает система, о которой я рассказываю.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Траектория */}
-        <section className="s-sec">
-          <div style={W}>
-            <h2 className="s-h2">Как менялся <span className="s-kw">фокус</span></h2>
-            <p className="s-sub">От инструментов к личной системе</p>
-            <div style={{ ...grid(260), marginTop: 32 }}>
-              {timeline.map((row) => (
-                <div key={row.year} className={row.now ? "s-card s-card--green" : "s-card"}>
-                  <p className="s-small" style={{ margin: 0, color: row.now ? "#fff" : undefined }}>{row.year}</p>
-                  <h3 className="s-h3" style={{ marginTop: 10 }}>{row.title}</h3>
-                  <p className="s-body" style={{ margin: "10px 0 0", color: row.now ? "#fff" : undefined }}>{row.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Принципы */}
-        <section className="s-sec">
-          <div style={W}>
-            <h2 className="s-h2">По каким <span className="s-kw">правилам</span> работаю</h2>
-            <div style={{ ...grid(320), marginTop: 32 }}>
-              {principles.map((p) => (
-                <article key={p.title} className="s-card">
-                  <h3 className="s-h3">{p.title}</h3>
-                  <p className="s-body" style={{ margin: "12px 0 0" }}>{p.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Вопросы */}
-        <section className="s-sec">
-          <div style={W}>
-            <h2 className="s-h2">Вопросы</h2>
-            <p className="s-sub">Кому подхожу и как со мной устроена работа</p>
-            <div style={{ ...grid(320), marginTop: 32 }}>
-              {faq.map((item) => (
-                <div key={item.q} className="s-card">
-                  <h3 className="s-h3">{item.q}</h3>
-                  <p className="s-body" style={{ margin: "12px 0 0" }}>{item.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Первый шаг */}
-        <section className="s-sec">
-          <div style={W}>
-            <div className="s-card s-card--green">
-              <h2 className="s-h2">Начни с <span className="s-kw">азов</span></h2>
-              <p className="s-lead" style={{ margin: "16px 0 0", color: "#fff", maxWidth: "36ch" }}>
-                Самый дешёвый способ проверить, встроится ли Claude/Codex в твою работу.
-              </p>
-              <div style={{ marginTop: 28 }}>
-                <Link href="/products/guide" className="s-btn s-btn--dark">Получить материал</Link>
-              </div>
-            </div>
+        <section className="bio-final">
+          <h2>С чего <em>начать?</em></h2>
+          <div className="bio-links">
+            <Link href="/products/guide" className="bio-btn">Гайд по Claude · {getProduct("guide")?.priceLabel} <ArrowUpRight size={18} /></Link>
+            <Link href="/products/consultation">Записаться на разбор <ArrowUpRight size={18} /></Link>
           </div>
         </section>
       </main>

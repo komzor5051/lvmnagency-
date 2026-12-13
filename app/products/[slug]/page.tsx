@@ -1,3 +1,4 @@
+import { Check, Layers, UsersRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +9,8 @@ import { TrackedLink } from "@/components/bento/TrackedLink";
 import { Vsl } from "@/components/products/Vsl";
 import { SystemMap } from "@/components/products/SystemMap";
 import { StickyBuy } from "@/components/products/StickyBuy";
-import { ConsultCover } from "@/components/site/ConsultCover";
+import { Artwork, Marks } from "@/components/commerce/Artwork";
+import "@/components/commerce/commerce.css";
 import { SITE_URL } from "@/lib/site";
 import { jsonLd } from "@/lib/json-ld";
 import "../products.css";
@@ -146,9 +148,10 @@ export default async function ProductPage({
   if (!product || product.hidden) notFound();
 
   const extra = productExtras[product.id];
+  const isCall = product.id === "consultation";
 
   return (
-    <div className="pr-page">
+    <div className="pr-page commerce ed-wrap">
       <main>
         <section className="s-sec pr-top">
           <div className="pr-in">
@@ -167,8 +170,12 @@ export default async function ProductPage({
 
             <div className="pr-hero">
               <header>
+                <div className="cm-eyebrow">
+                  <Marks names={product.id === "guide" ? ["Claude"] : ["Claude", "Codex"]} />
+                  <span>{product.meta}</span>
+                </div>
                 <h1 className="s-h1 pr-title">
-                  <KeyTitle text={product.title} />
+                  {product.id === "consultation" ? <>Консультация <span className="s-kw">один на один</span></> : <KeyTitle text={product.title} />}
                 </h1>
                 <p className="s-lead pr-lead">{extra?.heroLead ?? product.tagline}</p>
                 {extra?.heroPoints?.length ? (
@@ -179,22 +186,17 @@ export default async function ProductPage({
                   </ul>
                 ) : null}
               </header>
-              <aside className="s-card pr-buy" id={product.id === "kontent-za-vecher" ? "content-checkout" : undefined}>
-                <span className="s-small">Стоимость</span>
+              <aside data-sticky-hide className="s-card pr-buy" id={product.id === "kontent-za-vecher" ? "content-checkout" : undefined}>
+                <Artwork id={product.id} />
                 <p className="s-price" style={{ margin: 0 }}>{product.priceLabel}</p>
                 {extra?.deal ? <p className="s-deal" style={{ margin: 0 }}>{extra.deal}</p> : null}
                 <div className="pr-buy-btns">
                   <BuyAction product={product} />
                 </div>
-                <p className="s-small">Без скрытых условий. Детали формата ниже.</p>
               </aside>
             </div>
 
-            {product.id === "consultation" ? (
-              <div className="pr-cover">
-                <ConsultCover />
-              </div>
-            ) : product.vsl ? (
+            {product.vsl ? (
               <div className="pr-vsl">
                 <Vsl product={product} />
               </div>
@@ -217,7 +219,7 @@ export default async function ProductPage({
                   />
                 </picture>
               </div>
-            ) : extra?.toc ? null : (
+            ) : extra?.toc || product.id === "consultation" ? null : (
               product.cover && (
                 <div className="pr-cover">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -257,14 +259,20 @@ export default async function ProductPage({
         ) : null}
 
         {extra?.outcomes?.length ? (
-          <section className="s-sec">
-            <div className="pr-in">
+          <section className="s-sec" id="outcomes">
+            <div className="cm-results">
               <h2 className="s-h2">Чему <span className="s-kw">научишься</span></h2>
-              <ul className="s-list pr-list-cols" style={{ marginTop: 40 }}>
-                {extra.outcomes.map((t) => (
-                  <li key={t}>{t}</li>
+              <ol className={isCall ? "cm-steps" : "cm-lessons"}>
+                {extra.outcomes.map((text, i) => (
+                  <li key={text}>
+                    <span className="cm-index" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      {isCall && <h3>{["Поставить задачу", "Проверить результат", "Повторить самому"][i]}</h3>}
+                      <p>{text}</p>
+                    </div>
+                  </li>
                 ))}
-              </ul>
+              </ol>
             </div>
           </section>
         ) : null}
@@ -282,43 +290,40 @@ export default async function ProductPage({
         )}
 
         {extra && (
-          <section className="s-sec">
-            <div className="pr-in pr-cols">
-              <div>
-                <h2 className="s-h3">Для кого</h2>
-                <ul className="s-list">
-                  {extra.forWhom.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h2 className="s-h3">Что внутри</h2>
-                <ul className="s-list">
-                  {extra.inside.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
+          <section className={isCall ? "cm-compare" : "cm-compare cm-guide-compare"} aria-label="Кому подходит и что входит">
+            <div>
+              <h2><UsersRound aria-hidden="true"/>Для кого</h2>
+              <ul>{extra.forWhom.map(text => <li key={text}>{text}</li>)}</ul>
+            </div>
+            <div>
+              <h2><Layers aria-hidden="true"/>Что внутри</h2>
+              <ul>{extra.inside.map(text => <li key={text}><Check aria-hidden="true"/>{text}</li>)}</ul>
             </div>
           </section>
         )}
 
         <section className="s-sec">
-          <div className="pr-in pr-split">
-            <h2 className="s-h2">Подробно</h2>
-            <div className="pr-text">
-              {product.description.map((p) => (
-                <p key={p} className="s-body">{p}</p>
-              ))}
-            </div>
+          <div className="pr-in pr-split cm-process">
+            <h2 className="s-h2">{isCall ? <>Пример <span className="s-kw">разбора</span></> : <>Как всё <span className="s-kw">устроено</span></>}</h2>
+            {isCall ? (
+              <div className="cm-case">
+                <h3>Кто спросил цену и остался без ответа?</h3>
+                <p>До встречи пришли одно сообщение с задачей. К созвону подготовь несколько переписок без имён и телефонов.</p>
+                <p>На созвоне попросим Claude найти вопросы о цене. Для каждого диалога выведем вопрос, ответ менеджера и следующий шаг.</p>
+                <p>Сверим выводы с перепиской. Если автоматизация здесь не окупится, скажу об этом на встрече.</p>
+              </div>
+            ) : (
+              <div className="pr-text">
+                {product.description.map((p) => <p key={p} className="s-body">{p}</p>)}
+              </div>
+            )}
           </div>
         </section>
 
         {product.faq?.length ? (
           <section className="s-sec">
             <div className="pr-in">
-              <h2 className="s-h2">Что обычно спрашивают</h2>
+              <h2 className="s-h2">Что обычно <span className="s-kw">спрашивают</span></h2>
               <div className="pr-faq">
                 {product.faq.map((f) => (
                   <details key={f.q}>
@@ -334,8 +339,8 @@ export default async function ProductPage({
         <section className="s-sec">
           <div className="pr-in">
             <div className="s-card pr-final">
-              <h2 className="s-h2 pr-title">{product.title}</h2>
-              <div className="pr-buy">
+              <h2 className="s-h2 pr-title"><KeyTitle text={product.title} /></h2>
+              <div className="pr-buy" data-sticky-hide>
                 <p className="s-price" style={{ margin: 0 }}>{product.priceLabel}</p>
                 {extra?.deal ? <p className="s-deal" style={{ margin: 0 }}>{extra.deal}</p> : null}
                 <div className="pr-buy-btns">

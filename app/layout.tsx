@@ -16,6 +16,7 @@ import "./razvorot.css";
 import "./kalka.css";
 import "./typography.css";
 import "./site.css";
+import "./editorial.css";
 import { jsonLd } from "@/lib/json-ld";
 
 // Self-hosted fonts keep production builds independent from Google Fonts.
@@ -152,6 +153,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const localPreview = process.env.LOCAL_DESIGN_PREVIEW === "1";
   return (
     // suppressHydrationWarning: класс js добавляет инлайн-скрипт до гидратации,
     // React иначе ругается на несовпадение атрибутов html при сравнении с сервером.
@@ -166,11 +168,11 @@ export default function RootLayout({
       >
         <LenisProvider>
           <SiteNav />
-          <PostHogProvider>{children}</PostHogProvider>
+          {localPreview ? children : <PostHogProvider>{children}</PostHogProvider>}
           <MotionLayer />
           <SiteFooter />
-          <YandexMetrika />
-          <TrafficSource />
+          {!localPreview && <YandexMetrika />}
+          {!localPreview && <TrafficSource />}
           <CookieNotice />
           <script
             type="application/ld+json"

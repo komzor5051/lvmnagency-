@@ -1,9 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "@/components/motion/gsap";
-import { EASE } from "@/components/motion/tokens";
-import { useReducedMotion } from "@/components/motion/useReducedMotion";
+import { useState } from "react";
 import "./audit-kalka.css";
 
 /* ------------------------------------------------------------------ */
@@ -92,19 +89,6 @@ export default function AuditPage() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<AuditResult | null>(null);
   const [error, setError] = useState("");
-
-  const reduced = useReducedMotion();
-  const stageRef = useRef<HTMLDivElement>(null);
-
-  // Смена шага: вертикальная шторка clip-path. Reduced motion — мгновенная смена.
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el || reduced) return;
-    const tween = gsap.fromTo(el,
-      { clipPath: "inset(0 0 100% 0)", autoAlpha: 0 },
-      { clipPath: "inset(0 0 0% 0)", autoAlpha: 1, duration: 0.5, ease: EASE.inOut });
-    return () => { tween.kill(); };
-  }, [step, reduced]);
 
   // Form state
   const [niche, setNiche] = useState("");
@@ -217,7 +201,7 @@ export default function AuditPage() {
 
   if (result) {
     return (
-      <div className="aq-page">
+      <main className="aq-page">
         <div className="aq-container">
           <div className="aq-result">
             <div className="aq-result-header">
@@ -303,7 +287,7 @@ export default function AuditPage() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -313,7 +297,7 @@ export default function AuditPage() {
 
   if (loading) {
     return (
-      <div className="aq-page">
+      <main className="aq-page">
         <div className="aq-container">
           <div className="aq-loading">
             <div className="aq-spinner" />
@@ -321,7 +305,7 @@ export default function AuditPage() {
             <p>AI ищет в твоих процессах места, где автоматизация окупится. Обычно это занимает 10–15 секунд.</p>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -330,13 +314,9 @@ export default function AuditPage() {
   /* ---------------------------------------------------------------- */
 
   return (
-    <div className="aq-page">
+    <main className="aq-page">
       <div className="aq-container aq-container--stage">
-        {/* The quiz UI is all step-level H2s, so the crawled page had no H1 at
-            all. Visually hidden keeps the stage design untouched. */}
-        <h1 className="sr-only">
-          AI-аудит бизнеса: где AI даст реальный ROI
-        </h1>
+        <h1 className="aq-title">Аудит <em>бизнеса</em></h1>
         <div
           className="aq-progress"
           role="progressbar"
@@ -351,7 +331,7 @@ export default function AuditPage() {
           />
         </div>
 
-        <div className="aq-step" ref={stageRef}>
+        <div className="aq-step" key={step}>
           {step === 0 && (
             <>
               <span className="aq-step-num">1 из 7</span>
@@ -526,6 +506,6 @@ export default function AuditPage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Artwork, Marks } from "@/components/commerce/Artwork";
+import "@/components/commerce/commerce.css";
 import { getProduct, systemTile } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 import { jsonLd } from "@/lib/json-ld";
@@ -12,9 +13,10 @@ const siteUrl = SITE_URL;
 // sell and for how much" can answer from a single page.
 // Клуб живёт на /system, поэтому в каталоге он отдельной плиткой systemTile.
 const products = [
-  { ...systemTile, url: systemTile.href },
+  { ...getProduct("guide")!, url: "/products/guide" },
   { ...getProduct("kontent-za-vecher")!, url: "/products/kontent-za-vecher" },
   { ...getProduct("consultation")!, url: "/products/consultation" },
+  { ...systemTile, url: systemTile.href },
 ];
 
 const catalogSchema = {
@@ -52,49 +54,28 @@ export const metadata: Metadata = {
   },
 };
 
-// Тип спреда, текст CTA и форма кнопки — не в lib/products.ts (у audit/course
-// нет поля cta), поэтому заданы здесь по макету.
-const spreads = [
-  { id: "system", type: "Клуб", href: "/system", cta: "Занять место", solid: true },
-  { id: "kontent-za-vecher", type: "PDF и папка", href: "/products/kontent-za-vecher", cta: "Посмотреть состав", solid: true },
-  {
-    id: "consultation",
-    type: "1:1",
-    href: "/products/consultation",
+const options: Record<string, { goal: string; note: string; cta: string }> = {
+  guide: {
+    goal: "Освоить Claude",
+    note: "Начни с настройки Claude. Собери базу знаний и научи его работать с твоими файлами. Внутри 128 страниц и AI-версия гайда.",
+    cta: "Смотреть главы",
+  },
+  "kontent-za-vecher": {
+    goal: "Писать и монтировать",
+    note: "Собери план на 4 недели из своих заметок. В гайде 14 команд для постов и сценариев, ещё 7 — для монтажа рилсов.",
+    cta: "Посмотреть состав",
+  },
+  consultation: {
+    goal: "Разобрать одну задачу",
+    note: "На созвоне запустим твою задачу в Claude или Codex. Работаем с твоими файлами. Запись остаётся у тебя.",
     cta: "Забронировать час",
-    solid: true,
   },
-] as const;
-
-const pick = [
-  {
-    tag: "Ведёшь свой контент",
-    title: "Контент с ИИ за вечер — 790 ₽",
-    text: "14 команд для контента и 7 для монтажа рилсов. Профиль голоса, план на 4 недели и установка Claude Code или Codex. PDF и ZIP приходят в @lyaminvaibot.",
-    href: "/products/kontent-za-vecher",
-    label: "К составу продукта",
+  system: {
+    goal: "Учиться в сообществе",
+    note: "Каждый месяц берём одну тему. По понедельникам выходит урок, по воскресеньям встречаемся в эфире. Доступ навсегда.",
+    cta: "Изучить программу",
   },
-  {
-    tag: "Хочешь расти не один",
-    title: "СИСТЕМА",
-    text: "Клуб: каждый месяц один блок твоей работы и одна цель с цифрой. Задание каждую неделю, созвон по воскресеньям, люди рядом.",
-    href: "/system",
-    label: "К клубу",
-  },
-  {
-    tag: "Есть конкретная задача",
-    title: "Консультация",
-    text: "Час на твою задачу, а не на теорию. Запускаем её в Claude/Codex прямо на созвоне: встреча заканчивается работающей вещью.",
-    href: "/products/consultation",
-    label: "Забронировать",
-  },
-];
-
-const start = [
-  { title: "Пишешь контент и монтируешь рилсы", text: "«Контент с ИИ за вечер»: PDF и папка за 790 ₽." },
-  { title: "Хочешь расти вместе с людьми", text: `клуб СИСТЕМА, ${systemTile.priceLabel}, доступ навсегда.` },
-  { title: "Есть конкретная задача", text: "час консультации, запускаем её на созвоне." },
-];
+};
 
 const faq = [
   {
@@ -113,75 +94,43 @@ const faq = [
 
 export default function ProductsPage() {
   return (
-    <div className="pr-page">
+    <div className="pr-page commerce ed-wrap">
       <main>
-        <section className="s-sec pr-top">
-          <div className="pr-in">
-            <p className="pr-kicker">Продукты · 3 формата</p>
+        <section className="cm-intro">
+          <div>
+            <p className="cm-caption">4 формата работы</p>
             <h1 className="s-h1">Мои <span className="s-kw">продукты</span></h1>
-            <p className="s-lead pr-lead">
-              «Контент с ИИ за вечер», клуб СИСТЕМА и час один на один. Форматы независимы: начать можно с любого
-              и остановиться на нём же.
-            </p>
-            <div className="pr-rows">
-              {start.map((s) => (
-                <p key={s.title} className="s-body">
-                  <b>{s.title}</b> — {s.text}
-                </p>
-              ))}
-            </div>
           </div>
+          <Marks names={["Claude", "Codex", "Obsidian", "Telegram"]} />
         </section>
-
-        <section className="s-sec">
-          <div className="pr-in">
-            <div className="pr-grid pr-grid--3" style={{ marginTop: 0 }}>
-              {spreads.map((cfg, i) => {
-                const product = cfg.id === "system" ? systemTile : getProduct(cfg.id)!;
-                return (
-                  <TrackedLink
-                    key={cfg.id}
-                    href={cfg.href}
-                    className="s-card pr-tile"
-                    event="product_tile_click"
-                    eventProps={{ product: cfg.id, position: i + 1, section: "products_page" }}
-                  >
-                    <span className="s-small">{cfg.type}</span>
-                    <h2 className="s-h3">{product.title}</h2>
-                    <p className="s-body">{product.tagline}</p>
-                    <div className="pr-tile-meta">
-                      <span className="s-price">{product.priceLabel}</span>
-                      <span className="s-small">{product.meta}</span>
-                    </div>
-                    <span className="s-btn">{cfg.cta}</span>
-                  </TrackedLink>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section className="s-sec">
-          <div className="pr-in">
-            <h2 className="s-h2">Три <span className="s-kw">ситуации</span> и что брать в каждой</h2>
-            <div className="pr-grid pr-grid--3">
-              {pick.map((item) => (
-                <div key={item.tag} className="s-card pr-pick">
-                  <span className="s-small">{item.tag}</span>
-                  <h3 className="s-h3">{item.title}</h3>
-                  <p className="s-body">{item.text}</p>
-                  <Link href={item.href} className="s-link">
-                    {item.label} &rarr;
-                  </Link>
+        <div className="cm-shelf">
+          {products.map((product, i) => {
+            const option = options[product.id];
+            return (
+              <TrackedLink
+                key={product.id}
+                href={product.url}
+                className="cm-row"
+                event="product_tile_click"
+                eventProps={{ product: product.id, position: i + 1, section: "products_page" }}
+              >
+                <Artwork id={product.id} />
+                <div>
+                  <p className="cm-caption">{option.goal}</p>
+                  <h2 className="s-h3">{product.title}</h2>
+                  <p className="s-body">{option.note}</p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
+                <div className="cm-decision">
+                  <span className="s-price">{product.priceLabel}</span>
+                  <span className="s-btn">{option.cta} <span aria-hidden="true">↗</span></span>
+                </div>
+              </TrackedLink>
+            );
+          })}
+        </div>
         <section className="s-sec">
           <div className="pr-in pr-split">
-            <h2 className="s-h2">Оплата, выдача и что будет, если формат не подойдёт</h2>
+            <h2 className="s-h2">Перед <span className="s-kw">покупкой</span></h2>
             <div className="pr-faq" style={{ marginTop: 0 }}>
               {faq.map((item) => (
                 <details key={item.title}>
