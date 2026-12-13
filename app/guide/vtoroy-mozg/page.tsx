@@ -1,3 +1,5 @@
+import ToolPair from "@/components/site/ToolPair";
+import Link from "next/link";
 import type { Metadata } from "next";
 
 // Unlisted lead-magnet page: reachable only via the direct URL handed out by
@@ -181,17 +183,22 @@ const col = { maxWidth: "68ch", marginLeft: "auto", marginRight: "auto" } as con
 
 export default function SecondBrainGuidePage() {
   return (
-    <main>
+    <main className="ed-read" id="guide-top">
       <section className="s-sec" style={{ paddingTop: 64 }}>
         <div style={col}>
+          <ToolPair names={["Claude","Obsidian"]}/>
           <p className="s-small" style={{ margin: 0 }}>Гайд из 11 шагов</p>
           <h1 className="s-h2" style={{ marginTop: 16, fontSize: "clamp(32px, 5vw + 8px, 64px)" }}>
-            Второй мозг: наведи Claude на хранилище Obsidian и больше не объясняй себя заново
+            Второй мозг <em>в Obsidian</em>
           </h1>
           <p className="s-sub" style={{ maxWidth: "none" }}>
-            Один вечер настройки — и хранилище, которое раскладывает себя в 7 утра, и модель, что с первой секунды
-            знает твою работу.
+            Подключи Claude к заметкам, чтобы каждый раз не объяснять заново, чем ты занимаешься.
           </p>
+          <details className="ed-toc">
+            <summary>Содержание гайда</summary>
+            {steps.filter(step => step.title).map(step =>
+              <a key={step.n} href={`#step-${step.n}`}>{step.n} · {step.title}</a>)}
+          </details>
         </div>
       </section>
 
@@ -220,7 +227,7 @@ export default function SecondBrainGuidePage() {
         <div style={col}>
           {steps.map((step, i) => (
             <div
-              key={i}
+              key={i} id={step.title ? `step-${step.n}` : undefined}
               className="grid min-w-0 gap-4 md:grid-cols-[72px_1fr]"
               style={{ padding: "28px 0", borderTop: i > 0 ? "1px solid var(--s-soft-2)" : 0 }}
             >
@@ -257,10 +264,11 @@ export default function SecondBrainGuidePage() {
               Поработай полгода — и это движок знаний, который не заменит никакой объём гугления, потому что каждая
               новая заметка связывается со всем, что уже накоплено.
             </p>
-            <p style={{ margin: 0, fontWeight: 700, color: "#fff" }}>Та же подписка. Совершенно другая машина.</p>
+            <p style={{ margin: 0, fontWeight: 700, color: "var(--green)" }}>Та же подписка. Совершенно другая машина.</p>
           </div>
         </div>
       </section>
+      <nav className="ed-end"><a href="#guide-top">К началу ↑</a><Link href="/products/consultation">Разобрать свою задачу ↗</Link></nav>
     </main>
   );
 }

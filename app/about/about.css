@@ -1,0 +1,72 @@
+.bio {padding-block:clamp(34px,4vw,68px) clamp(44px,6vw,92px); overflow-wrap:anywhere}
+.bio-hero,.bio-section {display:grid; grid-template-columns:1fr 1.2fr; gap:7%}
+.bio-hero {grid-template-columns:1.16fr 1fr; align-items:center; padding-bottom:clamp(40px,5vw,80px)}
+.bio h1,.bio h2,.bio h3 {margin:0; font:520 clamp(39px,4.25vw,66px)/1.06 Onest,sans-serif; letter-spacing:-.055em}
+.bio h1 {font-size:clamp(64px,7.2vw,108px); line-height:1.08; margin:24px 0; letter-spacing:-.065em}
+.bio h3,.bio summary {font:510 clamp(22px,1.9vw,29px)/1.18 Onest,sans-serif; letter-spacing:-.04em}
+.bio em {color:var(--green); font:italic 1.1em/.95 Book,Georgia,serif; letter-spacing:-.046em}
+.bio p,.bio dd {margin:18px 0 0; max-width:30em; font:400 clamp(17px,1.4vw,21px)/1.5 Onest,sans-serif; color:#50554d; letter-spacing:-.022em}
+.bio .bio-label {display:flex; align-items:center; gap:12px; margin:0; color:var(--green); font:500 12px/1.5 monospace; text-transform:uppercase; letter-spacing:.09em}
+.bio-label:before {content:""; width:30px; height:1px; background:currentColor}
+.bio figure {margin:0; position:relative; border-radius:24px; overflow:hidden; aspect-ratio:1.13}
+.bio figure img {width:100%; height:100%; object-fit:cover; object-position:center 28%; filter:grayscale(1)}
+.bio figcaption {position:absolute; right:7%; bottom:10%; color:white; font:clamp(40px,4.5vw,72px)/1 Ink,cursive; transform:rotate(-9deg)}
+.bio-links {display:flex; align-items:center; flex-wrap:wrap; gap:12px 26px; margin-top:30px}
+.bio a {display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:550; min-height:46px; line-height:1.25}
+.bio a:hover,.bio-section a,.bio summary:hover {color:var(--green)}
+.bio a.bio-btn {background:var(--green); color:white; border-radius:40px; min-height:56px; padding:12px 22px}
+.bio a.bio-btn:hover {background:#105737}
+.bio-facts {display:grid; grid-template-columns:repeat(3,1fr); gap:24px; padding:clamp(32px,4vw,60px) 0; border-top:1px solid var(--line); margin:0}
+.bio-facts dt {font:510 clamp(52px,5.6vw,90px)/1 Onest,sans-serif; color:var(--green); letter-spacing:-.06em}
+.bio-facts dd {max-width:19em; margin:12px 0 0; font-size:clamp(16px,1.3vw,19px)}
+.bio-section {padding-block:clamp(44px,5vw,80px); border-top:1px solid var(--line)}
+.bio-section ul,.bio-section ol {margin:0; list-style:none; padding:0}
+.bio-section .bio-tools {display:flex; gap:19px; margin-top:26px; align-items:center}
+.bio-list li {display:grid; grid-template-columns:90px 1fr; gap:18px}
+.bio-list li+li,.bio details+details {border-top:1px solid var(--line); margin-top:22px; padding-top:22px}
+.bio-list span {color:var(--green); padding-top:5px; font:500 14px/1.35 monospace}
+.bio-list p,.bio details p {font-size:clamp(16px,1.26vw,19px); margin-top:10px}
+.bio-section h2+a {margin-top:16px}
+.bio summary {display:flex; min-height:44px; gap:18px; justify-content:space-between; align-items:center; cursor:pointer; font-size:clamp(19px,1.6vw,26px); list-style:none}
+.bio summary::-webkit-details-marker {display:none}
+.bio summary svg {flex-shrink:0; color:var(--green)}
+.bio details[open] svg {transform:rotate(45deg)}
+.bio-final {background:#e7ede3; border-radius:24px; padding:clamp(25px,4.2vw,68px)}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes bio-enter {from{opacity:0; transform:translateY(18px)}}
+  @keyframes bio-ink {from{clip-path:inset(-20% 100% -40% -20%)}to{clip-path:inset(-20% -20% -40% -20%)}}
+  .bio-hero>div,.bio figure,.bio details[open] p {animation:bio-enter .6s cubic-bezier(.2,.8,.2,1) backwards}
+  .bio figure {animation-delay:.12s}
+  .bio figcaption {animation:bio-ink .9s .48s both}
+  .bio a,.bio svg,.bio img {transition:transform .35s,color .22s,background .22s}
+  .bio figure:hover img {transform:scale(1.035)}
+  .bio a:hover svg {transform:translate(3px,-3px)}
+  .bio-tools svg:hover {transform:rotate(-10deg) scale(1.14)}
+  @supports(animation-timeline:view()){
+    .bio-list li,.bio-facts>div,.bio-tools li {animation:bio-enter linear both; animation-timeline:view(); animation-range:entry 0% entry 95%}
+  }
+}
+@media(max-width:980px){
+  .bio-hero,.bio-section {gap:4%}
+  .bio-hero h1 {font-size:6.8vw}
+  .bio-hero figure {aspect-ratio:.87}
+  .bio-links {gap:8px 16px; font-size:15px}
+  .bio-list li {display:block}
+  .bio-list h3 {margin-top:6px}
+}
+@media(max-width:720px){
+  .bio-hero,.bio-section {grid-template-columns:1fr; gap:25px}
+  .bio-hero h1 {font-size:13vw; margin:17px 0}
+  .bio h2 {font-size:clamp(34px,9vw,47px)}
+  .bio-hero figure {aspect-ratio:1.2; border-radius:18px}
+  .bio figcaption {font-size:10.5vw}
+  .bio-links {margin-top:21px}
+  .bio a.bio-btn {min-height:49px; padding:10px 18px}
+  .bio-facts {grid-template-columns:1fr; gap:20px}
+  .bio-facts>div {display:grid; grid-template-columns:31% 1fr; align-items:center; gap:15px}
+  .bio-facts dt {font-size:clamp(36px,10vw,50px)}
+  .bio-facts dd {margin:0; font-size:15px}
+  .bio-section {padding-block:34px}
+  .bio details+details {margin-top:14px; padding-top:14px}
+  .bio-final {border-radius:18px}
+}

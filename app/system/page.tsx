@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TELEGRAM_URL } from "@/lib/products";
-import { AssembleHero } from "@/components/system/AssembleHero";
+import { Artwork, Marks } from "@/components/commerce/Artwork";
+import "@/components/commerce/commerce.css";
 import { SystemJsonLd } from "@/components/seo/SystemJsonLd";
 import "./system.css";
 
@@ -186,29 +187,23 @@ function PayButton({ label = `Войти в клуб · ${PRICE}` }: { label?: s
 export default function SystemPage() {
 
   return (
-    <div className="sys" data-motion-page>
+    <div className="sys commerce ed-wrap" data-motion-page>
       <main>
-        {/* Первый экран: буквы собираются в СИСТЕМА на зелёном поле */}
-        <AssembleHero
-          eyebrow={
-            <span>
-              <Link href="/products" className="s-link">
-                Все продукты
-              </Link>{" "}
-              · клуб · вход открыт
-            </span>
-          }
-        >
-          <p className="s-lead" style={{ color: "#fff" }}>
-            Клуб специалистов и предпринимателей, которые выстраивают свою работу с нейросетями. Один платёж — доступ навсегда.
-          </p>
-          <div style={{ marginTop: 28 }}>
-            <PayButton />
+        <section className="cm-club">
+          <div>
+            <Link href="/products" className="cm-back">← Все форматы</Link>
+            <h1 className="s-h1">Клуб <span className="s-kw">Система</span></h1>
+            <p className="s-lead">
+              Каждый месяц берём одну задачу. В понедельник ты получаешь урок, в воскресенье встречаемся в эфире. Между ними — практика и чат в Telegram.
+            </p>
+            <div className="cm-entry"><PayButton /><a href="#program" className="s-link">Что внутри ↓</a></div>
+            <p className="s-small">Один платёж · доступ навсегда</p>
           </div>
-          <p style={{ marginTop: 16, color: "#e7f6ee", fontSize: 15 }}>
-            {PRICE} один раз · доступ навсегда
-          </p>
-        </AssembleHero>
+          <div className="cm-club-art">
+            <Artwork id="system" />
+            <Marks names={["Claude", "Codex", "Telegram"]} />
+          </div>
+        </section>
 
         {/* Коротко: четыре факта, чтобы не искать их по странице */}
         <section className="s-sec sys-facts-sec">
@@ -253,7 +248,7 @@ export default function SystemPage() {
         {/* Главная идея */}
         <section className="s-sec sys-idea" style={{ paddingBottom: "var(--s-gap)" }}>
           <h2 data-m="reveal" className="s-h2">
-            Без системы всё держится на силе воли
+            Один месяц — <span className="s-kw">одна задача</span>
           </h2>
           <p data-m="reveal" className="s-lead">
             Ты один отвечаешь за контент, заявки, клиентов и деньги. Неделю держишь всё, потом что-то проседает, и через
@@ -263,7 +258,7 @@ export default function SystemPage() {
         </section>
 
         {/* Карта системы */}
-        <section className="s-sec">
+        <section className="s-sec" id="program">
           <div className="sys-head">
             <h2 data-m="reveal" className="s-h2">
               Блоки твоей работы

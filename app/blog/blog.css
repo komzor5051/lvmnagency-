@@ -1,55 +1,130 @@
-/* =============================================================================
-   BLOG — тело статьи и список на чёрном фоне.
-   Подключается из app/blog/layout.tsx. Цвета и размеры берутся из app/site.css
-   (--s-*), новых цветов нет.
-   ============================================================================= */
-
-/* Список статей: строки на --s-soft, hover — зелёный фон */
-.blog-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.blog-row {
-  display: grid;
-  gap: 8px;
-  padding: 20px;
-  border-radius: var(--s-r-md);
-  background: var(--s-soft);
-  color: var(--s-ink);
-  text-decoration: none;
-  transition: background-color 200ms ease;
+.journal, .bl-article {
+  --s-text: #31352f;
+  --s-ink: #171915;
+  --s-muted: #60655d;
+  --s-soft: #e9ede5;
+  --s-soft-2: var(--line);
+  --s-green: var(--green);
+  --s-signal: var(--green);
+  padding-block: clamp(38px, 5vw, 84px) 80px;
+  overflow-wrap: anywhere;
 }
-.blog-row-title { margin: 0; font: 700 clamp(19px, 1.6vw, 24px) / 1.2 var(--s-body); letter-spacing: -0.02em; color: #fff; }
-.blog-row-desc { margin: 0; font-size: 16px; line-height: 1.45; color: var(--s-muted); max-width: 70ch; }
-.blog-row-date { font-size: var(--s-step-small); color: var(--s-muted); }
-@media (min-width: 900px) {
-  .blog-row { grid-template-columns: 11rem 1fr; column-gap: 32px; padding: 28px 32px; }
-  .blog-row-date { grid-column: 1; grid-row: 1 / span 2; padding-top: 4px; }
-  .blog-row-title, .blog-row-desc { grid-column: 2; }
+.journal-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: clamp(36px, 4vw, 62px);
 }
-@media (hover: hover) and (pointer: fine) {
-  .blog-row:hover { background: var(--s-green); }
-  .blog-row:hover .blog-row-desc,
-  .blog-row:hover .blog-row-date { color: #fff; }
+.journal-head h1 {
+  margin: 20px 0 0;
+  font: 510 clamp(58px, 6.7vw, 105px)/1 Onest, sans-serif;
+  letter-spacing: -.06em;
 }
-.blog-row:focus-visible { background: var(--s-green); }
-
-/* Шапка статьи и колонка текста */
-.blog-col { max-width: 68ch; margin: 0 auto; }
-.blog-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 20px; font-size: var(--s-step-small); color: var(--s-muted); }
-.blog-meta a { color: #fff; }
-.blog-title {
-  margin: 0;
-  font-family: var(--s-display);
-  font-weight: 700;
+.journal-head em {
+  display: block;
+  color: var(--green);
+  font: italic 1.09em/.95 Book, Georgia, serif;
+  letter-spacing: -.043em;
+}
+.journal-head > p {
+  max-width: 22em;
+  color: var(--s-muted);
+  font-size: clamp(17px, 1.48vw, 21px);
+  line-height: 1.5;
+  margin-bottom: .3em;
+}
+.journal-label, .bl-article .blog-back {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--green);
+  font: 500 12px/1.4 monospace;
   text-transform: uppercase;
-  letter-spacing: -0.03em;
-  font-size: clamp(32px, 5.2vw + 8px, 68px);
-  line-height: 0.98;
-  overflow-wrap: break-word;
-  hyphens: manual;
+  letter-spacing: .09em;
 }
-.blog-article-grid { display: grid; gap: 24px; }
-@media (min-width: 1024px) {
-  .blog-article-grid { grid-template-columns: 13rem minmax(0, 68ch) 13rem; justify-content: center; gap: 40px; }
-  .blog-article-main { grid-column: 2; }
+.journal-label::before {content:""; width:30px; height:1px; background:currentColor}
+.journal-controls, .journal-filters, .journal-search, .journal-read, .journal-empty button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.journal-controls {justify-content:space-between; gap:18px; padding-block:22px; border-top:1px solid var(--line)}
+.journal-search {order:2; border:1px solid var(--line); border-radius:36px; padding:0 18px; width:clamp(210px,22vw,340px); color:var(--s-muted)}
+.journal-search:focus-within {border-color:var(--green); color:var(--green)}
+.journal-search input {width:100%; min-width:0; font:inherit; height:46px; outline:0; color:#171915}
+.journal-search input::placeholder {color:var(--s-muted)}
+.journal-filters {flex-wrap:wrap; gap:6px}
+.journal-filters button {padding:0 16px; border-radius:32px; border:1px solid var(--line); min-height:46px; cursor:pointer; font-size:15px; white-space:nowrap}
+.journal-filters button:hover {border-color:var(--green)}
+.journal-filters button[aria-pressed=true] {background:var(--green); border-color:var(--green); color:white}
+.journal-empty {padding-block:40px; border-top:1px solid var(--line)}
+.journal-empty button {min-height:44px; color:var(--green); cursor:pointer}
+.journal-list {margin:0; padding:0; list-style:none}
+.journal-row {display:grid; grid-template-columns:18% minmax(0,1fr) auto; gap:28px; padding-block:32px; border-top:1px solid var(--line); color:var(--s-ink); text-decoration:none}
+.journal-date {display:flex; flex-direction:column; gap:5px; font-size:15px; color:var(--s-muted)}
+.journal-summary h2 {font:520 clamp(24px,2.2vw,36px)/1.15 Onest,sans-serif; letter-spacing:-.045em; margin:0; text-wrap:pretty}
+.journal-summary p {font-size:17px; margin:14px 0 0; color:var(--s-muted); line-height:1.5; max-width:76ch; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden}
+.journal-row:is(:hover,:focus-visible) {color:var(--green)}
+.journal-feature {grid-template-columns:minmax(0,46%) 1fr; grid-template-rows:1fr auto 1fr; gap:22px 5%; padding-block:34px 44px}
+.journal-art {grid-row:1/4; border-radius:20px; overflow:hidden; background:#e1ebdf; display:grid; place-items:center; color:var(--green)}
+.journal-art img {width:100%; height:100%; object-fit:cover}
+.journal-art svg {width:100%; max-height:360px}
+.journal-feature .journal-date {align-self:end; flex-direction:row; gap:20px}
+.journal-feature h2 {font-size:clamp(30px,3vw,46px); line-height:1.08}
+.journal-feature p {-webkit-line-clamp:3}
+.journal-read {align-self:start; font-weight:550; color:var(--green)}
+.bl-article .blog-back {min-height:44px; margin-bottom:24px}
+.bl-article .blog-title {
+  font:530 clamp(36px,4.8vw,76px)/1.06 Onest,sans-serif;
+  letter-spacing:-.053em;
+  text-wrap:balance;
+  margin:0;
+}
+.blog-col {max-width:1040px; margin:0 auto 46px}
+.blog-meta {display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin-top:24px; color:var(--s-muted); font-size:15px}
+.blog-meta a {color:var(--green); font-weight:550}
+.blog-cover {margin-top:32px; width:100%; height:auto; border-radius:20px}
+.blog-article-grid {display:grid; grid-template-columns:minmax(0,1fr); gap:24px; max-width:760px; margin:auto}
+@media(min-width:1024px){
+  .blog-article-grid:has(.blog-toc-side) {max-width:1080px; grid-template-columns:minmax(190px,24%) 1fr; gap:5%}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes journal-in {from {opacity:0; transform:translateY(16px)}}
+  .journal-head,.blog-col,.journal-feature {animation:journal-in .6s cubic-bezier(.16,.85,.26,1) backwards}
+  .journal-feature {animation-delay:.16s}
+  .journal-filters button,.journal-row,.journal-row svg {transition:color .25s, background .25s, transform .25s}
+  .journal-art img,.journal-art svg {transition:transform .65s}
+  .journal-row:hover .journal-art :is(img,svg) {transform:scale(1.035)}
+  .journal-row:hover > svg,.journal-row:hover .journal-read svg {transform:translate(3px,-3px)}
+}
+@media(max-width:1020px){
+  .journal-controls,.journal-head {flex-direction:column; align-items:stretch}
+  .journal-head > p {max-width:38em}
+  .journal-search {order:0; width:100%}
+  .journal-row {gap:20px}
+  .journal-feature {grid-template-columns:40% 1fr; gap:16px 4%}
+}
+@media(max-width:720px){
+  .journal-head {gap:18px; margin-bottom:22px}
+  .journal-head h1 {font-size:13vw; margin-top:16px}
+  .journal-head > p {font-size:16px}
+  .journal-filters button {min-height:44px; padding:0 12px; font-size:14px}
+  .journal-row {grid-template-columns:1fr auto; gap:13px; padding-block:24px}
+  .journal-summary {grid-column:1/-1}
+  .journal-row > svg {grid-column:2; grid-row:1}
+  .journal-date {flex-direction:row; font-size:13px; gap:14px}
+  .journal-summary p {font-size:15px; margin-top:10px}
+  .journal-feature {display:flex; flex-direction:column; gap:18px; padding-top:0; border:0}
+  .journal-feature h2 {font-size:27px}
+  .journal-feature .journal-date {align-self:start}
+  .journal-art {aspect-ratio:1.91; border-radius:14px}
+  .bl-article {padding-top:16px}
+  .bl-article .blog-back {margin-bottom:12px}
+  .bl-article .blog-title {font-size:clamp(30px,7.7vw,43px)}
+  .blog-meta {font-size:13px; gap:5px 8px; margin-top:16px}
+  .blog-col {margin-bottom:26px}
+  .blog-cover {border-radius:12px; margin-top:20px}
 }
 
 /* Пред/след */
@@ -60,15 +135,15 @@
   padding: 16px 20px;
   border-radius: var(--s-r-md);
   background: var(--s-soft);
-  color: #fff;
+  color: var(--s-ink);
   text-decoration: none;
   transition: background-color 200ms ease;
 }
 .blog-pn a span { display: block; margin-bottom: 4px; font-size: var(--s-step-small); color: var(--s-muted); }
 .blog-pn a strong { font-weight: 600; line-height: 1.3; }
 @media (hover: hover) and (pointer: fine) {
-  .blog-pn a:hover { background: var(--s-green); }
-  .blog-pn a:hover span { color: #fff; }
+  .blog-pn a:hover { background: var(--s-green); color:white; }
+  .blog-pn a:hover span { color: white; }
 }
 
 /* Оглавление */
@@ -81,7 +156,7 @@
   padding: 0 16px;
   border-radius: var(--s-r-md);
   background: var(--s-soft);
-  color: #fff;
+  color: var(--s-ink);
   font: 600 16px/1 var(--s-body);
 }
 .blog-toc-list { list-style: none; margin: 4px 0 0; padding: 8px 16px; border-radius: var(--s-r-md); background: var(--s-soft); }
@@ -89,8 +164,8 @@
 .blog-toc-side ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; }
 .blog-toc a { display: block; padding: 6px 0; font-size: 14px; line-height: 1.3; color: var(--s-muted); text-decoration: none; transition: color 200ms ease; }
 .blog-toc a.is-l3 { padding-left: 14px; }
-.blog-toc a.is-active { color: #fff; font-weight: 600; }
-@media (hover: hover) and (pointer: fine) { .blog-toc a:hover { color: #fff; } }
+.blog-toc a.is-active { color: var(--green); font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .blog-toc a:hover { color: var(--s-ink); } }
 
 /* CTA в конце статьи */
 .blog-cta { margin-top: 48px; }
@@ -99,17 +174,17 @@
 /* Тело статьи */
 .blog-prose {
   --tw-prose-body: var(--s-text);
-  --tw-prose-headings: #fff;
+  --tw-prose-headings: var(--s-ink);
   --tw-prose-lead: var(--s-text);
-  --tw-prose-links: #fff;
-  --tw-prose-bold: #fff;
+  --tw-prose-links: var(--s-ink);
+  --tw-prose-bold: var(--s-ink);
   --tw-prose-counters: var(--s-muted);
   --tw-prose-bullets: var(--s-signal);
   --tw-prose-hr: var(--s-soft-2);
   --tw-prose-quotes: var(--s-text);
   --tw-prose-quote-borders: var(--s-green);
   --tw-prose-captions: var(--s-muted);
-  --tw-prose-code: #fff;
+  --tw-prose-code: var(--s-ink);
   --tw-prose-pre-code: var(--s-text);
   --tw-prose-pre-bg: var(--s-soft);
   --tw-prose-th-borders: var(--s-soft-2);
@@ -128,21 +203,21 @@
 .prose.blog-prose h3,
 .prose.blog-prose h4 {
   font-family: var(--s-body);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 570;
+  letter-spacing: -0.035em;
   line-height: 1.2;
-  color: #fff;
+  color: var(--s-ink);
   scroll-margin-top: 6rem;
 }
 .prose.blog-prose h2 { font-size: 1.75rem; margin-top: 2.75rem; margin-bottom: 1rem; }
 .prose.blog-prose h3 { font-size: 1.3rem; margin-top: 2rem; margin-bottom: 0.75rem; }
-.prose.blog-prose strong { color: #fff; }
+.prose.blog-prose strong { color: var(--s-ink); }
 
 .prose.blog-prose a {
-  color: #fff;
+  color: var(--green);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, #fff 45%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--s-ink) 45%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
@@ -173,7 +248,7 @@
 .prose.blog-prose code { font-family: var(--s-body); font-weight: 500; }
 .prose.blog-prose :not(pre) > code {
   background: var(--s-soft);
-  color: #fff;
+  color: var(--s-ink);
   border-radius: 6px;
   padding: 0.125rem 0.375rem;
   font-size: 0.9em;
@@ -185,7 +260,7 @@
   background: var(--s-soft);
   color: var(--s-text);
   border-radius: var(--s-r-md);
-  padding: 16px 20px;
+  padding: 46px 20px 16px;
   font-size: 0.9rem;
   line-height: 1.6;
   overflow-x: auto;
@@ -205,7 +280,7 @@
   border-collapse: collapse;
 }
 .prose.blog-prose thead { border-bottom: 1px solid var(--s-soft-2); }
-.prose.blog-prose th { color: #fff; text-align: left; background: var(--s-soft); }
+.prose.blog-prose th { color: var(--s-ink); text-align: left; background: var(--s-soft); }
 .prose.blog-prose th,
 .prose.blog-prose td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--s-soft-2); }
 
@@ -219,15 +294,15 @@
   border: 0;
   border-radius: 8px;
   background: var(--s-soft-2);
-  color: #fff;
+  color: var(--s-ink);
   font: 600 13px/1 var(--s-body);
   cursor: pointer;
   transition: background-color 200ms ease;
 }
-.blog-copy:hover, .blog-copy.is-done { background: var(--s-green); }
+.blog-copy:hover, .blog-copy.is-done { background: var(--s-green); color:white; }
 .blog-copy-block {
   margin: 12px 0;
-  padding: 12px 14px;
+  padding: 46px 14px 16px;
   border-radius: var(--s-r-md);
   background: var(--s-soft);
   color: var(--s-text);
@@ -263,7 +338,7 @@
   background: var(--s-green);
   background-image: none;
   box-shadow: none;
-  color: #fff;
+  color: white;
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
@@ -281,3 +356,15 @@
   .prose.blog-prose [data-ai-content-cta] { padding: 1rem; }
   .prose.blog-prose [data-ai-content-cta] .ai-content-cta__button { width: 100%; }
 }
+
+.bl-article .blog-cta {padding:clamp(24px,4vw,48px); border-radius:20px; background:#e5ede3}
+.bl-article .blog-cta .s-h3 {font:540 clamp(28px,3vw,42px)/1.1 Onest,sans-serif; letter-spacing:-.05em}
+.bl-article .blog-cta .s-small {font:500 12px/1.4 monospace; color:var(--green); text-transform:uppercase; letter-spacing:.09em}
+.bl-article :is(.blog-cta .s-btn,.blog-prose [data-ai-content-cta] .ai-content-cta__button) {border-radius:40px; background:var(--green); color:white; font-weight:550}
+.bl-article .blog-cta .s-btn:hover {background:#105737}
+.bl-article .blog-work a:hover {color:var(--green)}
+.bl-article .blog-prose :where(h2,h3,h4,p) {text-transform:none}
+.bl-article .blog-article-main {overflow-wrap:anywhere}
+.bl-article .blog-prose {overflow-wrap:anywhere}
+.bl-article .blog-pn {grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.bl-article .blog-pn {grid-template-columns:repeat(2,minmax(0,1fr))}}

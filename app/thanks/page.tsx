@@ -4,7 +4,7 @@ import { getProduct, TELEGRAM_URL } from "@/lib/products";
 import { ThanksClient } from "./ThanksClient";
 
 export const metadata: Metadata = {
-  title: "Оплата прошла",
+  title: "Статус оплаты",
   robots: { index: false, follow: false },
 };
 
@@ -23,21 +23,21 @@ export default async function ThanksPage({
   const status = one(sp.status);
   const failed = Boolean(status) && status !== "success";
 
-  const W = { maxWidth: 1200, margin: "0 auto" } as const;
+  const W = { maxWidth: 900, margin: "0 auto" } as const;
 
   return (
-    <main>
+    <main className="ed-service ed-wrap">
       <ThanksClient product={productId} clickId={one(sp.cid)} status={status} />
       <section className="s-sec" style={{ paddingTop: 32 }}>
         <div style={W}>
           <p className="s-small" style={{ margin: "0 0 16px" }}>{failed ? "Оплата не прошла" : "Оплата прошла"}</p>
-          <h1 className="s-h2" style={{ maxWidth: "12ch" }}>
-            {failed ? "Платёж не завершился" : <>Спасибо. {product?.title ?? "Заказ"} оплачен</>}
+          <h1 className="s-h2" style={{ maxWidth: "22ch" }}>
+            {failed ? "Платёж не завершился" : <><em>Спасибо за покупку</em>{product && <span className="ed-order-title">{product.title}</span>}</>}
           </h1>
 
           {failed ? (
             <p className="s-sub">
-              Деньги не списались. Попробуй ещё раз или напиши мне, разберёмся вручную.
+              Проверь статус платежа в банке. Если деньги списались, напиши мне в Telegram.
             </p>
           ) : (
             <p className="s-sub">
@@ -47,7 +47,7 @@ export default async function ThanksPage({
           )}
 
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 28 }}>
-            {failed && productId && (
+            {failed && product && (
               <Link href={`/products/${productId}`} className="s-btn s-btn--green">
                 Вернуться к оплате
               </Link>

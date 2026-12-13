@@ -1,9 +1,5 @@
-/* Квиз аудита в новом дизайне: чёрный фон, карточки #171717 со скруглением 20px,
-   белые заглавные Jost, Onest, один зелёный акцент. Цвета и размеры только из
-   app/site.css. Классы aq-* принадлежат только этой странице. */
-
 .aq-page {
-  min-height: 100svh;
+  min-height: calc(100svh - 94px);
   background: var(--s-bg);
   color: var(--s-text);
   font-family: var(--s-body);
@@ -21,8 +17,8 @@
 .aq-step h2 {
   margin: 0 0 20px;
   font-family: var(--s-display);
-  font-weight: 700;
-  text-transform: uppercase;
+  font-weight: 550;
+  text-transform: none;
   letter-spacing: -0.03em;
   line-height: 1;
   font-size: clamp(28px, 5vw + 8px, 52px);
@@ -46,7 +42,7 @@
 .aq-option:active { transform: scale(0.98); }
 .aq-option.selected { background: var(--s-green); color: #fff; }
 @media (hover: hover) and (pointer: fine) {
-  .aq-option:hover { background: #2e2e2e; }
+  .aq-option:hover { background: #dae9dc; }
   .aq-option.selected:hover { background: var(--s-green-dark); }
 }
 .aq-input,
@@ -67,7 +63,7 @@
 .aq-input:focus,
 .aq-textarea:focus { outline: 3px solid var(--s-signal); outline-offset: 2px; }
 
-.aq-error { margin: 16px 0 0; padding: 14px 16px; border-radius: var(--s-r-md); background: var(--s-soft-2); color: #fff; font-weight: 600; }
+.aq-error { margin: 16px 0 0; padding: 14px 16px; border-radius: var(--s-r-md); background: var(--s-soft-2); color: var(--s-ink); font-weight: 600; }
 
 /* Кнопки */
 .aq-nav-buttons { display: flex; gap: 10px; margin-top: 24px; }
@@ -90,20 +86,20 @@
 .aq-btn-back:active,
 .aq-btn-next:active,
 .aq-cta-btn:active { transform: scale(0.97); }
-.aq-btn-back { background: var(--s-soft-2); color: #fff; }
+.aq-btn-back { background: var(--s-soft-2); color: var(--s-ink); }
 .aq-btn-next,
 .aq-cta-btn { background: var(--s-green); color: #fff; flex: 1; }
 .aq-cta-btn { flex: none; }
 .aq-btn-next:disabled { opacity: 0.4; cursor: not-allowed; }
 @media (hover: hover) and (pointer: fine) {
-  .aq-btn-back:hover { background: #2e2e2e; }
+  .aq-btn-back:hover { background: #dae9dc; }
   .aq-btn-next:not(:disabled):hover,
   .aq-cta-btn:hover { background: var(--s-green-dark); }
 }
 
 /* Загрузка */
 .aq-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60svh; text-align: center; }
-.aq-loading h2 { margin: 24px 0 8px; font-family: var(--s-display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.03em; font-size: clamp(28px, 5vw + 8px, 48px); color: var(--s-ink); }
+.aq-loading h2 { margin: 24px 0 8px; font-family: var(--s-display); font-weight: 550; text-transform: none; letter-spacing: -0.03em; font-size: clamp(28px, 5vw + 8px, 48px); color: var(--s-ink); }
 .aq-loading p { max-width: 380px; margin: 0; font-size: 16px; line-height: 1.5; color: var(--s-muted); }
 .aq-spinner { width: 40px; height: 40px; border: 3px solid var(--s-soft-2); border-top-color: var(--s-green); border-radius: 50%; animation: aq-spin 0.8s linear infinite; }
 @keyframes aq-spin { to { transform: rotate(360deg); } }
@@ -111,23 +107,23 @@
 /* Результат */
 .aq-result-header { margin-bottom: 28px; }
 .aq-label { display: block; margin-bottom: 14px; font-size: var(--s-step-small); color: var(--s-muted); }
-.aq-result-header h1 { margin: 0; font-family: var(--s-display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.04em; line-height: 0.95; font-size: clamp(34px, 6vw + 8px, 68px); color: var(--s-ink); }
+.aq-result-header h1 { margin: 0; font-family: var(--s-display); font-weight: 550; text-transform: none; letter-spacing: -0.04em; line-height: 0.95; font-size: clamp(34px, 6vw + 8px, 68px); color: var(--s-ink); }
 .aq-summary { margin: 18px 0 0; font-size: var(--s-step-body); line-height: 1.55; color: var(--s-text); }
 .aq-stats-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; }
 .aq-stat { border-radius: var(--s-r-lg); background: var(--s-soft); padding: 20px; }
-.aq-stat-value { display: block; margin-bottom: 4px; font-family: var(--s-display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.03em; font-size: clamp(26px, 3vw, 36px); line-height: 1.05; color: var(--s-ink); }
+.aq-stat-value { display: block; margin-bottom: 4px; font-family: var(--s-display); font-weight: 550; text-transform: none; letter-spacing: -0.03em; font-size: clamp(26px, 3vw, 36px); line-height: 1.05; color: var(--s-ink); }
 .aq-stat-label { font-size: var(--s-step-small); color: var(--s-muted); }
 .aq-automations { display: grid; gap: 10px; margin-bottom: 28px; }
 .aq-auto-card { border-radius: var(--s-r-lg); background: var(--s-soft); padding: 22px 20px; }
 .aq-auto-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
 .aq-auto-priority { font: 700 16px/1 var(--s-display); color: var(--s-muted); }
-.aq-auto-head h3 { margin: 0; font-weight: 700; font-size: clamp(20px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.02em; color: var(--s-ink); }
+.aq-auto-head h3 { margin: 0; font-weight: 550; font-size: clamp(20px, 2vw, 26px); line-height: 1.15; letter-spacing: -0.02em; color: var(--s-ink); }
 .aq-auto-card p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--s-text); }
 .aq-auto-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: var(--s-step-small); }
 .aq-auto-time { color: var(--s-ink); font-weight: 600; }
 .aq-first-step { border-radius: var(--s-r-lg); background: var(--s-green); padding: 24px 20px; margin-bottom: 10px; }
 .aq-first-step h3,
-.aq-cta-block h3 { margin: 0 0 10px; font-weight: 700; font-size: clamp(22px, 2vw, 30px); line-height: 1.15; letter-spacing: -0.02em; color: #fff; }
+.aq-cta-block h3 { margin: 0 0 10px; font-weight: 550; font-size: clamp(22px, 2vw, 30px); line-height: 1.15; letter-spacing: -0.02em; color: #fff; }
 .aq-first-step p,
 .aq-cta-block p { margin: 0; font-size: var(--s-step-body); line-height: 1.55; color: #fff; }
 .aq-cta-block { border-radius: var(--s-r-lg); background: var(--s-soft); padding: 24px 20px; }
@@ -147,3 +143,18 @@
   .aq-progress-fill, .aq-option, .aq-btn-back, .aq-btn-next, .aq-cta-btn { transition: none; }
   .aq-spinner { animation-duration: 2s; }
 }
+
+.aq-title {font:500 clamp(38px,5vw,68px)/1.08 Onest,sans-serif;letter-spacing:-.06em;margin-bottom:28px}
+.aq-title em {font:italic 1.15em/1 Book,serif;color:var(--green)}
+.aq-container {max-width:890px}
+.aq-container--stage {justify-content:flex-start;padding-top:clamp(32px,5vw,70px)}
+.aq-step {background:#edf0e9;padding:clamp(18px,3.2vw,44px)}
+.aq-step h2 {line-height:1.1;font-size:clamp(26px,3vw,42px);letter-spacing:-.05em}
+.aq-step-num {font-family:monospace;color:var(--green)}
+.aq-option:not(.selected),.aq-input,.aq-textarea {background:white;border:1px solid var(--line)}
+.aq-option:not(.selected):hover {background:#f6fcf7;border-color:var(--green)}
+.aq-btn-next,.aq-btn-back,.aq-cta-btn {border-radius:44px;padding-inline:clamp(13px,2vw,26px);font-size:16px}
+.aq-stat-value,.aq-cta-block h3 {color:var(--green)}
+.aq-auto-complexity {background:#202620;border-radius:8px;padding:3px 8px}
+@media(min-width:640px){.aq-options{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){.aq-step{animation:ed-in .32s ease-out}}

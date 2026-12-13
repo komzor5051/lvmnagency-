@@ -216,6 +216,7 @@ export default async function ArticlePage({ params }: Props) {
     year: "numeric",
     month: "long",
     day: "numeric",
+    timeZone: "Europe/Moscow",
   });
 
   const minutes = readingTime(post.content_md);
@@ -234,16 +235,16 @@ export default async function ArticlePage({ params }: Props) {
   const howToSteps = extractHowToSteps(rawHtml);
 
   return (
-    <div>
+    <main>
       <ReadingProgress target=".bl-article" />
-      <article className="s-sec bl-article" style={{ paddingTop: "48px", paddingBottom: "var(--s-gap)" }}>
-        <nav className="blog-col" style={{ maxWidth: "none", marginBottom: "32px" }}>
-          <Link href="/blog" className="s-link s-small">
+      <article className="ed-wrap bl-article">
+        <nav aria-label="Назад в блог">
+          <Link href="/blog" className="blog-back">
             &larr; Все заметки
           </Link>
         </nav>
 
-        <header className="blog-col" style={{ marginBottom: "48px" }}>
+        <header className="blog-col">
           <h1 className="blog-title">{post.title}</h1>
           <div className="blog-meta">
             <Link href="/about" className="s-link">
@@ -270,7 +271,7 @@ export default async function ArticlePage({ params }: Props) {
               loading="eager"
               fetchPriority="high"
               decoding="async"
-              style={{ marginTop: "32px", width: "100%", height: "auto", borderRadius: "var(--s-r-md)", aspectRatio: "2 / 1", objectFit: "cover" }}
+              className="blog-cover"
             />
           )}
         </header>
@@ -445,6 +446,6 @@ export default async function ArticlePage({ params }: Props) {
           }}
         />
       )}
-    </div>
+    </main>
   );
 }
