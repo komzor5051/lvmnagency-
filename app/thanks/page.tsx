@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { offerAt } from "@/lib/neiroseti";
 import { getProduct, TELEGRAM_URL } from "@/lib/products";
 import { ThanksClient } from "./ThanksClient";
 
@@ -43,6 +44,7 @@ export default async function ThanksPage({
             <p className="s-sub">
               Чек и доступ ушли на почту, которую ты указал. Если письма нет через
               десять минут, проверь спам и напиши мне — отправлю руками.
+              {productId === "neiroseti" && !offerAt(new Date()).started && " Уроки откроются 18 января."}
             </p>
           )}
 

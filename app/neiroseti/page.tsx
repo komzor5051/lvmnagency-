@@ -7,12 +7,13 @@ import { TELEGRAM_URL } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 import "./neiroseti.css";
 
-// Цена меняется по дате, поэтому страница пересобирается раз в минуту.
-export const revalidate = 60;
+// Цена меняется по дате: считаем на каждый запрос, чтобы после полуночи
+// первый посетитель не увидел старую.
+export const dynamic = "force-dynamic";
 
 const title = "Нейросети в работе — мини-курс из 5 уроков";
 const description =
-  "5 видеоуроков по 10–15 минут: какие нейросети работают в России, как ставить им задачу, контент, переписка, документы и свой ИИ-ассистент. Старт 18 января.";
+  "5 видеоуроков по 10–15 минут: какие нейросети работают в России, как ставить им задачу, контент, переписка, документы и свой ИИ-ассистент.";
 
 export const metadata: Metadata = {
   title,
@@ -53,12 +54,12 @@ const bonuses = [
   ["Эфир", "с разбором задач участников"],
 ];
 
-function faq(presale: boolean) {
+function faq(presale: boolean, started: boolean) {
   return [
     ["Нужно уметь программировать?", "Нет, курс для предпринимателей, экспертов и маркетологов. Задачи нейросети ставишь обычными словами."],
     ["Нейросети из курса работают в России?", "Да, с этого начинается первый урок: что работает и с чего начать."],
     ["Сколько времени занимает?", "5 уроков по 10–15 минут, около часа видео. Остальное — твоя практика на своих задачах."],
-    ["Когда откроются уроки?", "Курс стартует 18 января."],
+    ["Когда откроются уроки?", started ? "Курс уже идёт, он стартовал 18 января." : "Курс стартует 18 января."],
     [
       "Что придёт после оплаты?",
       presale
@@ -69,11 +70,12 @@ function faq(presale: boolean) {
 }
 
 export default function NeirosetiPage() {
-  const { presale, price } = offerAt(new Date());
+  const { presale, started, price } = offerAt(new Date());
+  const start = started ? "курс уже идёт" : "старт 18 января";
   const cta = presale ? `Записаться за ${price}` : `Купить за ${price}`;
   const terms = presale
     ? "Предзапись до 31 декабря включительно. С\u00a01\u00a0января — 12\u00a0000\u00a0₽."
-    : "Один платёж. Старт курса 18 января.";
+    : `Один платёж, ${start}.`;
 
   const pay = (section: string) => (
     <div className="nr-pay">
@@ -91,7 +93,7 @@ export default function NeirosetiPage() {
     <main className="commerce ed-wrap nr">
       <section className="nr-hero">
         <div>
-          <p className="cm-caption">Мини-курс · старт 18 января</p>
+          <p className="cm-caption">Мини-курс · {start}</p>
           <h1 className="s-h1">
             Нейросети <span className="s-kw">в работе</span>
           </h1>
@@ -132,7 +134,7 @@ export default function NeirosetiPage() {
       <section className="s-sec nr-split">
         <div>
           <h2 className="s-h2">5 уроков</h2>
-          <p className="s-sub">Каждый урок — запись экрана по 10–15 минут.</p>
+          <p className="s-sub">Каждый урок идёт 10–15 минут.</p>
           <a href="#price" className="s-link nr-jump">
             К цене
           </a>
@@ -196,7 +198,7 @@ export default function NeirosetiPage() {
       <section className="s-sec nr-split">
         <h2 className="s-h2">Вопросы до оплаты</h2>
         <div className="sys-faq">
-          {faq(presale).map(([q, a]) => (
+          {faq(presale, started).map(([q, a]) => (
             <details key={q}>
               <summary>{q}</summary>
               <p>{a}</p>
