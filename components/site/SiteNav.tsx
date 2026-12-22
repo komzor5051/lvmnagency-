@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { TELEGRAM_URL } from "@/lib/products";
+import { useNewYear } from "./useNewYear";
 
 const links = [
   ["/products", "Продукты"],
@@ -15,6 +16,7 @@ const links = [
 
 export default function SiteNav() {
   const pathname = usePathname();
+  const newYear = useNewYear();
   const [open, setOpen] = useState(false);
   const shell = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -40,7 +42,7 @@ export default function SiteNav() {
   }, [open]);
   return (
     <header className="ed-wrap ed-head" ref={shell}>
-      <Link href="/" className="ed-brand" onClick={() => setOpen(false)}>
+      <Link href="/" className="ed-brand" data-winter={newYear || undefined} onClick={() => setOpen(false)}>
         <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
           <path stroke="currentColor" strokeWidth="4" strokeLinecap="round" d="M20 2v36M2 20h36M11 4.41l18 31.18M4.41 11l31.18 18M4.41 29l31.18-18M11 35.59l18-31.18"/>
         </svg>Влад Лямин

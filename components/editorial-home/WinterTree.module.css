@@ -1,0 +1,14 @@
+@media (prefers-reduced-motion: no-preference) {
+  .lights {
+    animation: twinkle 1.6s ease-in-out infinite alternate;
+  }
+
+  .lights + .lights {
+    animation-delay: -1.6s;
+  }
+}
+
+@keyframes twinkle {
+  from { opacity: .36; }
+  to { opacity: 1; }
+}

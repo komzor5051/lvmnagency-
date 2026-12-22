@@ -26,6 +26,18 @@ body {letter-spacing:-.025em}
 .ed-head a:hover,.ed-head [aria-current],.ed-foot a:hover {color:var(--green)}
 .ed-brand {font-size:23px;font-weight:650;gap:10px;letter-spacing:-.055em;white-space:nowrap}
 .ed-brand svg {color:var(--green)}
+.ed-brand[data-winter] {position:relative}
+.ed-brand[data-winter]::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  width:2.12em;
+  aspect-ratio:26/16;
+  left:-.72em;
+  top:-.81em;
+  background:url(/winter-hat.svg) center/contain no-repeat;
+  transform:rotate(-14deg);
+}
 .ed-head nav {gap:clamp(18px,3vw,50px);font-size:15px;font-weight:500}
 .ed-head nav a {padding-block:12px}
 .ed-head .ed-tg {order:1;background:#191b18;color:white;padding:0 21px;gap:10px;font-size:15px;height:45px;border-radius:40px;font-weight:550}

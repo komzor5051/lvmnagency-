@@ -6,7 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import { TrackedLink } from "@/components/bento/TrackedLink";
 import { inner, outer } from "@/components/orbit/tools";
 import { track } from "@/lib/analytics";
+import { useNewYear } from "@/components/site/useNewYear";
 import { Arrow } from "./Arrow";
+import { Snowfall, WinterScene } from "./WinterScene";
 import type { Offers } from "./offers";
 
 const tools = [
@@ -20,6 +22,7 @@ const tools = [
 const icons = [...inner, ...outer];
 
 export function Hero({ offers }: { offers: Offers }) {
+  const newYear = useNewYear();
   const [paused, setPaused] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   const sample = useRef<HTMLDivElement>(null);
@@ -45,8 +48,9 @@ export function Hero({ offers }: { offers: Offers }) {
   return (
     <>
       <div className="hero">
+        {newYear && <Snowfall />}
         <div className="intro">
-          <div className="tag">Влад Лямин</div>
+          <div className="tag">Влад Лямин{newYear && <WinterScene />}</div>
           <h1>Учу работать <em>с нейросетями</em></h1>
           <p>Покажу, как поручить Claude и Codex часть твоей работы. От плана постов на 4 недели до разбора заявок в Telegram.</p>
           <div className="actions">
@@ -62,6 +66,7 @@ export function Hero({ offers }: { offers: Offers }) {
         </div>
         <figure>
           <Image src="/portrait-editorial.jpg" alt="Влад Лямин" fill priority sizes="(max-width:720px) 90vw, 41vw" />
+          {newYear && <Snowfall portrait />}
           <figcaption>
             Влад Лямин
             <svg viewBox="0 0 190 28" aria-hidden="true">
