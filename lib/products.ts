@@ -100,7 +100,7 @@ export const products: Product[] = [
     price: 5000,
     priceLabel: "5 000 ₽",
     meta: "видеокурс · 5 уроков",
-    buy: { kind: "lava", url: LAVA_URL },
+    buy: { kind: "lava", url: `${LAVA_URL}?currency=RUB` },
   },
   {
     id: "personal-program",

@@ -28,6 +28,7 @@
 .nr > .s-sec:last-child { scroll-margin-top: 24px; }
 
 /* Кнопка и форма почты из CheckoutButton */
+.nr-pay { display: grid; gap: 10px; }
 .nr-pay > .s-btn { width: 100%; }
 .nr .rz-wait-row { border: 1px solid var(--line); border-radius: 36px; background: #fff; }
 .nr .rz-wait-row:focus-within { outline: 2px solid var(--green); }

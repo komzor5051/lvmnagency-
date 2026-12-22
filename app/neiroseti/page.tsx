@@ -72,7 +72,9 @@ function faq(presale: boolean) {
 export default function NeirosetiPage() {
   const { presale, started, price } = offerAt(new Date());
   const start = started ? "курс уже идёт" : "старт 3 января";
-  const cta = presale ? `Записаться за ${price}` : `Купить за ${price}`;
+  // Евро — для зарубежных карт: lava принимает одну валюту на счёт.
+  // Сумма в евро взята из карточки lava на время предзаписи.
+  const foreignLabel = presale ? "Зарубежной картой · €56.50" : "Зарубежной картой · в евро";
   const terms = presale
     ? "Предзапись до 31 декабря включительно. С\u00a01\u00a0января — 12\u00a0000\u00a0₽."
     : `Один платёж, ${start}.`;
@@ -81,10 +83,19 @@ export default function NeirosetiPage() {
     <div className="nr-pay">
       <CheckoutButton
         productId="neiroseti"
-        fallbackUrl={LAVA_URL}
+        fallbackUrl={`${LAVA_URL}?currency=RUB`}
         section={section}
-        label={cta}
+        label={`Картой РФ · ${price}`}
         className="s-btn s-btn--green"
+        currency="RUB"
+      />
+      <CheckoutButton
+        productId="neiroseti"
+        fallbackUrl={`${LAVA_URL}?currency=EUR`}
+        section={section}
+        label={foreignLabel}
+        className="s-btn s-btn--ghost"
+        currency="EUR"
       />
     </div>
   );
