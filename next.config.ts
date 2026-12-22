@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
         permanent: false,
       })),
       { source: "/guides/codex-content-os", destination: "/products", permanent: false },
+      // Мини-курс продаётся на своей странице; сюда lava возвращает после неудачной оплаты.
+      { source: "/products/neiroseti", destination: "/neiroseti", permanent: false },
       // Продажи практикума закрыты; временный, чтобы адрес можно было вернуть под следующий поток.
       { source: "/workshop", destination: "/", permanent: false },
       {

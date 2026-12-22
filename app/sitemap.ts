@@ -27,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: siteUrl, changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/products`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/system`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${siteUrl}/neiroseti`, changeFrequency: "weekly", priority: 0.9 },
     ...productEntries,
     { url: `${siteUrl}/about`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/audit`, changeFrequency: "monthly", priority: 0.7 },

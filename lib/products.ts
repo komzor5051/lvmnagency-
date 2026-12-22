@@ -5,6 +5,8 @@
 // TODO(Влад): создать оставшиеся чекауты на lava.top и вставить url
 // в buy.url ниже — кнопки «Купить через Telegram» переключатся на оплату автоматически.
 
+import { LAVA_URL } from "./neiroseti";
+
 export type ProductBuy =
   | { kind: "lava"; url: string } // lava.top checkout; empty url = not configured yet (fallback to Telegram)
   | { kind: "lava-widget"; src: string } // lava.top embedded iframe pay button (widget.lava.top/<offerId>)
@@ -87,6 +89,19 @@ export function telegramHref(product: Pick<Product, "title" | "telegramText">) {
 }
 
 export const products: Product[] = [
+  {
+    // Продаётся на /neiroseti. Здесь запись нужна для /api/checkout и /thanks.
+    id: "neiroseti",
+    hidden: true,
+    type: "digital",
+    title: "Нейросети в работе",
+    tagline: "Мини-курс из 5 видеоуроков по 10–15 минут. Старт 18 января.",
+    description: [],
+    price: 5000,
+    priceLabel: "5 000 ₽",
+    meta: "видеокурс · 5 уроков",
+    buy: { kind: "lava", url: LAVA_URL },
+  },
   {
     id: "personal-program",
     hidden: true,
