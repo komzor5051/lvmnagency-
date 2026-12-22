@@ -1,0 +1,55 @@
+/* /neiroseti: палитра и типографика из .commerce, здесь только раскладка. */
+.nr-hero { display: grid; gap: 32px; padding-top: clamp(32px, 6vw, 88px); }
+.nr-hero .s-lead { margin-top: 24px; }
+.nr-buy { align-self: end; }
+.nr-buy .s-body { margin: 14px 0 22px; }
+.nr-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; margin: 0; }
+.nr-price strong { font-size: clamp(48px, 6vw, 76px); font-weight: 560; line-height: 1; letter-spacing: -0.06em; }
+.nr-price s { font-size: 24px; color: var(--s-muted); }
+.nr-note { margin: 14px 0 0; font-size: 15px; color: var(--s-muted); text-align: center; }
+.nr-video { width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; background: var(--s-soft); }
+.nr-split { display: grid; gap: 24px; align-content: start; }
+.nr-rows { list-style: none; margin: 0; padding: 0; }
+.nr-rows li { border-top: 1px solid var(--line); padding: 20px 0; }
+.nr-rows li:last-child { border-bottom: 1px solid var(--line); }
+.nr-rows b { font-size: clamp(19px, 1.7vw, 24px); font-weight: 560; letter-spacing: -0.035em; }
+.nr-rows p { margin: 6px 0 0; font-size: var(--s-step-body); line-height: 1.5; color: var(--s-text); }
+.nr-lessons li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; }
+.nr-lessons li > span { font: italic 34px/0.9 Book, Georgia, serif; color: var(--green); }
+.nr-jump { display: inline-block; margin-top: 18px; padding-block: 8px; }
+.nr-out li { margin-block: 6px; }
+.nr-bonus { display: grid; gap: 12px; margin-top: 28px; }
+.nr-bonus .s-body { margin: 10px 0 0; }
+.nr-after { margin: 20px 0 0; }
+.nr-final { display: grid; gap: 28px; align-items: center; }
+.nr-final .s-body { margin: 14px 0 0; }
+.nr > .s-sec:last-child { scroll-margin-top: 24px; }
+
+/* Кнопка и форма почты из CheckoutButton */
+.nr-pay > .s-btn { width: 100%; }
+.nr .rz-wait-row { border: 1px solid var(--line); border-radius: 36px; background: #fff; }
+.nr .rz-wait-row:focus-within { outline: 2px solid var(--green); }
+.nr .rz-wait-input { background: #fff; color: #171915; font-size: 16px; }
+.nr .rz-wait-input.is-invalid { background: #fff3f0; }
+.nr .rz-wait-btn { background: var(--green); color: #fff; }
+
+.nr .sys-faq summary { display: flex; justify-content: space-between; gap: 16px; list-style: none; cursor: pointer; }
+.nr .sys-faq summary::-webkit-details-marker { display: none; }
+.nr .sys-faq summary::after { content: "+"; }
+.nr .sys-faq details[open] summary::after { content: "−"; }
+
+/* На узком телефоне поле и кнопка не помещаются в одну строку. */
+@media (max-width: 599px) {
+  .nr .rz-wait-row { flex-direction: column; gap: 8px; border: 0; border-radius: 0; background: none; overflow: visible; }
+  .nr .rz-wait-input { min-height: 52px; border: 1px solid var(--line); border-radius: 50px; padding-inline: 20px; }
+  .nr .rz-wait-btn { min-height: 52px; border-radius: 50px; }
+  .nr .rz-wait-row:focus-within { outline: 0; }
+  .nr .rz-wait-input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+}
+
+@media (min-width: 900px) {
+  .nr-hero { grid-template-columns: 1.35fr 1fr; gap: 64px; }
+  .nr-split { grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; }
+  .nr-bonus { grid-template-columns: repeat(3, 1fr); }
+  .nr-final { grid-template-columns: 1.4fr 1fr; gap: 56px; }
+}
