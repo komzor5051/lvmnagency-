@@ -1005,3 +1005,16 @@
     }
   }
 }
+
+/* Новогодний поток: первый блок под меню. */
+.ed-home a.ny-offer {display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px 40px;margin-top:clamp(14px,2vw,28px);padding:clamp(20px,2.6vw,36px);border-radius:22px;background:var(--green);color:white}
+.ed-home a.ny-offer:hover {color:white;background:#105737}
+.ed-home .ny-offer small {grid-column:1/-1;font:500 12px/1.5 monospace;letter-spacing:.09em;text-transform:uppercase}
+.ed-home .ny-offer strong {grid-column:1;font-size:clamp(25px,3vw,44px);font-weight:520;line-height:1.08;letter-spacing:-.045em;max-width:22em}
+.ed-home .ny-offer .ny-terms {grid-column:1;font-size:clamp(15px,1.3vw,19px);line-height:1.45}
+.ed-home .ny-offer .pill {grid-column:2;grid-row:2/4;background:white;color:var(--green)}
+.ed-home a.ny-offer + .hero {margin-top:clamp(28px,3vw,48px)}
+@media(max-width:720px){
+  .ed-home a.ny-offer {grid-template-columns:1fr;gap:10px;border-radius:17px}
+  .ed-home .ny-offer .pill {grid-column:1;grid-row:auto;margin-top:6px}
+}

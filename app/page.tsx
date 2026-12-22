@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { TrackedLink } from "@/components/bento/TrackedLink";
+import { offerAt } from "@/lib/neiroseti";
 import { getPublishedPosts } from "@/lib/posts";
 import { TELEGRAM_URL } from "@/lib/products";
 import { Arrow } from "@/components/editorial-home/Arrow";
@@ -12,11 +14,26 @@ export const metadata: Metadata = {
   openGraph: { url: "/" },
 };
 
+// Блок новогоднего потока зависит от даты: пересобираем страницу раз в минуту.
+export const revalidate = 60;
+
 export default async function HomePage() {
+  const { presale, ended } = offerAt(new Date());
   const posts = await getPublishedPosts();
   const offers = getHomeOffers();
   return (
     <main className="ed-wrap ed-home">
+      {!ended && (
+        <TrackedLink href="/neiroseti" className="ny-offer" event="home_offer_click" eventProps={{ product: "neiroseti" }}>
+          <small>{presale ? "Открыта предзапись" : "Открыта запись"} на новогодний поток</small>
+          <strong>Стань лучше, чем 95% пользователей нейросетей, за эти новогодние праздники</strong>
+          <span className="ny-terms">
+            Освой нейросети с 3 по 9 января.{" "}
+            {presale ? "До 31 декабря — 5\u00a0000\u00a0₽, с 1 января — 12\u00a0000\u00a0₽." : "Цена 12\u00a0000\u00a0₽."}
+          </span>
+          <span className="pill">Записаться <Arrow /></span>
+        </TrackedLink>
+      )}
       <Hero offers={offers} />
       <Formats offers={offers} />
       <section id="all" aria-labelledby="all-title">

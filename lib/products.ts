@@ -95,7 +95,7 @@ export const products: Product[] = [
     hidden: true,
     type: "digital",
     title: "Нейросети в работе",
-    tagline: "Мини-курс из 5 видеоуроков по 10–15 минут. Старт 18 января.",
+    tagline: "Новогодний поток с 3 по 9 января.",
     description: [],
     price: 5000,
     priceLabel: "5 000 ₽",
