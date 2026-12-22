@@ -1,6 +1,7 @@
 import ToolPair from "@/components/site/ToolPair";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Arrow } from "@/components/editorial-home/Arrow";
 
 // Unlisted lead-magnet page: reachable only via the direct URL handed out by
 // the ChatPlace "ГАЙД" Instagram automation after a subscription check. Not
@@ -268,7 +269,7 @@ export default function SecondBrainGuidePage() {
           </div>
         </div>
       </section>
-      <nav className="ed-end"><a href="#guide-top">К началу ↑</a><Link href="/products/consultation">Разобрать свою задачу ↗</Link></nav>
+      <nav className="ed-end"><a href="#guide-top">К началу ↑</a><Link href="/products/consultation">Разобрать свою задачу <Arrow /></Link></nav>
     </main>
   );
 }

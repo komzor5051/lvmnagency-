@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { TELEGRAM_URL } from "@/lib/products";
+import { Arrow } from "@/components/editorial-home/Arrow";
 
 export default function SiteFooter() {
   return (
     <footer className="ed-wrap ed-foot">
       <div>
         <Link className="ed-brand" href="/">Влад Лямин</Link>
-        <a href={TELEGRAM_URL} target="_blank" rel="noreferrer">Написать в Telegram ↗</a>
+        <a href={TELEGRAM_URL} target="_blank" rel="noreferrer">Написать в Telegram <Arrow /></a>
       </div>
       <nav aria-label="Продукты">
         <Link href="/products/guide">Гайд по Claude</Link>

@@ -47,6 +47,8 @@ body {letter-spacing:-.025em}
 .ed-foot>* {display:flex;flex-direction:column;align-items:start}
 .ed-foot a {padding-block:8px}
 .ed-foot div a:last-child {color:var(--green)}
+/* Drawn arrow: iPhones render the ↗ character as a blue emoji. */
+.ed-foot a svg,.ed-end a svg,.pr-page .s-btn svg {display:inline-block;width:.9em;height:.9em;vertical-align:-.08em;margin-left:.3em;fill:none;stroke:currentColor;stroke-width:2}
 .ed-head :focus-visible,.ed-foot :focus-visible {outline:2px solid var(--green);outline-offset:4px}
 body .ck {background:#202720;color:white;border-radius:16px}
 body .ck-btn {border-radius:40px}

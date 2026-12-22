@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/site";
 import { jsonLd } from "@/lib/json-ld";
 import { TrackedLink } from "@/components/bento/TrackedLink";
 import "./products.css";
+import { Arrow } from "@/components/editorial-home/Arrow";
 
 const siteUrl = SITE_URL;
 
@@ -122,7 +123,7 @@ export default function ProductsPage() {
                 </div>
                 <div className="cm-decision">
                   <span className="s-price">{product.priceLabel}</span>
-                  <span className="s-btn">{option.cta} <span aria-hidden="true">↗</span></span>
+                  <span className="s-btn">{option.cta} <Arrow /></span>
                 </div>
               </TrackedLink>
             );
