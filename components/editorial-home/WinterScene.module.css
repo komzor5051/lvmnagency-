@@ -61,16 +61,13 @@
   display: none;
 }
 
+/* One viewport-wide layer for every page. Faint, so text stays readable. */
 .snow {
-  inset: -160px -4% -42px;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
   color: #587967;
   opacity: .29;
-  mask-image: linear-gradient(transparent, black 18%, black 85%, transparent);
-}
-
-/* Keep the snow behind the text and CTA, even after the intro fades in. */
-.snow + :global(.intro) {
-  position: relative;
 }
 
 .flurry {
@@ -129,7 +126,7 @@
   .blink { animation: blink 4s step-end infinite; }
   .cursor { animation: blink 1.5s step-end infinite; }
 
-  :global(.hero:has(.motion-toggle[aria-pressed="true"])) :is(.scene, .snow, .flurry) * {
+  :global(body:has(.motion-toggle[aria-pressed="true"])) :is(.scene, .snow, .flurry) * {
     animation-play-state: paused;
   }
 }

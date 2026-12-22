@@ -8,6 +8,7 @@ import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import MotionLayer from "@/components/motion/MotionLayer";
 import CookieNotice from "@/components/CookieNotice";
+import PageSnow from "@/components/site/PageSnow";
 import { SITE_URL, SAME_AS } from "@/lib/site";
 import "./globals.css";
 import "./studio.css";
@@ -174,6 +175,7 @@ export default function RootLayout({
           {!localPreview && <YandexMetrika />}
           {!localPreview && <TrafficSource />}
           <CookieNotice />
+          <PageSnow />
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: jsonLd(personSchema) }}

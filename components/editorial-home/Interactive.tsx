@@ -48,7 +48,6 @@ export function Hero({ offers }: { offers: Offers }) {
   return (
     <>
       <div className="hero">
-        {newYear && <Snowfall />}
         <div className="intro">
           <div className="tag">Влад Лямин{newYear && <WinterScene />}</div>
           <h1>Учу работать <em>с нейросетями</em></h1>
