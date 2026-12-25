@@ -44,7 +44,7 @@ export default async function ThanksPage({
             <p className="s-sub">
               Чек и доступ ушли на почту, которую ты указал. Если письма нет через
               десять минут, проверь спам и напиши мне — отправлю руками.
-              {productId === "neiroseti" && !offerAt(new Date()).started && " Уроки откроются 3 января."}
+              {productId === "neiroseti" && !offerAt(new Date()).started && " Первая встреча 3 января."}
             </p>
           )}
 
