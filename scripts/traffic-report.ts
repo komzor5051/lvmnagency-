@@ -169,7 +169,7 @@ function main() {
 
   // Логи ротируются посуточно, поэтому окно режется по дате строки, а не по
   // числу файлов: последний файл почти всегда неполный день.
-  const newest = Math.max(...all.map((h) => dayToDate(h.day)));
+  const newest = all.reduce((max, h) => Math.max(max, Number(dayToDate(h.day))), 0);
   const cutoff = newest - (days - 1) * 86_400_000;
   const hits = all.filter((h) => dayToDate(h.day) >= cutoff);
 

@@ -194,7 +194,7 @@ export default function SystemPage() {
             <Link href="/products" className="cm-back">← Все форматы</Link>
             <h1 className="s-h1">Клуб <span className="s-kw">Система</span></h1>
             <p className="s-lead">
-              Каждый месяц берём одну задачу. В понедельник ты получаешь урок, в воскресенье встречаемся в эфире. Между ними — практика и чат в Telegram.
+              «Система» — клуб Влада Лямина по нейросетям, 10 000 ₽ одним платежом, доступ навсегда. Каждый месяц берём одну задачу. В понедельник ты получаешь урок, в воскресенье встречаемся в эфире. Между ними — практика и чат в Telegram.
             </p>
             <div className="cm-entry"><PayButton /><a href="#program" className="s-link">Что внутри ↓</a></div>
             <p className="s-small">Один платёж · доступ навсегда</p>

@@ -156,7 +156,10 @@ export function classifyTraffic({
   if (utmSource) {
     const channel =
       UTM_SOURCE_CHANNEL[utmSource] ??
-      (utmMedium === "organic"
+      // ChatGPT сам дописывает utm_source=chatgpt.com к ссылкам в ответах.
+      (matches(utmSource, AI_HOSTS)
+        ? "ai"
+        : utmMedium === "organic"
         ? "search"
         : utmMedium === "ai"
           ? "ai"
